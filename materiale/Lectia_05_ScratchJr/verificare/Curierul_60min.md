@@ -1,6 +1,6 @@
 # Robotul curier · verificarea laboratorului
 
-Pe 1 decembrie 2026 am importat separat cele șapte fișiere SJR în ScratchJr Desktop Reborn, folosind Open din galerie. Am deschis fiecare proiect, am selectat personajele în editor pentru capturi, apoi am apăsat pe Mara în scenă. Am înregistrat pozițiile afișate, starea programului și apariția replicii lui Dan.
+Pe 1 decembrie 2026 am importat separat cele șapte proiecte „L05 Club”, cu Mara și Dan copii, în ScratchJr Desktop Reborn, folosind Open din galerie. Am deschis fiecare proiect, am selectat personajele în editor pentru capturi, apoi am apăsat pe Mara în scenă. Am înregistrat pozițiile afișate, starea programului și apariția replicii lui Dan.
 
 | Proiect | Ce s-a văzut în browser | Captură |
 | --- | --- | --- |

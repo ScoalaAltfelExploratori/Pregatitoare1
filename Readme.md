@@ -138,7 +138,7 @@ npm test
 
 ## Cursul ScratchJr: lecția 5
 
-[Robotul curier](materiale/Lectia_05_ScratchJr/README.md) are 60 de minute: încărcare vizibilă, transport sincronizat, retur gol și două livrări autonome. Toate părțile dificile sunt în lecția de bază; păstrăm 10 minute de creație și două rezerve. [PDF-ul de 12 pagini](materiale/Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf) arată toate programele. [Starterul cu laboratorul](materiale/Lectia_05_ScratchJr/solutii_curier/start.sjr) include tehniciana, inginerul, bateria și camera roverului. [Testele în browser](materiale/Lectia_05_ScratchJr/verificare/Curierul_60min.md).
+[Robotul curier](materiale/Lectia_05_ScratchJr/README.md) are 60 de minute: încărcare vizibilă, transport sincronizat, retur gol și două livrări autonome. Toate părțile dificile sunt în lecția de bază; păstrăm 10 minute de creație și două rezerve. [PDF-ul de 12 pagini](materiale/Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf) arată toate programele. [Starterul cu laboratorul](materiale/Lectia_05_ScratchJr/solutii_curier/start.sjr) include cei doi copii de la clubul de robotică, Mara și Dan, bateria și camera roverului. [Testele în browser](materiale/Lectia_05_ScratchJr/verificare/Curierul_60min.md).
 
 ## Cursul ScratchJr: lecția 6
 

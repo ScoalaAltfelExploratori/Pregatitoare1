@@ -14,7 +14,7 @@ TEAL = colors.HexColor('#14546a')
 NAMES = {'onclick':'La atingere','onmessage':'Primește','message':'Trimite','up':'Sus','down':'Jos',
          'forward':'Dreapta','back':'Stânga','say':'Spune','setspeed':'Viteză'}
 VALUES = {'Orange':'portocaliu','Blue':'albastru','Green':'verde','Purple':'mov','Yellow':'galben','Red':'roșu','null':''}
-STORY = 'Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?'
+STORY = 'Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?'
 TASKS = {
     'm1': ('Bateria pe platformă', 'Mara dă comanda. Bateria urcă pe platformă, iar robotul așteaptă la magazie.', 'Bateria pornește cu două coloane la stânga platformei și trei rânduri mai jos. Camera rămâne pe loc.'),
     'm2': ('Prima livrare', 'Adaugă transportul până la banc. Dan confirmă primirea bateriei după ce curierul revine gol.', 'Albastrul pornește aceleași opt mișcări la robot și la baterie. Descărcarea continuă după transport. Robotul așteaptă întreaga livrare înainte de retur.'),

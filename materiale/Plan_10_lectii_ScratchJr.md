@@ -143,12 +143,12 @@ Trei copii vin din locuri diferite. Autobuzul așteaptă să urce toți; la plaj
 
 ## Lecția 5 Robotul curier
 
-Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
+Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
 
 - 0-8 min · **Descoperim laboratorul.** Găsim roverul, piesele din magazie, platforma cu un loc și cele două tăvi de la banc.
 - 8-18 min · **Bateria pe platformă.** O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă.
 - 18-32 min · **Prima livrare.** Robotul și bateria parcurg împreună opt pătrățele. Bateria ajunge la fulger. Robotul revine gol.
-- 32-35 min · **Pauză activă.** Un copil este curierul, altul este magazionerul. Clasa dă semnalul pentru fiecare retur gol.
+- 32-35 min · **Pauză activă.** Un copil joacă rolul Marei, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol.
 - 35-48 min · **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului.
 - 48-58 min · **Creație · culoarul de service.** Așază bariera pe traseu. Alege și programează un ocol pe care să încapă robotul cu piesa și la dus, și la întors.
 - 58-60 min · **Probă și salvare.** Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie.

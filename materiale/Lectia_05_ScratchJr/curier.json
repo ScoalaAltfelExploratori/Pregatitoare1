@@ -5,12 +5,12 @@
   "projects": [
     {
       "key": "start",
-      "name": "L05 Laborator - Laboratorul fără cod",
+      "name": "L05 Club - Laboratorul fără cod",
       "file": "start.sjr",
-      "sha256": "63242488f53a39f5e7cb5442795a6f5eeb57816c52a371350d1619c710cd0a43",
+      "sha256": "b66aa036a59d38c94fb66ba74933e579c2c1f263105e9c46b060931dc62ec9c6",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -26,7 +26,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": []
             },
             {
@@ -42,7 +42,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": []
             },
             {
@@ -116,12 +116,12 @@
     },
     {
       "key": "m1",
-      "name": "L05 Laborator - Bateria pe platformă",
+      "name": "L05 Club - Bateria pe platformă",
       "file": "m1.sjr",
-      "sha256": "ad37f129902defc4f6971c08572995a05df0d6a79304a2b8cbec80606d0542b4",
+      "sha256": "d7b18755033c7bb736722018a78008e33908a977ee0c9c7624662bca161de0e1",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -137,7 +137,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -166,7 +166,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": []
             },
             {
@@ -270,12 +270,12 @@
     },
     {
       "key": "m2",
-      "name": "L05 Laborator - Prima livrare",
+      "name": "L05 Club - Prima livrare",
       "file": "m2.sjr",
-      "sha256": "cca1b11a023c9e6c009450ea9cdd176d1f050afde001349254721e102e62648f",
+      "sha256": "3aac87baf100432680c3523f8979021120f19ca568718b5fa636fa3aaec85969",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -291,7 +291,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -320,7 +320,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -481,12 +481,12 @@
     },
     {
       "key": "m3",
-      "name": "L05 Laborator - Roverul intră la probe",
+      "name": "L05 Club - Roverul intră la probe",
       "file": "m3.sjr",
-      "sha256": "9d3e867e748632a91b0c6deac6c8f5ac065e421b05c1db26b79e8d605a58ac2d",
+      "sha256": "eeec6f420def94284a88bae05f7f90cad5f3ae5950f26afdbecf0a8a43435e85",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -502,7 +502,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -531,7 +531,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -753,12 +753,12 @@
     },
     {
       "key": "creatie",
-      "name": "L05 Laborator - Culoarul de service",
+      "name": "L05 Club - Culoarul de service",
       "file": "creatie.sjr",
-      "sha256": "847c3e6bd4ed99132702c118fc326feba0ff05401e60dd9fe33e1437e128c3e3",
+      "sha256": "e0ba3df2df09afb8c5e7d8164900b588446599bcdd8257e3661c95da2012879c",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -774,7 +774,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -803,7 +803,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1073,12 +1073,12 @@
     },
     {
       "key": "r1",
-      "name": "L05 Laborator - Bateria fragilă",
+      "name": "L05 Club - Bateria fragilă",
       "file": "r1.sjr",
-      "sha256": "a28316ca277a7cc5ba7809a7e6f5a601cc1c65c5f339ce147a47a57d355efd3e",
+      "sha256": "4688de18ee5f42f9fabd55a6d4368676dfcea6510ec009c935e10ba6ea1316e7",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -1094,7 +1094,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1123,7 +1123,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1353,12 +1353,12 @@
     },
     {
       "key": "r2",
-      "name": "L05 Laborator - Camera are prioritate",
+      "name": "L05 Club - Camera are prioritate",
       "file": "r2.sjr",
-      "sha256": "e2a5fd60c35e7ff5d6364fbfcd79673622216ad751f72770e48728bdacadda93",
+      "sha256": "ac906fa4dfbb835fa7adc1c6eca1d6e18c8c3d52e495fe9aad6d8f89b62d97d3",
       "pages": [
         {
-          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
           "focus": "mara",
           "sprites": [
             {
@@ -1374,7 +1374,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1403,7 +1403,7 @@
               ],
               "scale": 1,
               "shown": true,
-              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
               "scripts": [
                 {
                   "trigger": {

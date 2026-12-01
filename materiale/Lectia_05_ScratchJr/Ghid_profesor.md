@@ -19,14 +19,14 @@ Pentru un fir deja înțeles: prinde-l de primul bloc și trage-l peste miniatur
 [Progresia celor zece lecții](../Progresia_cursului.md).
 ## Povestea de spus copiilor
 
-„Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?”
+„Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?”
 
-Mara, tehniciana de la magazie, eliberează piesele. Dan, inginerul de test, lucrează la bancul din dreapta. Cere-le copiilor să arate cele două piese, să recunoască simbolul fiecărei tăvi și să prezică unde trebuie să fie curierul înainte să ridice camera. La sfârșitul lecției, Dan are tot ce îi trebuie pentru probă.
+Mara și Dan sunt colegi de club. Mara pregătește piesele în stânga, iar Dan le așteaptă lângă rover, la bancul din dreapta. Cere-le copiilor să arate cele două piese, să recunoască simbolul fiecărei tăvi și să prezică unde trebuie să fie curierul înainte să ridice camera. La sfârșitul lecției, Dan are tot ce îi trebuie pentru probă.
 
 ## Pregătirea laboratorului · 0–8 minute
 
 1. Înainte de oră, descarcă [starterul](solutii_curier/start.sjr) și deschide-l cu ScratchJr pe fiecare tabletă. În editorul din browser folosește Open din galerie. Toate imaginile sunt incluse. Soluțiile rămân la profesor.
-2. Deschide proiectul „L05 Laborator - Laboratorul fără cod”. Copiii păstrează pozițiile din scenă și construiesc într-un singur proiect de la M1 până la M3. Pentru a adăuga blocuri, selectează miniatura personajului în stânga.
+2. Deschide proiectul „L05 Club - Laboratorul fără cod”. Copiii păstrează pozițiile din scenă și construiesc într-un singur proiect de la M1 până la M3. Pentru a adăuga blocuri, selectează miniatura personajului în stânga.
 3. Înainte de fiecare probă apasă Stop dacă programul rulează, apoi Reset Characters (săgeata albastră de sus). Atinge **Mara pe scenă**, la magazie. În starter, atingerea va produce primul efect abia după ce copiii construiesc M1.
 
 ## Cum explicăm plicurile
@@ -49,7 +49,7 @@ Arată întâi firul Marei și firul galben al curierului. Un plic închis trimi
 | 0-8 | **Descoperim laboratorul.** Găsim roverul, piesele din magazie, platforma cu un loc și cele două tăvi de la banc. |
 | 8-18 | **Bateria pe platformă.** O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă. |
 | 18-32 | **Prima livrare.** Robotul și bateria parcurg împreună opt pătrățele. Bateria ajunge la fulger. Robotul revine gol. |
-| 32-35 | **Pauză activă.** Un copil este curierul, altul este magazionerul. Clasa dă semnalul pentru fiecare retur gol. |
+| 32-35 | **Pauză activă.** Un copil joacă rolul Marei, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol. |
 | 35-48 | **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului. |
 | 48-58 | **Creație · culoarul de service.** Așază bariera pe traseu. Alege și programează un ocol pe care să încapă robotul cu piesa și la dus, și la întors. |
 | 58-60 | **Probă și salvare.** Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie. |

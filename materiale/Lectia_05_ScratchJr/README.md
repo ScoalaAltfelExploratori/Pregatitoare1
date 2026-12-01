@@ -1,6 +1,6 @@
 # Lecția 5 – Robotul curier
 
-Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
+Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
 
 O oră, cu puzzle greu în bază, zece minute de creație și două rezerve. Înaintea orei, deschide pe fiecare tabletă [laboratorul fără cod](solutii_curier/start.sjr) cu ScratchJr. Pe parcursul orei copiii construiesc în același proiect. Într-o soluție, pornește prin Reset Characters și o atingere pe Mara.
 

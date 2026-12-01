@@ -1,6 +1,6 @@
 # Robotul curier · laboratorul roverului
 
-Pentru elevi, importă primul fișier înaintea orei. Celelalte șase sunt soluțiile pe etape. Fiecare proiect include oamenii și echipamentul.
+Pentru elevi, importă primul fișier înaintea orei. Celelalte șase sunt soluțiile pe etape. Fiecare proiect include cei doi copii și echipamentul clubului. În galerie, numele versiunilor cu Mara și Dan începe cu „L05 Club”.
 
 - [Laboratorul fără cod](start.sjr)
 - [Bateria pe platformă](m1.sjr)

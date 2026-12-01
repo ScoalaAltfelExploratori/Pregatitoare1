@@ -254,7 +254,7 @@
       "revision": "1 decembrie 2026",
       "title": "Robotul curier",
       "subtitle": "Două piese pentru proba roverului",
-      "goal": "Programăm un curier cu un loc pe platformă să ducă bateria și camera de la Mara, tehniciana magaziei, la Dan, inginerul de test.",
+      "goal": "La clubul de robotică, Mara și Dan pregătesc prima probă a roverului lor. Programăm curierul să ducă de la Mara la Dan bateria și camera, câte o piesă la fiecare drum.",
       "setup": "Importă înaintea orei laboratorul fără cod. Piesele, personajele și tăvile de recepție sunt deja în proiect.",
       "schedule": [
         {
@@ -275,7 +275,7 @@
         {
           "minutes": "32-35",
           "title": "Pauză activă",
-          "text": "Un copil este curierul, altul este magazionerul. Clasa dă semnalul pentru fiecare retur gol."
+          "text": "Un copil joacă rolul Marei, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol."
         },
         {
           "minutes": "35-48",

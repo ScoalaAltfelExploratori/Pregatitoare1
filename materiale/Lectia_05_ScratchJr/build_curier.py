@@ -101,7 +101,7 @@ def project(key, art):
 
 def export(key, art):
     pages = project(key,art)
-    title = 'L05 Laborator - '+TITLES[key]
+    title = 'L05 Club - '+TITLES[key]
     file = key+'.sjr'
     native.export(dict(name=title,short='Curier',path=file,pages=pages))
     path = native.ROOT / file
