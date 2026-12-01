@@ -2,6 +2,8 @@
 
 O oră în ScratchJr, fără creație proprie: prima sticlă, trei categorii, apoi un lot amestecat de patru obiecte. Puzzle-ul greu este pentru toți. Două rezerve: compactarea hârtiei și golirea recipientelor.
 
+În ScratchJr Desktop Reborn poți porni dintr-un proiect nou. Descarcă imaginile individual sau ia ZIP-ul lecției. [Imagini PNG și pașii de import](../../scratchjr/resurse/lectia-09-png/index.html)
+
 [Lecția pe site](index.html) · [Ghidul profesorului](ghid-profesor.html) · [Plan și toate programele cu capturi](Ghid_profesor_Lectia_09.pdf) · [Soluții](solutii_reciclare/README.md).
 
 ## Pregătirea cea mai simplă

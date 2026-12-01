@@ -2,6 +2,8 @@
 
 **60 de minute.** Încărcare în trei pași, curățenie la contact și o ușă care trebuie deschisă înainte de traversare. Puzzle greu în timpul de bază, 10 minute pentru creație și două rezerve: traseul economic și oprirea de urgență.
 
+În ScratchJr Desktop Reborn poți porni dintr-un proiect nou. Descarcă imaginile individual sau ia ZIP-ul lecției. [Imagini PNG și pașii de import](../../scratchjr/resurse/lectia-06-png/index.html)
+
 - [Lecția pe site](index.html) · [Ghidul profesorului](ghid-profesor.html).
 - [PDF: plan concis și toate programele cu capturi, 25 de pagini](Ghid_profesor_Lectia_06.pdf).
 - [Starter fără cod](solutii_atelier/start.sjr) · [Cele șapte soluții](solutii_atelier/README.md).

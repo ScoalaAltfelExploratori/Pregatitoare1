@@ -45,6 +45,24 @@ Am rulat din nou cei zece verificatori existenți ai lecțiilor; toți au trecut
 
 Rapoartele și capturile originale sunt în directoarele `verificare` ale fiecărei lecții. [Rezumatul rerulării verificatorilor](previous-checks.json).
 
+## Importul imaginilor PNG pentru lecțiile 6–10
+
+În ScratchJr Desktop Reborn, în Chrome, am pornit câte un proiect gol pentru fiecare lecție. Am importat decorul prin pictograma peisaj și fiecare obiect prin galeria de personaje. Am salvat proiectul, am reîncărcat galeria și l-am redeschis. Pentru toate cele 50 de imagini, pixelii și transparența de pe scenă au coincis cu cei afișați înainte de salvare.
+
+| Galerie | PNG-uri verificate după redeschidere |
+|---|---:|
+| [6 · Atelierul](../../scratchjr/resurse/lectia-06-png/index.html) | 9 |
+| [7 · Fabrica de roboți](../../scratchjr/resurse/lectia-07-png/index.html) | 7 |
+| [8 · Robotul submarin](../../scratchjr/resurse/lectia-08-png/index.html) | 11 |
+| [9 · Robotul de reciclare](../../scratchjr/resurse/lectia-09-png/index.html) | 11 |
+| [10 · Robotul grădinar](../../scratchjr/resurse/lectia-10-png/index.html) | 12 |
+
+Proba se repetă cu Chrome, Playwright și jsdom instalate, din rădăcina repository-ului.
+
+```sh
+node materiale/verificare_curs/verifica_import_png.cjs 6 7 8 9 10
+```
+
 ## Reproducerea verificării
 
 Din rădăcina repository-ului, cu Python și bibliotecile reportlab, Pillow și pypdf:

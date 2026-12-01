@@ -2,6 +2,8 @@
 
 O oră de robotică în ScratchJr: șasiu, montarea roților în paralel, probă a farului și plecare. Puzzle-ul cu roata lentă este în bază, urmat de 10 minute de creație. Două rezerve: montaj pe rând și două probe înaintea plecării.
 
+În ScratchJr Desktop Reborn poți porni dintr-un proiect nou. Descarcă imaginile individual sau ia ZIP-ul lecției. [Imagini PNG și pașii de import](../../scratchjr/resurse/lectia-07-png/index.html)
+
 [Lecția pe site](index.html) · [Ghidul profesorului](ghid-profesor.html) · [Plan și programe cu capturi PDF](Ghid_profesor_Lectia_07.pdf) · [Soluții](solutii_fabrica/README.md).
 
 ## Pregătirea cea mai simplă

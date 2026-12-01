@@ -13,11 +13,17 @@ COURSE = "stafeta muzeu autobuz spectacol curier atelier fabrica submarin recicl
 
 
 class TabletResources(unittest.TestCase):
-    def test_courier_png_downloads_match_the_lesson_art(self):
-        folder = DOWNLOADS / "lectia-05-png"
-        with ZipFile(DOWNLOADS / "lectia-05.zip") as lesson, ZipFile(folder.with_suffix(".zip")) as pngs:
+    def test_png_downloads_match_the_lesson_art(self):
+        for n in range(5, 11):
+            with self.subTest(lesson=n):
+                self.check_png_pack(n)
+
+    def check_png_pack(self, n):
+        folder = DOWNLOADS / f"lectia-{n:02}-png"
+        with ZipFile(DOWNLOADS / f"lectia-{n:02}.zip") as lesson, ZipFile(folder.with_suffix(".zip")) as pngs:
             svg_names = {Path(p).with_suffix(".png").as_posix() for p in lesson.namelist() if p.endswith(".svg")}
             self.assertEqual(svg_names, {p for p in pngs.namelist() if p.endswith(".png")})
+            self.assertEqual({Path(p).name for p in svg_names}, {p.name for p in folder.glob("*.png")})
             for name in svg_names:
                 download = folder / Path(name).name
                 self.assertEqual(download.read_bytes(), pngs.read(name))

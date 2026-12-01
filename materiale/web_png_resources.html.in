@@ -13,7 +13,7 @@
 <li>Deschide un proiect în <a href="{{EDITOR}}">ScratchJr Desktop Reborn</a>. Apasă <strong>+</strong> sub personaje pentru un personaj sau un obiect. Pentru decor, apasă <strong>peisajul</strong> deasupra scenei.</li>
 <li>În galerie, apasă <strong>pictograma de import</strong> de lângă pensulă. Alege un PNG, atinge miniatura nouă și confirmă cu <strong>✓</strong>.</li></ol></section>
 <section><h2>Decor</h2><div class="assets decor">{{BACKDROPS}}</div></section>
-<section><h2>Personaje și obiecte</h2><div class="assets">{{ACTORS}}</div></section>
+<section><h2>Personaje și obiecte</h2>{{NOTES}}<div class="assets">{{ACTORS}}</div></section>
 <p><a href="../../../materiale/Lectia_{{TWO_DIGITS}}_ScratchJr/index.html">Înapoi la Lecția {{NUMBER}}</a></p></main>
 {{CREDITS}}
 </body></html>

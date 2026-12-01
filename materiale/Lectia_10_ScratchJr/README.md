@@ -2,6 +2,8 @@
 
 O oră în ScratchJr, fără creație proprie. Două plante cer câte două porții de apă, iar în rezervor încap trei. Construim udarea, reumplerea și misiunea completă. Puzzle greu în bază și două rezerve: rezervor de patru porții, două treceri prin seră.
 
+În ScratchJr Desktop Reborn poți porni dintr-un proiect nou. Descarcă imaginile individual sau ia ZIP-ul lecției. [Imagini PNG și pașii de import](../../scratchjr/resurse/lectia-10-png/index.html)
+
 [Lecția pe site](index.html) · [Ghidul profesorului](ghid-profesor.html) · [PDF cu plan și toate programele](Ghid_profesor_Lectia_10.pdf) · [Soluții](solutii_gradinar/README.md).
 
 ## Pregătirea cea mai simplă

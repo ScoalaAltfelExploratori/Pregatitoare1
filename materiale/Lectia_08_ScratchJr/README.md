@@ -2,6 +2,8 @@
 
 O oră în ScratchJr: construim telecomanda, recuperăm capsula de pe fundul mării și o depunem pe platformă. Puzzle-ul complet este în bază, urmat de 10 minute de creație. Două rezerve: transport fragil și întoarcere automată.
 
+În ScratchJr Desktop Reborn poți porni dintr-un proiect nou. Descarcă imaginile individual sau ia ZIP-ul lecției. [Imagini PNG și pașii de import](../../scratchjr/resurse/lectia-08-png/index.html)
+
 [Lecția pe site](index.html) · [Ghidul profesorului](ghid-profesor.html) · [PDF cu toate programele și capturi](Ghid_profesor_Lectia_08.pdf) · [Soluții](solutii_submarin/README.md).
 
 ## Pregătirea cea mai simplă
