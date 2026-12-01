@@ -6,6 +6,7 @@ import io
 import json
 import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
@@ -20,20 +21,31 @@ TITLES = {'start':'Laboratorul fără cod', 'm1':'Bateria pe platformă', 'm2':'
           'r1':'Bateria fragilă', 'r2':'Camera are prioritate'}
 
 
-def bitmap_svg(image, width, height):
+# Keep the actor IDs used by the projects and recordings; the displayed names and costumes
+# can change without changing the message receivers. Positions and sizes are in stage pixels.
+STATIONS = {
+    'mara': ('sonic', 105, 121, 110, 152, 'Kenciby-on-fn', 'https://scratch.mit.edu/projects/604694919/'),
+    'dan': ('mario', 381, 121, 91, 152, 'mightyguy11', 'https://scratch.mit.edu/projects/17082527/'),
+}
+
+
+def bitmap_svg(image, width, height, credit=''):
     buffer = io.BytesIO()
-    image.save(buffer, 'JPEG', quality=93)
+    if image.mode == 'RGBA':
+        image.save(buffer, 'PNG', optimize=True)
+        mime = 'image/png'
+    else:
+        image.save(buffer, 'JPEG', quality=93)
+        mime = 'image/jpeg'
     encoded = base64.b64encode(buffer.getvalue()).decode('ascii')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-            f'<g id="layer1"><image width="{width}" height="{height}" xlink:href="data:image/jpeg;base64,{encoded}"/></g></svg>').encode()
+            f'<desc>{escape(credit)}</desc><g id="layer1"><image width="{width}" height="{height}" xlink:href="data:{mime};base64,{encoded}"/></g></svg>').encode()
 
 
 def artwork():
-    # The upper two workstations are actors: Mara takes the tap and Dan acknowledges delivery.
     with Image.open(ART / 'laborator.jpg') as lab:
         floor = lab.copy()
         draw = ImageDraw.Draw(floor)
-        draw.rectangle((0, 0, 959, 399), fill='#d9e3df')
         # Painted receiving trays stay under the delivered parts; their symbols are
         # visible at the start so the destination can be predicted from the picture.
         for x, ink, symbol in [(408, '#91570e', 'battery'), (456, '#315377', 'camera')]:
@@ -45,9 +57,11 @@ def artwork():
             else:
                 draw.ellipse((2*x-16,606,2*x+16,638),outline=ink,width=4)
                 draw.ellipse((2*x-8,614,2*x+8,630),fill=ink)
-        assets = {'laborator': (480, 360, bitmap_svg(floor, 480, 360)),
-                  'mara': (240, 200, bitmap_svg(lab.crop((0, 0, 480, 400)), 240, 200)),
-                  'dan': (240, 200, bitmap_svg(lab.crop((480, 0, 960, 400)), 240, 200))}
+        assets = {'laborator': (480, 360, bitmap_svg(floor, 480, 360))}
+    for actor_id, (file, _, _, width, height, author, url) in STATIONS.items():
+        with Image.open(ART / (file + '.png')) as costume:
+            svg = bitmap_svg(costume, width, height, f'{author} · {url}')
+        assets[actor_id] = width, height, svg
     for key, width, height in [('robot',108,54),('baterie',40,32),('camera',40,32),('bariera',48,36)]:
         svg = (ART / (key + '.svg')).read_text(encoding='utf-8').encode('utf-8')
         assets[key] = width, height, svg
@@ -79,8 +93,8 @@ def project(key, art):
         robot.append(script('onmessage',*go,color='Purple'))
     reply = 'Pot testa roverul!' if two else 'Am bateria!'
     dan = [] if key=='m1' else [script('onmessage',block('say',reply),color='Red')]
-    actors = [actor('mara','Mara • magazie',120,100,script('onclick',block('message','Yellow'))),
-              actor('dan','Dan • banc de probe',360,100,*dan),
+    actors = [actor('mara','Sonic • magazie',*STATIONS['mara'][1:3],script('onclick',block('message','Yellow'))),
+              actor('dan','Mario • banc de probe',*STATIONS['dan'][1:3],*dan),
               actor('robot','Robot curier',144,276,*robot)]
     for id, name, x, load, carry, dx, drop in [
         ('baterie','Baterie',96,'Orange','Blue',2,3), ('camera','Cameră',48,'Green','Purple',4,5)]:
@@ -101,7 +115,7 @@ def project(key, art):
 
 def export(key, art):
     pages = project(key,art)
-    title = 'L05 Club - '+TITLES[key]
+    title = 'L05 Sonic și Mario - '+TITLES[key]
     file = key+'.sjr'
     native.export(dict(name=title,short='Curier',path=file,pages=pages))
     path = native.ROOT / file
@@ -117,7 +131,13 @@ def export(key, art):
     for name, (_, _, svg) in art.items():
         kind = 'backgrounds' if name=='laborator' else 'characters'
         entries[f'project/{kind}/{hashlib.md5(svg).hexdigest()}.svg'] = svg
-    image = Image.open(ART/'laborator.jpg').resize((160,120), Image.Resampling.LANCZOS)
+    with Image.open(ART/'laborator.jpg') as lab:
+        scene = lab.resize((480,360), Image.Resampling.LANCZOS)
+    for costume_name, x, y, width, height, _, _ in STATIONS.values():
+        with Image.open(ART / (costume_name + '.png')) as source:
+            figure = source.resize((width, height), Image.Resampling.LANCZOS)
+        scene.paste(figure, (x-width//2, y-height//2), figure)
+    image = scene.resize((160,120), Image.Resampling.LANCZOS)
     buffer = io.BytesIO()
     image.save(buffer, 'PNG')
     thumb = buffer.getvalue()

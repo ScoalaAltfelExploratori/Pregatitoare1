@@ -254,7 +254,7 @@
       "revision": "1 decembrie 2026",
       "title": "Robotul curier",
       "subtitle": "Două piese pentru proba roverului",
-      "goal": "La clubul de robotică, Mara și Dan pregătesc prima probă a roverului lor. Programăm curierul să ducă de la Mara la Dan bateria și camera, câte o piesă la fiecare drum.",
+      "goal": "La clubul de robotică, Sonic și Mario pregătesc prima probă a roverului lor. Programăm curierul să ducă de la Sonic la Mario bateria și camera, câte o piesă la fiecare drum.",
       "setup": "Importă înaintea orei laboratorul fără cod. Piesele, personajele și tăvile de recepție sunt deja în proiect.",
       "schedule": [
         {
@@ -265,7 +265,7 @@
         {
           "minutes": "8-18",
           "title": "Bateria pe platformă",
-          "text": "O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă."
+          "text": "O atingere pe Sonic încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă."
         },
         {
           "minutes": "18-32",
@@ -275,12 +275,12 @@
         {
           "minutes": "32-35",
           "title": "Pauză activă",
-          "text": "Un copil joacă rolul Marei, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol."
+          "text": "Un copil joacă rolul lui Sonic, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol."
         },
         {
           "minutes": "35-48",
           "title": "Roverul intră la probe | dificil, pentru toți",
-          "text": "Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului."
+          "text": "Adăugăm camera după primul retur. Mario confirmă după a doua livrare și întoarcerea curierului."
         },
         {
           "minutes": "48-58",
@@ -290,14 +290,14 @@
         {
           "minutes": "58-60",
           "title": "Probă și salvare",
-          "text": "Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie."
+          "text": "Resetăm și îl atingem pe Sonic. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie."
         }
       ],
       "solutions": [
         "M2. Portocaliu încarcă bateria. Albastru mișcă robotul și bateria împreună. Robotul se întoarce după depunere.",
-        "M3. Galben la robot → portocaliu → stânga 8 → verde → stânga 8 → roșu la Dan."
+        "M3. Galben la robot → portocaliu → stânga 8 → verde → stânga 8 → roșu la Mario."
       ],
-      "hint": "Pentru fiecare probă apasă Stop dacă rulează, apoi Reset Characters. Atinge-o o dată pe Mara, pe scenă.",
+      "hint": "Pentru fiecare probă apasă Stop dacă rulează, apoi Reset Characters. Atinge-l o dată pe Sonic, pe scenă.",
       "backups": [
         {
           "title": "R1. Bateria fragilă | +5 min",
@@ -305,7 +305,7 @@
         },
         {
           "title": "R2. Camera are prioritate | +10 min",
-          "text": "Dan reglează întâi camera. Inversează cele două comenzi și păstrează retururile."
+          "text": "Mario reglează întâi camera. Inversează cele două comenzi și păstrează retururile."
         }
       ],
       "teacher_note": "Construim în același starter. Puzzle-ul greu face parte din oră, iar rezervele se pot începe după rezolvarea lui.",

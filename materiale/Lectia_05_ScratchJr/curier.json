@@ -5,44 +5,44 @@
   "projects": [
     {
       "key": "start",
-      "name": "L05 Club - Laboratorul fără cod",
+      "name": "L05 Sonic și Mario - Laboratorul fără cod",
       "file": "start.sjr",
-      "sha256": "b66aa036a59d38c94fb66ba74933e579c2c1f263105e9c46b060931dc62ec9c6",
+      "sha256": "af1caa187e4bdf72f335f9b61577b1b93bc8a44bff64c19f3c754295e6f4c5a9",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": []
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": []
             },
             {
@@ -116,28 +116,28 @@
     },
     {
       "key": "m1",
-      "name": "L05 Club - Bateria pe platformă",
+      "name": "L05 Sonic și Mario - Bateria pe platformă",
       "file": "m1.sjr",
-      "sha256": "d7b18755033c7bb736722018a78008e33908a977ee0c9c7624662bca161de0e1",
+      "sha256": "3464f34002af4ad6daf0676a71917f03bb00d8b2e5d587368efb5cff9cea6249",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -155,18 +155,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": []
             },
             {
@@ -270,28 +270,28 @@
     },
     {
       "key": "m2",
-      "name": "L05 Club - Prima livrare",
+      "name": "L05 Sonic și Mario - Prima livrare",
       "file": "m2.sjr",
-      "sha256": "3aac87baf100432680c3523f8979021120f19ca568718b5fa636fa3aaec85969",
+      "sha256": "0da6123d5a67628a92fab0adf4c1d7f530a934a5436f9129535741eda5467979",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -309,18 +309,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -481,28 +481,28 @@
     },
     {
       "key": "m3",
-      "name": "L05 Club - Roverul intră la probe",
+      "name": "L05 Sonic și Mario - Roverul intră la probe",
       "file": "m3.sjr",
-      "sha256": "eeec6f420def94284a88bae05f7f90cad5f3ae5950f26afdbecf0a8a43435e85",
+      "sha256": "4688dcc5ecc3b3f421a7cbae410c989333f7e96fa33697e2760b62c3e50c41c9",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -520,18 +520,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -753,28 +753,28 @@
     },
     {
       "key": "creatie",
-      "name": "L05 Club - Culoarul de service",
+      "name": "L05 Sonic și Mario - Culoarul de service",
       "file": "creatie.sjr",
-      "sha256": "e0ba3df2df09afb8c5e7d8164900b588446599bcdd8257e3661c95da2012879c",
+      "sha256": "1cd3de0eb07b0653e39669768be38f916ec36618cf2d76790f1be9da7e2921ef",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -792,18 +792,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1073,28 +1073,28 @@
     },
     {
       "key": "r1",
-      "name": "L05 Club - Bateria fragilă",
+      "name": "L05 Sonic și Mario - Bateria fragilă",
       "file": "r1.sjr",
-      "sha256": "4688de18ee5f42f9fabd55a6d4368676dfcea6510ec009c935e10ba6ea1316e7",
+      "sha256": "3612a67e6b4a5e9c32e4e938b700dbc27e5a44dfbd2b9f4aad9f76f0fd0a5240",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1112,18 +1112,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1353,28 +1353,28 @@
     },
     {
       "key": "r2",
-      "name": "L05 Club - Camera are prioritate",
+      "name": "L05 Sonic și Mario - Camera are prioritate",
       "file": "r2.sjr",
-      "sha256": "ac906fa4dfbb835fa7adc1c6eca1d6e18c8c3d52e495fe9aad6d8f89b62d97d3",
+      "sha256": "5f972d26dfb0f8c07663cd5efead79ed84ea96f947f63a182623f98ec4802897",
       "pages": [
         {
-          "background": "8341a4ff49d7ea50c8deb59d5c190ced.svg",
+          "background": "877344b0f883fc0851e501e7a1854fbc.svg",
           "focus": "mara",
           "sprites": [
             {
               "id": "mara",
-              "name": "Mara • magazie",
+              "name": "Sonic • magazie",
               "position": [
-                120,
-                100
+                105,
+                121
               ],
               "size": [
-                240,
-                200
+                110,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "789f5e57fef2b1f1c9b2ecba5a0e266c.svg",
+              "asset": "12aa43aa307dfe5fa1548aefe06f91bc.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1392,18 +1392,18 @@
             },
             {
               "id": "dan",
-              "name": "Dan • banc de probe",
+              "name": "Mario • banc de probe",
               "position": [
-                360,
-                100
+                381,
+                121
               ],
               "size": [
-                240,
-                200
+                91,
+                152
               ],
               "scale": 1,
               "shown": true,
-              "asset": "33b8e67c3bb514541c2a331d855f6bc9.svg",
+              "asset": "676867b02a5e5f33107a8ccd7f206531.svg",
               "scripts": [
                 {
                   "trigger": {

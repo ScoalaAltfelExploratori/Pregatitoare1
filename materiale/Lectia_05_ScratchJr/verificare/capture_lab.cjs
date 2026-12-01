@@ -63,7 +63,7 @@ async function scenario(browser, project) {
     await captureStage('scena');
     await capturePrograms(page, project, actors);
     await page.locator('.spritethumb').first().click();
-    await page.locator('#p1_mara').click({position: {x: 90, y: 70}, force: true});
+    await page.locator('#p1_mara').click({position: {x: 68, y: 62}});
     const transportPhoto = async () => {
       if (!['m2', 'm3', 'creatie'].includes(project.key)) return;
       const part = project.key === 'm2' ? 'baterie' : 'camera';

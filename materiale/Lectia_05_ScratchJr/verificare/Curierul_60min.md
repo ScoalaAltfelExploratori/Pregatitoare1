@@ -1,13 +1,13 @@
 # Robotul curier · verificarea laboratorului
 
-Pe 1 decembrie 2026 am importat separat cele șapte proiecte „L05 Club”, cu Mara și Dan copii, în ScratchJr Desktop Reborn, folosind Open din galerie. Am deschis fiecare proiect, am selectat personajele în editor pentru capturi, apoi am apăsat pe Mara în scenă. Am înregistrat pozițiile afișate, starea programului și apariția replicii lui Dan.
+Pe 1 decembrie 2026 am importat separat cele șapte proiecte „L05 Sonic și Mario”, cu Sonic și Mario, în ScratchJr Desktop Reborn, folosind Open din galerie. Am deschis fiecare proiect, am selectat personajele în editor pentru capturi, apoi am apăsat pe Sonic în scenă. Am înregistrat pozițiile afișate, starea programului și apariția replicii lui Mario.
 
 | Proiect | Ce s-a văzut în browser | Captură |
 | --- | --- | --- |
 | Starter | Scenă cu șase personaje selectabile și programe goale. | [Start](../capturi_laborator/start-scena.jpg) |
 | M1 | Bateria urcă pe platforma curierului staționat. Camera rămâne la magazie. | [Final M1](../capturi_laborator/m1-final.jpg) |
-| M2 | Bateria călătorește cu robotul și rămâne la fulger. După retur, Dan spune „Am bateria!”. | [Final M2](../capturi_laborator/m2-final.jpg) |
-| M3 | Bateria și camera sunt încărcate pe rând. Dan confirmă după al doilea retur. | [Final M3](../capturi_laborator/m3-final.jpg) |
+| M2 | Bateria călătorește cu robotul și rămâne la fulger. După retur, Mario spune „Am bateria!”. | [Final M2](../capturi_laborator/m2-final.jpg) |
+| M3 | Bateria și camera sunt încărcate pe rând. Mario confirmă după al doilea retur. | [Final M3](../capturi_laborator/m3-final.jpg) |
 | Creație | Robotul trece pe deasupra barierei încărcat și gol. Ambele piese ajung în tăvi. | [Traseul](../capturi_laborator/creatie-robot-0.jpg) |
 | R1 | Încărcarea lentă a bateriei durează aproximativ două secunde până la plecare, față de una în M3. Transportul rămâne sincronizat. | [Firul bateriei](../capturi_laborator/r1-baterie-0.jpg) |
 | R2 | Camera ajunge prima în tava cu obiectiv. Bateria este ridicată după retur. | [Comenzile inversate](../capturi_laborator/r2-robot-0.jpg) |

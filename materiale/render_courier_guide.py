@@ -14,14 +14,14 @@ TEAL = colors.HexColor('#14546a')
 NAMES = {'onclick':'La atingere','onmessage':'Primește','message':'Trimite','up':'Sus','down':'Jos',
          'forward':'Dreapta','back':'Stânga','say':'Spune','setspeed':'Viteză'}
 VALUES = {'Orange':'portocaliu','Blue':'albastru','Green':'verde','Purple':'mov','Yellow':'galben','Red':'roșu','null':''}
-STORY = 'Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?'
+STORY = 'Sonic și Mario au construit un rover la clubul de robotică. Mario îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Sonic are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?'
 TASKS = {
-    'm1': ('Bateria pe platformă', 'Mara dă comanda. Bateria urcă pe platformă, iar robotul așteaptă la magazie.', 'Bateria pornește cu două coloane la stânga platformei și trei rânduri mai jos. Camera rămâne pe loc.'),
-    'm2': ('Prima livrare', 'Adaugă transportul până la banc. Dan confirmă primirea bateriei după ce curierul revine gol.', 'Albastrul pornește aceleași opt mișcări la robot și la baterie. Descărcarea continuă după transport. Robotul așteaptă întreaga livrare înainte de retur.'),
-    'm3': ('Roverul intră la probe', 'Puzzle greu. O singură atingere pe Mara trebuie să livreze bateria și camera în tăvile lor. Dan dă undă verde după ambele retururi.', 'Introdu verde după primul retur și mută roșu după al doilea. Înainte de probă, arată blocul la care camera are voie să plece.'),
+    'm1': ('Bateria pe platformă', 'Sonic dă comanda. Bateria urcă pe platformă, iar robotul așteaptă la magazie.', 'Bateria pornește cu două coloane la stânga platformei și trei rânduri mai jos. Camera rămâne pe loc.'),
+    'm2': ('Prima livrare', 'Adaugă transportul până la banc. Mario confirmă primirea bateriei după ce curierul revine gol.', 'Albastrul pornește aceleași opt mișcări la robot și la baterie. Descărcarea continuă după transport. Robotul așteaptă întreaga livrare înainte de retur.'),
+    'm3': ('Roverul intră la probe', 'Puzzle greu. O singură atingere pe Sonic trebuie să livreze bateria și camera în tăvile lor. Mario dă undă verde după ambele retururi.', 'Introdu verde după primul retur și mută roșu după al doilea. Înainte de probă, arată blocul la care camera are voie să plece.'),
     'creatie': ('Culoarul de service', 'O porțiune de podea este în lucru. Mută bariera în mijlocul traseului și alege pe unde trece curierul, inclusiv la întoarcere.', 'Modelul urcă trei rânduri, traversează opt coloane și coboară trei rânduri. Copiază ocolul la piesele transportate. La retur, numai robotul ocolește.'),
-    'r1': ('Bateria fragilă', 'Mara cere încărcare lentă pentru bateria de probă. După ce piesa s-a așezat, curierul poate circula normal.', 'Pune Viteză lentă înaintea ridicării și Viteză normală înainte de albastru. Verifică dacă bateria rămâne pe platformă la fiecare pas.'),
-    'r2': ('Camera are prioritate', 'Dan vrea să regleze întâi unghiul camerei la banc. Livrați camera prima, apoi bateria pentru proba motoarelor.', 'Schimbă ordinea comenzilor verde și portocaliu la robot. Aceleași piese ajung în aceleași tăvi. Confirmarea rămâne după ultimul retur.')}
+    'r1': ('Bateria fragilă', 'Sonic cere încărcare lentă pentru bateria de probă. După ce piesa s-a așezat, curierul poate circula normal.', 'Pune Viteză lentă înaintea ridicării și Viteză normală înainte de albastru. Verifică dacă bateria rămâne pe platformă la fiecare pas.'),
+    'r2': ('Camera are prioritate', 'Mario vrea să regleze întâi unghiul camerei la banc. Livrați camera prima, apoi bateria pentru proba motoarelor.', 'Schimbă ordinea comenzilor verde și portocaliu la robot. Aceleași piese ajung în aceleași tăvi. Confirmarea rămâne după ultimul retur.')}
 TIMES = {'m1':'8–18 min','m2':'18–32 min','m3':'35–48 min · dificil','creatie':'48–58 min','r1':'Rezervă · +5 min','r2':'Rezervă · +10 min'}
 
 
@@ -71,13 +71,20 @@ def render_appendix(dest,start_page=2):
     y=para(c,STORY,34,y,W-68,12)-10
     y=picture(c,'start-scena.jpg',34,y,365)-12
     for title,body in [
-        ('Pregătire', 'Importă proiectul de pornire pe fiecare tabletă înaintea orei. Mara, Dan, curierul, bateria, camera și bariera sunt personaje selectabile. Starterul are toate imaginile și firele goale.'),
-        ('Citește scena', 'Mara lucrează la stânga. Dan așteaptă la dreapta. Arată platforma curierului și cele două tăvi de recepție. Fulgerul marchează bateria, cercul marchează obiectivul camerei.'),
-        ('Probă', 'Selectează în stânga personajul căruia îi construiești firul. Pentru pornire apasă Stop dacă rulează, apoi Reset Characters și atinge-o pe Mara în scenă. Așteaptă sfârșitul înainte de următoarea probă.')]:
+        ('Pregătire', 'Importă proiectul de pornire pe fiecare tabletă înaintea orei. Sonic, Mario, curierul, bateria, camera și bariera sunt personaje selectabile. Starterul are toate imaginile și firele goale.'),
+        ('Citește scena', 'Sonic lucrează la stânga. Mario așteaptă la dreapta. Arată platforma curierului și cele două tăvi de recepție. Fulgerul marchează bateria, cercul marchează obiectivul camerei.'),
+        ('Probă', 'Selectează în stânga personajul căruia îi construiești firul. Pentru pornire apasă Stop dacă rulează, apoi Reset Characters și atinge-l pe Sonic în scenă. Așteaptă sfârșitul înainte de următoarea probă.')]:
         y=para(c,title,34,y,W-68,12,TEAL,True)-4
         y=para(c,body,34,y,W-68,11)-8
-    para(c,'În browser, dacă un plic apare gol la import, deschide săgeata de sub bloc și alege din nou culoarea indicată pe pagina misiunii.',34,y,W-68,10)
-    assert y>80
+    y=para(c,'În browser, dacă un plic apare gol la import, deschide săgeata de sub bloc și alege din nou culoarea indicată pe pagina misiunii.',34,y,W-68,10)-14
+    for label,url in [('Costumul lui Sonic de Kenciby-on-fn','https://scratch.mit.edu/projects/604694919/'),
+                      ('Costumul lui Mario de mightyguy11','https://scratch.mit.edu/projects/17082527/')]:
+        c.setFont('Body',9)
+        c.setFillColor(TEAL)
+        c.drawString(34,y,label)
+        c.linkURL(url,(34,y-2,34+c.stringWidth(label,'Body',9),y+9))
+        y-=13
+    assert y>45
     c.showPage();number+=1
     manifest=json.loads((ROOT/'curier.json').read_text(encoding='utf-8'))
     for entry in manifest['projects']:
@@ -113,7 +120,7 @@ def render_appendix(dest,start_page=2):
         else:
             y=para(c,'Camera și bariera rămân pe loc. Ambele au spațiul de programare gol.',34,y,W-68,10)-8
         if separate:
-            y=para(c,'Proba reușește când ambele piese rămân în tăvile marcate, robotul revine la Mara și Dan spune „Pot testa roverul!”. Bariera rămâne fără cod.',34,y,W-68,10.5)-5
+            y=para(c,'Proba reușește când ambele piese rămân în tăvile marcate, robotul revine la Sonic și Mario spune „Pot testa roverul!”. Bariera rămâne fără cod.',34,y,W-68,10.5)-5
         assert y>38,(key,y)
         c.showPage();number+=1
     c.save()

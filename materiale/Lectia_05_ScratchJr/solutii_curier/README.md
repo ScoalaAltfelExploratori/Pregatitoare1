@@ -1,6 +1,6 @@
 # Robotul curier · laboratorul roverului
 
-Pentru elevi, importă primul fișier înaintea orei. Celelalte șase sunt soluțiile pe etape. Fiecare proiect include cei doi copii și echipamentul clubului. În galerie, numele versiunilor cu Mara și Dan începe cu „L05 Club”.
+Pentru elevi, importă primul fișier înaintea orei. Celelalte șase sunt soluțiile pe etape. Fiecare proiect include ambele personaje și echipamentul clubului. În galerie, numele versiunilor cu Sonic și Mario începe cu „L05 Sonic și Mario”.
 
 - [Laboratorul fără cod](start.sjr)
 - [Bateria pe platformă](m1.sjr)
@@ -10,6 +10,6 @@ Pentru elevi, importă primul fișier înaintea orei. Celelalte șase sunt solu�
 - [Bateria fragilă](r1.sjr)
 - [Camera are prioritate](r2.sjr)
 
-Într-o soluție, apasă Reset Characters, apoi atinge-o pe Mara la postul din stânga.
+Într-o soluție, apasă Reset Characters, apoi atinge-l pe Sonic la postul din stânga.
 
 [Ghid cu programe ilustrate](../Ghid_profesor_Lectia_05.pdf) · [Revenire la lecție](../index.html)

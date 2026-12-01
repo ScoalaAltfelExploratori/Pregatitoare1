@@ -43,7 +43,7 @@ Duratele sunt ținte de predare, nu timpi măsurați cu această clasă. În fi�
 ## Aceeași rutină la fiecare probă
 
 1. Selectăm personajul și identificăm firul corect. Plicurile pereche au aceeași culoare; semnificația culorii este locală proiectului.
-2. Pregătim startul după instrucțiunile lecției. L1–2, L6–7: Stop, pagina inițială dacă există, Reset Characters, apoi Steag. În L2 atingem paznicul după pornirea animațiilor. L3: pagina 1, Stop, Reset Characters, Steag, apoi o singură atingere pe autobuz. L4: Steag la M1–M2, atingerea dirijoarei din M3. L5: Reset Characters, apoi o atingere pe Mara, în magazie. L8–10: Stop, apoi Steag; în L8 nu apăsăm Steag între comenzile telecomenzii.
+2. Pregătim startul după instrucțiunile lecției. L1–2, L6–7: Stop, pagina inițială dacă există, Reset Characters, apoi Steag. În L2 atingem paznicul după pornirea animațiilor. L3: pagina 1, Stop, Reset Characters, Steag, apoi o singură atingere pe autobuz. L4: Steag la M1–M2, atingerea dirijoarei din M3. L5: Reset Characters, apoi o atingere pe Sonic, în magazie. L8–10: Stop, apoi Steag; în L8 nu apăsăm Steag între comenzile telecomenzii.
 3. Prezicem rezultatul, rulăm și verificăm ținta vizibilă. Nu mutăm obiectele cu degetul în timpul unei probe automate.
 4. Salvăm prin revenire în galerie și redeschidem. Pentru o probă completă cu pagini revenim la pagina 1.
 

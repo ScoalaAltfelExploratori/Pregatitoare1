@@ -10,7 +10,7 @@ Materialele și explicațiile pentru copii vor fi în română, cu pictograme ș
 
 Înaintea celor zece întâlniri practice avem [Lecția 0 — Picnicul întrerupt de ploaie](../scratchjr/lectia-0/index.html): 50 de minute la proiector, conduse de profesor în ScratchJr. Proiectul nativ are patru pagini: ocolirea gardului, culesul merelor, masa prietenilor și adăpostirea de ploaie; cinci rezerve extind povestea, repetarea și statuile. Copiii propun codul, prezic rezultatul și vin pe rând la laptop. Adunările și scăderile 0–10 sprijină deciziile din poveste: câte mere mai culegem, pentru cine le păstrăm pe cele rămase și câți prieteni mai trebuie adăpostiți. [Proiecte și instrucțiuni](Lectia_00_ScratchJr/README.md). Numerotarea lecțiilor 1–10 rămâne aceeași.
 
-Folosim blocurile standard ScratchJr. Lecțiile 1–4 folosesc resursele instalate. Lecțiile 5–10 adaugă resurse noi: laboratorul cu Mara, Dan și piesele roverului; atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. Fiecare starter include toate imaginile. Importăm o singură dată pe fiecare tabletă, înaintea orei; nu copiem imagini separat. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
+Folosim blocurile standard ScratchJr. Lecțiile 1–4 folosesc resursele instalate. Lecțiile 5–10 adaugă resurse noi: laboratorul cu Sonic, Mario și piesele roverului; atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. Fiecare starter include toate imaginile. Importăm o singură dată pe fiecare tabletă, înaintea orei; nu copiem imagini separat. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
 
 Profesorul arată un pas, copiii îl fac în propriul proiect, apoi continuăm. Scenele de început se construiesc împreună, cu excepția Lecțiilor 5–10: pornim din scenele importate și construim programele. Soluțiile pregătite rămân referințe opționale pentru profesor.
 
@@ -28,7 +28,7 @@ Păstrăm aceeași tabletă pentru fiecare copil. Lecția 2 începe un muzeu nou
 | 2 | Earth, Planet, Father, Empty Room | Proiect nou; exponate animate, oprire și reluare după inspecție |
 | 3 | Bus, trei Child, Suburbs, Beach Day; Park la creație și rezervă | Urcare, scene, coborâre; 60 min |
 | 4 | Theatre, două Teen, Mother și Pop | Ritmuri finite, două runde dirijate, final; 60 min |
-| 5 | Laborator cu magazie și banc de probe, Mara, Dan, curier, baterie, cameră și barieră | Încărcare, livrare, retur și două curse autonome; 60 min |
+| 5 | Laborator cu magazie și banc de probe, Sonic, Mario, curier, baterie, cameră și barieră | Încărcare, livrare, retur și două curse autonome; 60 min |
 | 6 | Robot, încărcător, resturi, ușă și butoane în starter; Pop standard | Încărcare, curățenie și acces; 60 min; un import înainte de oră |
 | 7 | Robot industrial, șasiu, roți, rover complet, far, banc și fabrică în starter | Montaj în paralel, probă și plecare; 60 min; un import înaintea orei |
 | 8 | ROV, capsulă, platformă, stâncă, butoane și fundal subacvatic în starter | Telecomandă, recuperare, transport și depunere; 60 min; un import înaintea orei |
@@ -143,15 +143,15 @@ Trei copii vin din locuri diferite. Autobuzul așteaptă să urce toți; la plaj
 
 ## Lecția 5 Robotul curier
 
-Mara și Dan au construit un rover la clubul de robotică. Dan îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Mara are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
+Sonic și Mario au construit un rover la clubul de robotică. Mario îl pregătește pentru prima probă. Îi trebuie bateria ca să pornească motoarele și camera ca să urmărească linia de pe pistă. Sonic are ambele piese la magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
 
 - 0-8 min · **Descoperim laboratorul.** Găsim roverul, piesele din magazie, platforma cu un loc și cele două tăvi de la banc.
-- 8-18 min · **Bateria pe platformă.** O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă.
+- 8-18 min · **Bateria pe platformă.** O atingere pe Sonic încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă.
 - 18-32 min · **Prima livrare.** Robotul și bateria parcurg împreună opt pătrățele. Bateria ajunge la fulger. Robotul revine gol.
-- 32-35 min · **Pauză activă.** Un copil joacă rolul Marei, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol.
-- 35-48 min · **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului.
+- 32-35 min · **Pauză activă.** Un copil joacă rolul lui Sonic, altul mimează curierul. Clasa dă semnalul pentru fiecare retur gol.
+- 35-48 min · **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Mario confirmă după a doua livrare și întoarcerea curierului.
 - 48-58 min · **Creație · culoarul de service.** Așază bariera pe traseu. Alege și programează un ocol pe care să încapă robotul cu piesa și la dus, și la întors.
-- 58-60 min · **Probă și salvare.** Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie.
+- 58-60 min · **Probă și salvare.** Resetăm și îl atingem pe Sonic. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie.
 
 Rezervele sunt încărcarea lentă a bateriei (+5 min) și livrarea cu prioritate a camerei (+10 min).
 

@@ -2,7 +2,7 @@
 
 27 noiembrie 2026. Rezultat: **PASS** pentru verificările descrise mai jos. [Rezultatele automate](course-results.json) · [Parcursul cursului](../../scratchjr/parcurs.html) · [PDF complet](../Plan_lectii_ScratchJr_60min.pdf).
 
-**Actualizare la 1 decembrie.** Lecția 5 folosește acum laboratorul roverului. Am importat toate cele șapte proiecte și am verificat transportul bateriei și al camerei, ambele retururi și confirmarea lui Dan. [Probe și capturi](../Lectia_05_ScratchJr/verificare/Curierul_60min.md).
+**Actualizare la 1 decembrie.** Lecția 5 folosește acum laboratorul roverului. Am importat toate cele șapte proiecte și am verificat transportul bateriei și al camerei, ambele retururi și confirmarea lui Mario. [Probe și capturi](../Lectia_05_ScratchJr/verificare/Curierul_60min.md).
 
 ## Revizia cursului din 27 noiembrie
 
@@ -30,7 +30,7 @@ Am importat din nou proiectul dificil al fiecărei lecții în [ScratchJr Deskto
 | 2 | M3, inspecția completă | Ambele exponate stau pe durata drumului paznicului și reiau rotația la întoarcere | [Imagine](lectia-02.jpg) |
 | 3 | M3, trei pasageri | Călătoria ajunge pe pagina 2; coborârea are loc după oprirea autobuzului | [Imagine](lectia-03.jpg) |
 | 4 | M3, două runde | Patru sărituri la A, șase la B, apoi terminarea programului | [Imagine](lectia-04.jpg) |
-| 5 | M3, două livrări | Bateria și camera ajung în tăvile lor. Curierul revine la Mara înainte de răspunsul lui Dan (1 decembrie) | [Imagine](../Lectia_05_ScratchJr/capturi_laborator/m3-final.jpg) |
+| 5 | M3, două livrări | Bateria și camera ajung în tăvile lor. Curierul revine la Sonic înainte de răspunsul lui Mario (1 decembrie) | [Imagine](../Lectia_05_ScratchJr/capturi_laborator/m3-final.jpg) |
 | 6 | M4, misiunea completă | Trecere în atelier, trei resturi strânse, intrare numai după ridicarea ușii | [Imagine](lectia-06.jpg) |
 | 7 | M3, rover complet | Roțile sunt montate înaintea probei; două clipiri, roverul pleacă | [Imagine](lectia-07.jpg) |
 | 8 | M3, pilotaj și depunere | Patru direcții, recuperare, transport solidar; după depunere robotul pleacă și capsula rămâne | [Imagine](lectia-08.jpg) |
