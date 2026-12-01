@@ -22,6 +22,11 @@ OUT = ROOT / "scratchjr/resurse"
 STOCK_REV = "919482d724904a560d6c77dab06240341584c502"
 STOCK_URL = f"https://raw.githubusercontent.com/jfo8000/ScratchJr-Desktop/{STOCK_REV}/"
 PUBLIC = "https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/resurse/"
+WEB_EDITOR = "https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/index.html"
+WEB_PNG_CREDITS = {5: [
+    ("Sonic (SEGA)", "Kenciby-on-fn", "https://scratch.mit.edu/projects/604694919/"),
+    ("Mario (Nintendo)", "mightyguy11", "https://scratch.mit.edu/projects/17082527/"),
+]}
 SLUGS = "stafeta muzeu autobuz spectacol curier atelier fabrica submarin reciclare gradinar".split()
 BACKDROPS = ["Parc", "Sala muzeului", "Drumul și plaja", "Scenă", "Laboratorul de robotică",
              "Atelierul", "Fabrica de roboți", "Fundul mării", "Stația de reciclare", "Sera"]
@@ -111,6 +116,44 @@ def png(image):
     return buffer.getvalue()
 
 
+def web_png_pack(lesson, files, credits):
+    n = lesson["number"]
+    stem = f"lectia-{n:02}-png"
+    folder = OUT / stem
+    folder.mkdir(exist_ok=True)
+    entries, cards = {}, {"Decoruri": [], "Personaje": []}
+    for (kind, asset), svg in lesson["drawings"].items():
+        if kind == "characters":
+            actor = lesson["samples"][asset]
+            label, group = actor["name"], "Personaje"
+            # Reborn adds uploaded costumes at half their pixel size on the stage.
+            width = round(2 * actor["size"][0] * actor["scale"])
+        else:
+            label, group, width = BACKDROPS[n - 1], "Decoruri", 480
+        filename = slug(label) + ".png"
+        data = resvg_py.svg_to_bytes(svg_string=svg.decode("utf-8-sig"), width=width)
+        (folder / filename).write_bytes(data)
+        entries[f"{group}/{filename}"] = data
+        cards[group].append(f'<a href="{filename}" download><img src="{filename}" alt=""><span>{escape(label)}</span></a>')
+    for path, data in entries.items():
+        files["PNG/" + path] = data
+    instructions = ("Descarcă și extrage imaginile. Într-un proiect nou, apasă + sub personaje sau "
+                    "pictograma peisaj pentru decor. În galerie apasă pictograma de import de lângă pensulă. "
+                    "Alege fișierul PNG, selectează miniatura nouă și confirmă cu bifa.")
+    entries["Citeste-ma.txt"] = ("\n".join([lesson["title"], instructions, WEB_EDITOR, *credits])).encode("utf-8-sig")
+    archive(OUT / (stem + ".zip"), entries)
+    template = Path(__file__).with_name("web_png_resources.html.in").read_text(encoding="utf-8")
+    sources = " · ".join(f'<a href="{url}">{escape(character)} de {escape(author)}</a>'
+                         for character, author, url in WEB_PNG_CREDITS[n])
+    for marker, value in {
+        "TITLE": escape(lesson["title"]), "NUMBER": str(n), "TWO_DIGITS": f"{n:02}", "STEM": stem,
+        "EDITOR": WEB_EDITOR, "BACKDROPS": "\n".join(cards["Decoruri"]), "ACTORS": "\n".join(cards["Personaje"]),
+        "CREDITS": f'<footer class="site-footer">Costume din Scratch · {sources}</footer>' if sources else ""
+    }.items():
+        template = template.replace("{{" + marker + "}}", value)
+    (folder / "index.html").write_text(template, "utf-8", newline="\n")
+
+
 def resource_packs(lessons, stock):
     total = {}
     credits = {
@@ -142,9 +185,11 @@ def resource_packs(lessons, stock):
             files.update(credits)
             index += ["", "Biblioteca ScratchJr Desktop (MIT). Licența și mărcile se găsesc în Credite/.",
                       f"https://github.com/jfo8000/ScratchJr-Desktop/tree/{STOCK_REV}/src/app"]
-        if n == 5:
-            index += ["", "Sonic (SEGA), costum de Kenciby-on-fn: https://scratch.mit.edu/projects/604694919/",
-                      "Mario (Nintendo), costum de mightyguy11: https://scratch.mit.edu/projects/17082527/"]
+        if n in WEB_PNG_CREDITS:
+            costume_credits = [f"{character}, costum de {author}: {url}" for character, author, url in WEB_PNG_CREDITS[n]]
+            index += ["", *costume_credits]
+            web_png_pack(l, files, costume_credits)
+            index += ["", "În editorul web folosește imaginile din folderul PNG. Importă decorul prin butonul peisaj și personajele prin +."]
         index += ["", "În ScratchJr pentru Android, deschide biblioteca .sjr de pe pagina cursului.",
                   "Apoi poți adăuga aceste imagini în proiecte noi. O imagine poate avea mai multe roluri.", PUBLIC]
         files["Citeste-ma.txt"] = "\n".join(index).encode("utf-8-sig")
@@ -217,13 +262,15 @@ def lesson_cards(lessons, thumbs):
             roles.append(f"{', '.join(names)} ({asset[:-4]})" if n <= 4 else ", ".join(names))
         bgs = [name[:-4] if n <= 4 else BACKDROPS[n-1] for kind, name in lesson["drawings"] if kind == "backgrounds"]
         sound = "<p><strong>Sunet</strong> · Pop</p>" if lesson["sounds"] else ""
+        web_link = (f'<a href="lectia-{n:02}-png/index.html">Imagini PNG pentru editorul web</a>'
+                    if n in WEB_PNG_CREDITS else "")
         cards.append(f'''<li class="lesson-card" id="lectia-{n:02}">
 <img src="lectia-{n:02}.png" width="90" height="72" style="object-fit:contain" alt="" loading="lazy">
 <span class="lesson-number">Lecția {n:02}</span><h3>{escape(lesson["title"])}</h3>
 <p>{"În biblioteca instalată în ScratchJr." if n <= 4 else 'Din <a href="#biblioteca">biblioteca pentru tabletă</a>.'}</p>
 <details><summary>Ce găsesc în lecție?</summary><p><strong>Personaje și obiecte</strong> · {escape(" / ".join(roles))}</p>
 <p><strong>Decoruri</strong> · {escape(", ".join(bgs))}</p>{sound}</details>
-<div class="resources"><a href="lectia-{n:02}.zip" download>Imaginile lecției · ZIP</a>
+<div class="resources">{web_link}<a href="lectia-{n:02}.zip" download>Imaginile lecției · ZIP</a>
 <a href="{base}/solutii_{lesson["key"]}/{core}.sjr" download>Puzzle cu cod · SJR</a>
 <a href="{base}/index.html">Deschide lecția {n}</a></div></li>''')
     return "\n".join(cards)

@@ -5,12 +5,30 @@ from pathlib import Path
 import unittest
 from zipfile import ZipFile
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 DOWNLOADS = ROOT / "scratchjr/resurse"
 COURSE = "stafeta muzeu autobuz spectacol curier atelier fabrica submarin reciclare gradinar".split()
 
 
 class TabletResources(unittest.TestCase):
+    def test_courier_png_downloads_match_the_lesson_art(self):
+        folder = DOWNLOADS / "lectia-05-png"
+        with ZipFile(DOWNLOADS / "lectia-05.zip") as lesson, ZipFile(folder.with_suffix(".zip")) as pngs:
+            svg_names = {Path(p).with_suffix(".png").as_posix() for p in lesson.namelist() if p.endswith(".svg")}
+            self.assertEqual(svg_names, {p for p in pngs.namelist() if p.endswith(".png")})
+            for name in svg_names:
+                download = folder / Path(name).name
+                self.assertEqual(download.read_bytes(), pngs.read(name))
+                self.assertEqual(download.read_bytes(), lesson.read("PNG/" + name))
+                with Image.open(download) as image:
+                    self.assertEqual(image.format, "PNG")
+                    if name.startswith("Personaje/"):
+                        self.assertEqual(image.getchannel("A").getextrema(), (0, 255))
+                    else:
+                        self.assertEqual(image.size, (480, 360))
+
     def test_asset_coverage_and_runnable_examples(self):
         with ZipFile(DOWNLOADS / "biblioteca.sjr") as library, ZipFile(DOWNLOADS / "toate-resursele.zip") as full:
             data = json.loads(library.read("project/data.json"))["json"]

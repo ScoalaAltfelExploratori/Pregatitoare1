@@ -15,3 +15,7 @@ Pe 1 decembrie 2026 am importat separat cele șapte proiecte „L05 Sonic și Ma
 [Rularea în browser](capture_lab.cjs) selectează culorile existente din meniurile blocurilor pentru ca plicurile să apară și în capturile de la primul import. [Verificatorul](check_curier.py) compară amprentele proiectelor cu cele ale versiunilor importate și verifică pozițiile pe parcurs, ordinea, răspunsul final și distanța față de barieră. [Observații M3](../capturi_laborator/m3.json). [PDF cu programele tuturor etapelor](../Ghid_profesor_Lectia_05.pdf).
 
 Mediul probei a fost [ScratchJr Desktop Reborn](https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html) în Chrome pe PC. Importul pe tableta Lenovo și ritmul unei ore cu elevii rămân de probat la clasă.
+
+## Importul imaginilor PNG
+
+Într-un proiect nou, am adăugat laboratorul prin galeria de decoruri. Prin galeria de personaje am adăugat pe rând Sonic, Mario, robotul, bateria, camera și bariera. Toate cele șapte miniaturi au apărut la import. Am comparat imaginile de pe scenă cu PNG-urile descărcabile, inclusiv transparența, apoi am revenit în galeria proiectelor și am redeschis proiectul salvat. Toate cele șapte imagini s-au păstrat. [Imaginile testate](../../../scratchjr/resurse/lectia-05-png/index.html)

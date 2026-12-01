@@ -6,4 +6,6 @@ O oră, cu puzzle greu în bază, zece minute de creație și două rezerve. În
 
 [Pagina lecției](index.html) · [Ghidul profesorului](ghid-profesor.html) · [PDF cu capturi](Ghid_profesor_Lectia_05.pdf) · [Șapte proiecte](solutii_curier/README.md) · [Testarea în browser](verificare/Curierul_60min.md) · [Proveniența ilustrațiilor](resurse_curier/README.md)
 
+În ScratchJr Desktop Reborn poți construi scena dintr-un proiect nou. Descarcă decorul și cele șase personaje și obiecte în format PNG, individual sau într-un singur ZIP. În galerie, folosește butonul de import de lângă pensulă, selectează imaginea și confirmă cu bifa. [Imagini PNG pentru editorul web](../../scratchjr/resurse/lectia-05-png/index.html)
+
 [Arhivă · Fabrica de ritmuri, 50 min](README_50min.md)
