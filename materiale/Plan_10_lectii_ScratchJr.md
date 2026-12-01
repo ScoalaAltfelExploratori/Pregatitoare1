@@ -10,7 +10,7 @@ Materialele și explicațiile pentru copii vor fi în română, cu pictograme ș
 
 Înaintea celor zece întâlniri practice avem [Lecția 0 — Picnicul întrerupt de ploaie](../scratchjr/lectia-0/index.html): 50 de minute la proiector, conduse de profesor în ScratchJr. Proiectul nativ are patru pagini: ocolirea gardului, culesul merelor, masa prietenilor și adăpostirea de ploaie; cinci rezerve extind povestea, repetarea și statuile. Copiii propun codul, prezic rezultatul și vin pe rând la laptop. Adunările și scăderile 0–10 sprijină deciziile din poveste: câte mere mai culegem, pentru cine le păstrăm pe cele rămase și câți prieteni mai trebuie adăpostiți. [Proiecte și instrucțiuni](Lectia_00_ScratchJr/README.md). Numerotarea lecțiilor 1–10 rămâne aceeași.
 
-Folosim blocurile standard ScratchJr. Lecțiile 1–4 folosesc resursele instalate. Lecțiile 5–10 adaugă resurse noi: laboratorul cu Sonic, Mario și piesele roverului; atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. Fiecare starter include toate imaginile. Importăm o singură dată pe fiecare tabletă, înaintea orei; nu copiem imagini separat. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
+Folosim blocurile standard ScratchJr. Lecțiile 1–4 folosesc resursele instalate. Lecțiile 5–10 adaugă resurse noi: laboratorul cu Sonic, Mario și piesele roverului; atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. [Biblioteca pentru Android](../scratchjr/resurse/index.html) adaugă toate aceste imagini printr-un singur import pe tabletă. Elevii le pot alege în proiecte noi. Pentru pozițiile exacte din capturile PDF, profesorul poate folosi și scena pregătită a lecției. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
 
 Profesorul arată un pas, copiii îl fac în propriul proiect, apoi continuăm. Scenele de început se construiesc împreună, cu excepția Lecțiilor 5–10: pornim din scenele importate și construim programele. Soluțiile pregătite rămân referințe opționale pentru profesor.
 
@@ -66,7 +66,7 @@ Profesorul cere o predicție înainte de rulare, o alegere făcută de copil și
 | 9 | [Ghidul blocurilor](https://www.scratchjr.org/explore/blocks) | Lot mixt și două locuri la plastic; fără creație proprie | 60 min, puzzle greu în bază |
 | 10 | [Ghidul blocurilor](https://www.scratchjr.org/explore/blocks) | Udare și gestionarea apei; fără creație proprie | 60 min, puzzle greu în bază |
 
-Exemplele sunt adaptate la personajele și blocurile cunoscute. La Lecțiile 5–10 pregătim înaintea fiecărei ore un import SJR cu resursele noi; Lecțiile 1–4 se construiesc din biblioteca instalată. [Surse și adaptări](Surse_oficiale_ScratchJr.md).
+Exemplele sunt adaptate la personajele și blocurile cunoscute. La lecțiile 5–10 folosim biblioteca importată sau scena pregătită a lecției; Lecțiile 1–4 se construiesc din biblioteca instalată. [Surse și adaptări](Surse_oficiale_ScratchJr.md).
 
 ## Parcursul celor 10 lecții
 
@@ -262,7 +262,7 @@ Pentru fiecare întâlnire pregătim același pachet:
 - O fișă pentru profesor: obiectiv, demonstrație, întrebări, dificultăți probabile și criteriul de reușită.
 - Două cartonașe vizuale pentru exercițiile de bază, cu o cerință scurtă și rezultatul așteptat.
 - Un cartonaș cu exercițiul dificil, ținta observabilă și indicii progresive; este inclus în fiecare lecție și prezentat tuturor.
-- Un proiect demonstrativ opțional pe dispozitivul profesorului și pașii de construire din biblioteca aplicației. Excepție: pentru Lecțiile 5–10 distribuim starterul cu resursele noi înaintea orei.
+- Un proiect demonstrativ opțional pe dispozitivul profesorului și pașii de construire din biblioteca aplicației. Pentru lecțiile 5–10 distribuim o dată biblioteca de imagini. Scena pregătită și exemplul cu cod sunt disponibile separat.
 - Întrebări și indicii pentru dificultățile care apar în proiectele construite de copii; nu pregătim programe greșite pe care copiii să le copieze.
 - O observație scurtă după predare, pentru ajustarea întâlnirii următoare.
 

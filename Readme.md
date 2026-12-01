@@ -6,6 +6,10 @@ Cursul ScratchJr și jocurile Robo Explorator, în limba română, pentru clasa 
 
 [Meniul principal](https://scoalaaltfelexploratori.github.io/Pregatitoare1/) · [Cele 10 lecții ScratchJr](https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/) · [Exercițiile originale Robo](https://scoalaaltfelexploratori.github.io/Pregatitoare1/robo/) · [Acasă cu Robo](https://scoalaaltfelexploratori.github.io/Pregatitoare1/robo/?adventure=home)
 
+## Resurse pe tableta elevului
+
+[Pagina de descărcări pentru cele zece lecții](scratchjr/resurse/index.html) are un cod QR pentru clasă. În Android, deschide biblioteca SJR o dată cu ScratchJr. Într-un proiect nou, alege un personaj cu **+** sau un decor cu pictograma peisaj. Primele patru lecții folosesc biblioteca instalată. Pentru fiecare lecție există și imaginile în ZIP și puzzle-ul cu cod gata de rulat.
+
 ## Meniul siteului
 
 - [Lecția 0 · Picnicul întrerupt de ploaie](scratchjr/lectia-0/index.html): proiect nativ `.sjr` cu patru scene editabile, puzzle-uri 0–10, sunete și două rezerve. Lecția se prezintă în ScratchJr de pe laptop. [Instrucțiuni](materiale/Lectia_00_ScratchJr/README.md).

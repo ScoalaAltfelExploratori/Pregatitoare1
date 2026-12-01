@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resurse pentru tabletă · Cele 10 lecții ScratchJr</title>
+<meta name="description" content="Descarcă o singură dată personajele și decorurile pentru cele zece lecții. Alege imagini sau un puzzle programat pentru fiecare lecție.">
+<link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../site-navigation.css">
+<style>.setup{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;background:#edf5ed;border:1px solid #c6dfcd;border-radius:18px}.setup ol{padding-left:1.45em;margin-bottom:0}.setup li+li{margin-top:.45em}.setup figure{margin:0;text-align:center;flex:none}.setup img{width:128px;height:128px;display:block;margin:auto}.setup figcaption{font-size:.84rem}.lesson-card>img{float:right;align-self:flex-end;margin-bottom:-42px}.lesson-card>.lesson-number{margin:8px 105px 22px 0}.lesson-card details{width:100%;margin-bottom:14px}.lesson-card summary{cursor:pointer;min-height:44px;color:#145f46}.lesson-card .resources{margin-top:auto}.lesson-card .resources a{min-height:44px}@media(max-width:600px){.setup{display:block}.setup figure{margin:20px auto 0}.lesson-card>img{width:72px;height:60px}}</style></head>
+<body><a class="skip-link" href="#continut">Sari la conținut</a><div class="site-navigation"><nav aria-label="Secțiunile siteului"><a class="site-home" href="../../index.html">Școala altfel</a><a href="../index.html">ScratchJr · 10 lecții</a><a href="../../robo/index.html">Robo · exerciții</a></nav></div>
+<main id="continut"><header class="hero" id="biblioteca"><p class="eyebrow">ScratchJr pe Android</p>
+<h1>Resurse pentru tabletă</h1><p class="intro">La lecțiile 1–4, personajele și decorurile sunt deja în ScratchJr. Pentru lecțiile 5–10, adaugă roboții, piesele și decorurile în aplicație o singură dată. Apoi le poți alege în orice proiect nou, inclusiv pentru misiunile de rezervă.</p>
+<a class="action" href="biblioteca.sjr" download>Descarcă biblioteca pentru ScratchJr · SJR</a></header>
+<section class="setup" aria-labelledby="inceput"><div><h2 id="inceput">Cum începi pe tabletă</h2><ol>
+<li>Cu ScratchJr instalat, descarcă biblioteca (16 MB). Atinge notificarea <strong>Descărcare finalizată</strong> și alege <strong>ScratchJr</strong>. Poți și să apeși pictograma <strong>cadou</strong> din Proiectele mele și să alegi <strong>biblioteca.sjr</strong> din Descărcări.</li>
+<li>În <strong>Proiectele mele</strong>, apasă <strong>+</strong> pentru un proiect nou.</li>
+<li>Apasă <strong>+</strong> sub personaje sau pictograma <strong>peisaj</strong> deasupra scenei. Alege o imagine și confirmă cu bifa.</li></ol></div>
+<figure><a href="cod-qr.png" aria-label="Mărește codul QR al paginii"><img src="cod-qr.png" alt="Cod QR către această pagină"></a><figcaption>Scanează de la proiector</figcaption></figure></section>
+<details class="teacher-note"><summary>Cum arată galeria după import?</summary><p>Într-un proiect nou, butonul + de sub personaje deschide galeria. Aici poți alege, de exemplu, robotul submarin, plantele, pe Sonic sau pe Mario.</p><img src="galerie-android.jpg" width="1280" height="800" loading="lazy" alt="Galeria ScratchJr pe Android cu robotul submarin, robotul grădinar, Sonic, Mario și piesele lor" style="max-width:100%;height:auto"></details>
+<div class="section-heading"><h2>Resurse pe lecții</h2><a href="toate-resursele.zip" download>Toate imaginile și sunetele · ZIP</a></div>
+<p>Alege <strong>Puzzle cu cod</strong> ca să rulezi exemplul în ScratchJr. Arhivele ZIP conțin fișierele SVG și sunetele folosite, grupate pentru lucru pe calculator.</p>
+<ol class="lesson-grid"><!-- LESSONS --></ol></main>
+<footer class="site-footer"><a href="../index.html">Înapoi la cele zece lecții</a></footer></body></html>
