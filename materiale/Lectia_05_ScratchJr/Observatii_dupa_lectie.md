@@ -2,9 +2,9 @@
 
 Data: ______ Clasa: ______ Număr de copii: ______
 
-- Au aliniat mingea pe plafon înaintea transportului? ______
-- Au construit două fire separate la M2? ______
-- Au înțeles de ce mașina așteaptă descărcarea? ______
+- Au aliniat bateria pe platformă înaintea transportului? ______
+- Au construit firul albastru și la baterie, și la curier? ______
+- Au înțeles de ce curierul așteaptă descărcarea? ______
 - Au încercat toți puzzle-ul greu cu două livrări? ______
 - Ce indiciu a ajutat la sincronizarea culorilor? ______
 - La ocol, au inclus și drumul de întoarcere? ______

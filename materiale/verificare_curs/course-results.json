@@ -1,6 +1,10 @@
 {
   "result": "PASS",
-  "review_date": "2026-11-27",
+  "review_date": "2026-12-01",
+  "browser_run_dates": {
+    "5": "2026-12-01",
+    "other_lessons": "2026-11-27"
+  },
   "lessons": [
     {
       "lesson": 1,
@@ -59,7 +63,7 @@
         61
       ],
       "manifest_projects": 7,
-      "scripts": 34,
+      "scripts": 45,
       "result": "PASS"
     },
     {
@@ -138,6 +142,6 @@
   ],
   "pdf_pages": 160,
   "fresh_core_browser_runs": 10,
-  "observed_frames": 1674,
+  "observed_frames": 1816,
   "scope": "Native exports and recorded ScratchJr Desktop Reborn UI observations; not an Android or classroom test."
 }

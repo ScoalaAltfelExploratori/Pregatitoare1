@@ -1,6 +1,6 @@
 # Repere oficiale pentru cursul nostru ScratchJr
 
-Revizuire: 27 noiembrie 2026. Cursul de zece întâlniri folosește demonstrații scurte inspirate din resursele ScratchJr, urmate de puzzle-uri. Lecțiile 1–8 păstrează și creația personală; Lecțiile 9–10 au numai misiuni cu ținte clare. Exemplele sunt explicate în română în fiecare ghid. Legăturile de mai jos sunt pentru pregătirea profesorului; copiii pot lucra fără internet după instalare, verificare și, pentru Lecțiile 6–10, importarea starterului.
+Revizuire: 27 noiembrie 2026. Cursul de zece întâlniri folosește demonstrații scurte inspirate din resursele ScratchJr, urmate de puzzle-uri. Lecțiile 1–8 păstrează și creația personală; Lecțiile 9–10 au numai misiuni cu ținte clare. Exemplele sunt explicate în română în fiecare ghid. Legăturile de mai jos sunt pentru pregătirea profesorului; copiii pot lucra fără internet după instalare, verificare și, pentru Lecțiile 5–10, importarea starterului.
 
 | Lecții | Sursa | Ce preluăm și adaptăm |
 | --- | --- | --- |
@@ -31,6 +31,6 @@ CAL ScratchJr, clasa I, © 2020-2025 DevTech Research Group, este publicat sub [
 
 Numele activităților și legăturile sunt păstrate pentru identificarea surselor. Cursul nostru nu este aprobat sau certificat de autorii materialelor oficiale.
 
-Lecțiile 6–10 folosesc resurse originale, incluse în câte un SJR de pornire. Celelalte lecții păstrează biblioteca instalată. Proveniență: [atelierul](Lectia_06_ScratchJr/resurse_atelier/README.md), [fabrica](Lectia_07_ScratchJr/resurse_fabrica/README.md), [submarinul](Lectia_08_ScratchJr/resurse_submarin/README.md), [reciclarea](Lectia_09_ScratchJr/resurse_reciclare/README.md), [sera](Lectia_10_ScratchJr/resurse_gradinar/README.md).
+Lecțiile 5–10 folosesc resurse originale, incluse în câte un SJR de pornire. Celelalte lecții păstrează biblioteca instalată. Proveniență: [laboratorul curierului](Lectia_05_ScratchJr/resurse_curier/README.md), [atelierul](Lectia_06_ScratchJr/resurse_atelier/README.md), [fabrica](Lectia_07_ScratchJr/resurse_fabrica/README.md), [submarinul](Lectia_08_ScratchJr/resurse_submarin/README.md), [reciclarea](Lectia_09_ScratchJr/resurse_reciclare/README.md), [sera](Lectia_10_ScratchJr/resurse_gradinar/README.md).
 
 Copierea firelor și a personajelor este descrisă în [ghidul oficial al interfeței](https://sites.bc.edu/scratchjr/learn/). O folosim pentru a reutiliza programe deja înțelese, apoi ajustăm culorile, distanțele sau întârzierile.

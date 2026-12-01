@@ -22,7 +22,7 @@ Nu este un al doilea site sau un alt repository. Toate legăturile sunt relative
 
 ## Cursul complet ScratchJr
 
-[Parcurs și repere între lecții](scratchjr/parcurs.html) · [Planuri și soluții cu capturi](materiale/Plan_lectii_ScratchJr_60min.pdf) · [Verificarea întregului curs](materiale/verificare_curs/README.md). Toate lecțiile au 60 de minute, puzzle greu în bază și două rezerve. Lecțiile 1–5 folosesc biblioteca instalată; pentru 6–10 importăm înaintea orei starterul cu toate resursele. Lecțiile 9–10 nu au creație proprie.
+[Parcurs și repere între lecții](scratchjr/parcurs.html) · [Planuri și soluții cu capturi](materiale/Plan_lectii_ScratchJr_60min.pdf) · [Verificarea întregului curs](materiale/verificare_curs/README.md). Toate lecțiile au 60 de minute, puzzle greu în bază și două rezerve. Lecțiile 1–4 folosesc biblioteca instalată; pentru 5–10 importăm înaintea orei starterul cu toate resursele. Lecțiile 9–10 nu au creație proprie.
 
 ## Cum folosim Robo
 
@@ -120,7 +120,7 @@ npm test
 
 ## Cursul ScratchJr: lecția 1
 
-[Planul celor zece lecții](materiale/Plan_10_lectii_ScratchJr.md) folosește resursele aplicației, cu cinci excepții: Lecțiile 6–10 includ atelierul, fabrica de roboți, misiunea submarină, stația de reciclare și sera în câte un starter SJR, de importat înaintea orei. Lecția 1 este „Cursa cu ștafetă”: iepure, câine, minge și predare vizibilă. Lecțiile 1–10 au fost refăcute pentru 60 de minute, cu programe ilustrate în PDF.
+[Planul celor zece lecții](materiale/Plan_10_lectii_ScratchJr.md) folosește resursele aplicației, cu șase proiecte de pornire ilustrate. Lecțiile 5–10 includ laboratorul curierului, atelierul, fabrica de roboți, misiunea submarină, stația de reciclare și sera în câte un starter SJR, de importat înaintea orei. Lecția 1 este „Cursa cu ștafetă”: iepure, câine, minge și predare vizibilă. Lecțiile 1–10 au fost refăcute pentru 60 de minute, cu programe ilustrate în PDF.
 
 [README-ul lecției 1](materiale/Lectia_01_ScratchJr/README.md) conține instalarea pe Lenovo, construirea scenei și testarea opțională în browser. [Raportul de verificare](materiale/Lectia_01_ScratchJr/verificare/README.md) separă cele șapte proiecte finale testate în browser de probele Android și Desktop anterioare.
 
@@ -138,7 +138,7 @@ npm test
 
 ## Cursul ScratchJr: lecția 5
 
-[Robotul curier](materiale/Lectia_05_ScratchJr/README.md) are 60 de minute: încărcare vizibilă, transport sincronizat, retur gol și două livrări autonome. Toate părțile dificile sunt în lecția de bază; păstrăm 10 minute de creație și două rezerve. [PDF-ul de 12 pagini](materiale/Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf) arată toate programele. Numai Gym, Car, Soccerball, Basketball și Fence; fără fișiere de distribuit pe tablete. [Testele în browser](materiale/Lectia_05_ScratchJr/verificare/Curierul_60min.md).
+[Robotul curier](materiale/Lectia_05_ScratchJr/README.md) are 60 de minute: încărcare vizibilă, transport sincronizat, retur gol și două livrări autonome. Toate părțile dificile sunt în lecția de bază; păstrăm 10 minute de creație și două rezerve. [PDF-ul de 12 pagini](materiale/Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf) arată toate programele. [Starterul cu laboratorul](materiale/Lectia_05_ScratchJr/solutii_curier/start.sjr) include tehniciana, inginerul, bateria și camera roverului. [Testele în browser](materiale/Lectia_05_ScratchJr/verificare/Curierul_60min.md).
 
 ## Cursul ScratchJr: lecția 6
 

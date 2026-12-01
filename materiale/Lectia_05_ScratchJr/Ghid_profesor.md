@@ -1,8 +1,8 @@
-# Lecția 5 - Robotul curier
+# Lecția 5 – Robotul curier
 
-**60 de minute · 6-7 ani · toate părțile dificile în lecția de bază · 10 minute de creație · două rezerve.**
+**60 de minute · 6–7 ani · puzzle greu în bază · 10 minute de creație · două rezerve**
 
-[PDF cu plan și toate programele ilustrate](Ghid_profesor_Lectia_05.pdf) · [Pagina lecției](index.html) · [Proiecte editabile](solutii_curier/README.md)
+[Laboratorul fără cod](solutii_curier/start.sjr) · [Planul și programele ilustrate](Ghid_profesor_Lectia_05.pdf) · [Soluțiile pe etape](solutii_curier/README.md)
 
 ## Locul lecției în curs
 
@@ -10,158 +10,190 @@
 
 **Ce adăugăm:** Un ciclu de lucru complet: încărcare, transport, depunere și retur gol, apoi altă livrare.
 
-**Verificăm înțelegerea:** Robotul nu pleacă înainte de încărcare și nu revine cu mingea încă pe plafon.
+**Verificăm înțelegerea:** Bateria și camera rămân în tăvile lor. Dan confirmă după întoarcerea curierului.
 
-**Cum păstrăm ritmul:** Validăm o livrare înainte să adăugăm baschetul. Urmărim pe rând comanda livrării și comanda transportului; sunt două niveluri de mesaje, nu două culori fără rol.
+**Cum păstrăm ritmul:** Verificăm livrarea bateriei înainte să adăugăm camera. Urmărim pe rând comanda livrării și comanda transportului; sunt două niveluri de mesaje, nu două culori fără rol.
 
 Pentru un fir deja înțeles: prinde-l de primul bloc și trage-l peste miniatura personajului destinatar din lista din stânga. Selectează destinatarul și verifică acea copie. Firele rămân independente; schimbă numai culoarea, distanța sau întârzierea cerută. Dacă firul dispare din greșeală, folosește Undo. [Reper oficial](https://sites.bc.edu/scratchjr/learn/).
 
 [Progresia celor zece lecții](../Progresia_cursului.md).
-## Povestea pentru copii
+## Povestea de spus copiilor
 
-„În sala de sport începe antrenamentul. Mingile sunt încă în magazie. Un vehicul automat poate duce o singură minge pe platformă. Trebuie să se încarce, să livreze mingea, să revină gol și să plece cu următoarea. Voi îl programați. După pornire, nimeni nu îl mai conduce cu mâna.”
+„Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?”
 
-**Ideea de robotică:** un ciclu de lucru complet, cu încărcare, transport, descărcare și întoarcere. Mașina **Car** reprezintă vehiculul automat; mingile sunt încărcătura. Este o simulare pe ecran, fără conectare la un robot fizic. Mișcările de încărcare reprezintă o instalație automată; nu simulăm un braț sau gravitația.
+Mara, tehniciana de la magazie, eliberează piesele. Dan, inginerul de test, lucrează la bancul din dreapta. Cere-le copiilor să arate cele două piese, să recunoască simbolul fiecărei tăvi și să prezică unde trebuie să fie curierul înainte să ridice camera. La sfârșitul lecției, Dan are tot ce îi trebuie pentru probă.
 
-Față de ștafetă, aici același vehicul face două curse și se întoarce fără marfă. Mingea are propriul program: **nu se atașează automat mașinii**. Două programe identice o țin pe platformă în timpul transportului.
+## Pregătirea laboratorului · 0–8 minute
 
-## Pregătirea - 0-8 minute
+1. Înainte de oră, descarcă [starterul](solutii_curier/start.sjr) și deschide-l cu ScratchJr pe fiecare tabletă. În editorul din browser folosește Open din galerie. Toate imaginile sunt incluse. Soluțiile rămân la profesor.
+2. Deschide proiectul „L05 Laborator - Laboratorul fără cod”. Copiii păstrează pozițiile din scenă și construiesc într-un singur proiect de la M1 până la M3. Pentru a adăuga blocuri, selectează miniatura personajului în stânga.
+3. Înainte de fiecare probă apasă Stop dacă programul rulează, apoi Reset Characters (săgeata albastră de sus). Atinge **Mara pe scenă**, la magazie. În starter, atingerea va produce primul efect abia după ce copiii construiesc M1.
 
-1. Proiect nou. Alege fundalul **Gym**, personajele **Car** și **Soccerball**. Scoate pisica. La M3 adăugăm **Basketball**; la creație, opțional **Fence**. Toate sunt în biblioteca instalată. Nicio descărcare, desen sau import obligatoriu.
-2. Activează grila. Micșorează mașina până are aproximativ **5½ pătrățele lățime**, iar mingea până are **un pătrățel diametru**. Pune blocul mov Micșorează singur în zona de cod, fără Steag sau Atingere, și apasă direct pe el; după dimensionare îl scoți. Pune mijlocul mașinii la aproximativ **6 pătrățele de marginea stângă**, jos. Lasă spre dreapta loc pentru transportul de 8 pași și încă 5 pași de descărcare a baschetului.
-3. Stabilește locul mingii pe mijlocul plafonului. Poziția de plecare a mingii de fotbal este **3 pătrățele mai jos și 2 la stânga** de acel punct. Mingea de baschet va pleca **3 mai jos și 4 la stânga**. Captura cu grilă din PDF arată modelul. Dacă mingea nu ajunge pe plafon, ajustăm poziția inițială, apoi resetăm și probăm din nou.
-4. Pune vehiculul și mingile la viteza normală. Titlurile și etichetele ABC sunt opționale; profesorul le poate scrie. Numele personajelor pot rămâne cele din bibliotecă.
+## Cum explicăm plicurile
 
-**Înaintea fiecărei probe:** Stop dacă rulează, apoi **Reset Characters** (butonul albastru de sus, cu săgeata spre punctul de pornire). Abia apoi atinge mașina **pe scenă o singură dată**. Steagul nu pornește aceste programe. Selectarea mașinii în lista din stânga doar deschide codul. Așteaptă sfârșitul; nu apăsa repetat. Resetarea readuce și mingile livrate în magazie.
+Arată întâi firul Marei și firul galben al curierului. Un plic închis trimite comanda. Un plic deschis de aceeași culoare pornește un fir. Firul care trimite continuă după terminarea firelor pornite de mesaj. Acesta este motivul pentru care putem programa returul imediat după comanda de livrare. Introdu culorile pe măsură ce apar în misiuni.
 
-Plic închis = **Trimite**; plic deschis = **Primește**. Apasă săgeata de sub plic pentru culoare. În ScratchJr, Trimite așteaptă terminarea programelor pornite de acel mesaj înainte de următorul bloc din firul său. De aceea folosim mesaje, fără pauze ghicite.
-
-| Culoare | Ce pornește | Cine primește |
+| Plic | Ce pornește | Cine primește |
 | --- | --- | --- |
-| Portocaliu | Întreaga livrare a mingii de fotbal | Mingea de fotbal |
-| Albastru | Transportul încărcat al mingii de fotbal | Mașina ȘI mingea de fotbal |
-| Verde | Întreaga livrare a mingii de baschet | Mingea de baschet |
-| Mov | Transportul încărcat al mingii de baschet | Mașina ȘI mingea de baschet |
+| Galben | Comanda Marei | Curierul |
+| Portocaliu | Încărcarea și livrarea bateriei | Bateria |
+| Albastru | Transportul bateriei pe platformă | Curierul și bateria |
+| Verde | Încărcarea și livrarea camerei | Camera |
+| Mov | Transportul camerei pe platformă | Curierul și camera |
+| Roșu | Confirmarea la banc | Dan |
 
-Introducem primele două culori la M1-M2 și celelalte la M3. Blocurile mișcă spre direcțiile de pe ecran: Stânga rămâne stânga chiar dacă mașina și-a schimbat orientarea.
+## Planul orei
 
-## 1. Încărcarea corectă - 8-18 minute
-
-**Ținta:** o atingere pe mașină ridică mingea din magazie și o așază vizibil pe plafon. Vehiculul încă nu pleacă.
-
-| Personaj | Program complet |
+| Minute | Ce construim |
 | --- | --- |
-| Robot curier | Atingere → Trimite portocaliu |
-| Minge fotbal | Primește portocaliu → Sus 3 → Dreapta 2 |
+| 0-8 | **Descoperim laboratorul.** Găsim roverul, piesele din magazie, platforma cu un loc și cele două tăvi de la banc. |
+| 8-18 | **Bateria pe platformă.** O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă. |
+| 18-32 | **Prima livrare.** Robotul și bateria parcurg împreună opt pătrățele. Bateria ajunge la fulger. Robotul revine gol. |
+| 32-35 | **Pauză activă.** Un copil este curierul, altul este magazionerul. Clasa dă semnalul pentru fiecare retur gol. |
+| 35-48 | **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului. |
+| 48-58 | **Creație · culoarul de service.** Așază bariera pe traseu. Alege și programează un ocol pe care să încapă robotul cu piesa și la dus, și la întors. |
+| 58-60 | **Probă și salvare.** Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie. |
 
-**Partea dificilă, pentru toți:** mingea trebuie să se oprească exact pe platformă, fără Ascunde sau Salt la început. „De unde pleacă și cât îi lipsește până la plafon?” Distanțele vin din scenă; dacă schimbi locul magaziei trebuie să schimbi și codul. Probă: mingea stă pe plafon, mașina rămâne pe loc.
+## Bateria pe platformă · 8–18 min
 
-## 2. Livrare și întoarcere - 18-32 minute
+Mara dă comanda. Bateria urcă pe platformă, iar robotul așteaptă la magazie.
 
-**Ținta:** mașina așteaptă încărcarea, merge cu mingea 8 pași, așteaptă descărcarea și revine goală 8 pași. Mingea rămâne la antrenament. Finalul este „Livrat!”.
+Construiește cele trei fire scurte la Mara, robot și baterie. Pornește o dată, apoi cere unui copil să indice locul unde stă camera.
 
-Extinde firul portocaliu al mingii; adaugă câte un fir albastru la mașină și la minge. Sunt **două programe separate la fiecare personaj**, nu un singur șir cu doi declanșatori.
+**Indiciu.** Bateria pornește cu două coloane la stânga platformei și trei rânduri mai jos. Camera rămâne pe loc.
 
-| Personaj | Program complet |
+| Personaj | Program |
 | --- | --- |
-| Robot curier | Atingere → Trimite portocaliu → Stânga 8 → Spune Livrat! |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Fără program în această etapă. |
+| Robot curier | Primește galben → Trimite portocaliu |
+| Baterie | Primește portocaliu → Sus 3 → Dreapta 2 |
+| Cameră | Fără program în această etapă. |
+| Barieră de service | Fără program în această etapă. |
+
+[Soluția editabilă pentru această etapă](solutii_curier/m1.sjr).
+
+## Prima livrare · 18–32 min
+
+Adaugă transportul până la banc. Dan confirmă primirea bateriei după ce curierul revine gol.
+
+Păstrează M1. Extinde firul bateriei și pe cel al robotului. Adaugă firul albastru la ambele personaje și firul roșu la Dan. La probă, urmărește bateria în tavă cât timp robotul se întoarce.
+
+**Indiciu.** Albastrul pornește aceleași opt mișcări la robot și la baterie. Descărcarea continuă după transport. Robotul așteaptă întreaga livrare înainte de retur.
+
+| Personaj | Program |
+| --- | --- |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Primește roșu → Spune Am bateria! |
+| Robot curier | Primește galben → Trimite portocaliu → Stânga 8 → Trimite roșu |
 | Robot curier | Primește albastru → Dreapta 8 |
-| Minge fotbal | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
-| Minge fotbal | Primește albastru → Dreapta 8 |
+| Baterie | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
+| Baterie | Primește albastru → Dreapta 8 |
+| Cameră | Fără program în această etapă. |
+| Barieră de service | Fără program în această etapă. |
 
-**Partea dificilă, pentru toți:** la albastru, mașina și mingea execută simultan Dreapta 8. Firul portocaliu al mingii așteaptă aceste mișcări, apoi o descarcă: Dreapta 3 și Jos 3. Abia când s-a terminat tot firul portocaliu, mașina execută Stânga 8. Nu adăugăm Așteaptă și nu întoarcem mingea cu mașina.
+[Soluția editabilă pentru această etapă](solutii_curier/m2.sjr).
 
-**Indiciu:** „Ce trebuie să termine mingea înainte să se întoarcă robotul?” **Probă:** urmărește separat încărcarea, drumul împreună, descărcarea și returul gol. Pornește numai după resetare.
+## Roverul intră la probe · 35–48 min · dificil
 
-## Pauză activă - 32-35 minute
+Puzzle greu. O singură atingere pe Mara trebuie să livreze bateria și camera în tăvile lor. Dan dă undă verde după ambele retururi.
 
-Un copil mimează vehiculul, altul magazia. „Încărcat!” permite plecarea; „Descărcat!” permite întoarcerea. Clasa spune când ar fi prea devreme să plece. Nu avem nevoie de alte materiale.
+Păstrează M2. La cameră creează două fire, pentru încărcare și pentru transport. Adaugă firul mov la robot. Extinde itinerarul galben și schimbă replica lui Dan. Întreabă „Unde s-ar afla curierul dacă trimitem verde înainte de primul retur?”
 
-## 3. Două livrări autonome - 35-48 minute · puzzle greu de bază
+**Indiciu.** Introdu verde după primul retur și mută roșu după al doilea. Înainte de probă, arată blocul la care camera are voie să plece.
 
-**Ținta:** o singură atingere livrează întâi mingea de fotbal, apoi pe cea de baschet. Robotul se întoarce în magazie după fiecare cursă. Ambele mingi rămân la destinație. „Livrate!” apare numai după al doilea retur.
-
-Adaugă Basketball, la 4 pătrățele la stânga și 3 mai jos de locul de încărcare. Păstrează cele două fire ale mingii de fotbal. Adaugă cele două fire ale mingii de baschet și al treilea fir al mașinii. Extinde firul cu Atingere al mașinii.
-
-| Personaj | Program complet |
+| Personaj | Program |
 | --- | --- |
-| Robot curier | Atingere → Trimite portocaliu → Stânga 8 → Trimite verde → Stânga 8 → Spune Livrate! |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Primește roșu → Spune Pot testa roverul! |
+| Robot curier | Primește galben → Trimite portocaliu → Stânga 8 → Trimite verde → Stânga 8 → Trimite roșu |
 | Robot curier | Primește albastru → Dreapta 8 |
 | Robot curier | Primește mov → Dreapta 8 |
-| Minge fotbal | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
-| Minge fotbal | Primește albastru → Dreapta 8 |
-| Minge baschet | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
-| Minge baschet | Primește mov → Dreapta 8 |
+| Baterie | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
+| Baterie | Primește albastru → Dreapta 8 |
+| Cameră | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
+| Cameră | Primește mov → Dreapta 8 |
+| Barieră de service | Fără program în această etapă. |
 
-**Partea dificilă, pentru toți:** verdele stă DUPĂ primul Stânga 8. A doua minge nu pleacă în timp ce mașina este la destinație. Mingile pornesc din locuri diferite și se descarcă în locuri diferite: fotbalul face 2 pași la încărcare și 3 la descărcare; baschetul 4 și 5. Nu schimbăm transportul comun de 8 pași.
+[Soluția editabilă pentru această etapă](solutii_curier/m3.sjr).
 
-**Indicii progresive:** 1. Urmărește firul mașinii cu degetul. 2. Între cele două plicuri lipsește drumul până în magazie? 3. Verifică albastru la ambii participanți ai primei curse și mov la ambii participanți ai celei de-a doua.
+## Culoarul de service · 48–58 min
 
-**Probă:** o atingere, două încărcări, două transporturi, două descărcări, două retururi. Nicio atingere suplimentară. Resetăm și repetăm; salvăm, redeschidem și repetăm din nou cu resetare.
+O porțiune de podea este în lucru. Mută bariera în mijlocul traseului și alege pe unde trece curierul, inclusiv la întoarcere.
 
-## Creația mea - 48-58 minute
+Pornește din M3. Mută bariera în culoar și fixează-i poziția de pornire. Copilul alege pe unde ocolește. În model, cele patru fire încărcate au același ocol, iar robotul îl parcurge invers la fiecare retur. Bariera este un reper vizual.
 
-Copiii aleg o modificare de program: alt loc al magaziei, alte puncte de livrare sau un ocol. Păstrăm încărcarea vizibilă, două curse și întoarcerea goală. Toți au acest timp; nu este o recompensă pentru terminarea rapidă. Pot porni de la cea mai avansată variantă care le funcționează.
+**Indiciu.** Modelul urcă trei rânduri, traversează opt coloane și coboară trei rânduri. Copiază ocolul la piesele transportate. La retur, numai robotul ocolește.
 
-**Exemplu complet: Ocolim în ambele sensuri.** Adaugă Fence între magazie și destinație. În model, gardul are puțin peste 2 pătrățele lățime și este pe linia mașinii, la mijlocul drumului. Transportul devine Sus 3 → Dreapta 8 → Jos 3 la **toate cele patru fire** de transport: albastru și mov la mașină, albastru la fotbal, mov la baschet. Fiecare retur gol devine Sus 3 → Stânga 8 → Jos 3. Gardul nu are cod.
-
-| Personaj | Program complet |
+| Personaj | Program |
 | --- | --- |
-| Robot curier | Atingere → Trimite portocaliu → Sus 3 → Stânga 8 → Jos 3 → Trimite verde → Sus 3 → Stânga 8 → Jos 3 → Spune Livrate! |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Primește roșu → Spune Pot testa roverul! |
+| Robot curier | Primește galben → Trimite portocaliu → Sus 3 → Stânga 8 → Jos 3 → Trimite verde → Sus 3 → Stânga 8 → Jos 3 → Trimite roșu |
 | Robot curier | Primește albastru → Sus 3 → Dreapta 8 → Jos 3 |
 | Robot curier | Primește mov → Sus 3 → Dreapta 8 → Jos 3 |
-| Minge fotbal | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
-| Minge fotbal | Primește albastru → Sus 3 → Dreapta 8 → Jos 3 |
-| Minge baschet | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
-| Minge baschet | Primește mov → Sus 3 → Dreapta 8 → Jos 3 |
-| Zonă închisă | Fără program; obstacol vizibil |
+| Baterie | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
+| Baterie | Primește albastru → Sus 3 → Dreapta 8 → Jos 3 |
+| Cameră | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
+| Cameră | Primește mov → Sus 3 → Dreapta 8 → Jos 3 |
+| Barieră de service | Fără program în această etapă. |
 
-**Partea dificilă este inclusă în exemplu:** ocolește și la întoarcere! Nu lăsa Stânga 8 singur în firul mașinii. Gardul nu oprește automat personajele; ocolirea rezultă din program. La altă înălțime a ocolului, toate cele patru fire încărcate trebuie să rămână identice, cu Sus și Jos egale. Verifică și spațiul ocupat de întreaga mașină, nu numai centrul ei.
+[Soluția editabilă pentru această etapă](solutii_curier/creatie.sjr).
 
-## Probă și salvare - 58-60 minute
+## Bateria fragilă · Rezervă · +5 min
 
-Reset Characters, apoi o singură atingere. Copilul arată blocul care pornește a doua comandă și explică de ce robotul așteaptă mingea. Revenim în galerie pentru salvare. Nume sugerat: „Curierul - prenume”.
+Mara cere încărcare lentă pentru bateria de probă. După ce piesa s-a așezat, curierul poate circula normal.
 
-## Rezervă 1. Încărcare lentă - încă 5 minute
+Pornește din M3 pe traseul drept. Schimbă numai încărcarea bateriei. Urmărește primul pas al robotului și verifică dacă platforma poartă deja bateria.
 
-Pornim de la M3, pe traseul drept. Mingea de fotbal se încarcă lent; robotul așteaptă fără să adăugăm pauze. Înainte să trimită albastru, mingea revine la **viteza normală**, pentru a merge împreună cu mașina. Baschetul nu se schimbă. Alegem vitezele din blocul portocaliu Viteză: lentă, apoi normală.
+**Indiciu.** Pune Viteză lentă înaintea ridicării și Viteză normală înainte de albastru. Verifică dacă bateria rămâne pe platformă la fiecare pas.
 
-| Personaj | Program complet |
+| Personaj | Program |
 | --- | --- |
-| Robot curier | Atingere → Trimite portocaliu → Stânga 8 → Trimite verde → Stânga 8 → Spune Livrate! |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Primește roșu → Spune Pot testa roverul! |
+| Robot curier | Primește galben → Trimite portocaliu → Stânga 8 → Trimite verde → Stânga 8 → Trimite roșu |
 | Robot curier | Primește albastru → Dreapta 8 |
 | Robot curier | Primește mov → Dreapta 8 |
-| Minge fotbal | Primește portocaliu → Viteză lentă → Sus 3 → Dreapta 2 → Viteză normală → Trimite albastru → Dreapta 3 → Jos 3 |
-| Minge fotbal | Primește albastru → Dreapta 8 |
-| Minge baschet | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
-| Minge baschet | Primește mov → Dreapta 8 |
+| Baterie | Primește portocaliu → Viteză lentă → Sus 3 → Dreapta 2 → Viteză normală → Trimite albastru → Dreapta 3 → Jos 3 |
+| Baterie | Primește albastru → Dreapta 8 |
+| Cameră | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
+| Cameră | Primește mov → Dreapta 8 |
+| Barieră de service | Fără program în această etapă. |
 
-**Probă:** încărcarea durează mai mult; vehiculul rămâne pe loc. Mingea nu rămâne în urmă la transport. Finalul și cele două retururi sunt aceleași.
+[Soluția editabilă pentru această etapă](solutii_curier/r1.sjr).
 
-## Rezervă 2. Comanda urgentă - încă 10 minute
+## Camera are prioritate · Rezervă · +10 min
 
-Pornim de la M3, pe traseul drept. Echipa de baschet are nevoie prima de minge. Inversăm numai cele două comenzi din firul Atingere: verde, retur, portocaliu, retur. Programele mingilor și firele de transport rămân complete mai jos, ca referință.
+Dan vrea să regleze întâi unghiul camerei la banc. Livrați camera prima, apoi bateria pentru proba motoarelor.
 
-| Personaj | Program complet |
+Pornește din M3 pe traseul drept. Inversează verde și portocaliu în firul galben al robotului. Cere copilului să prezică ce tavă se umple prima și să explice când poate Dan porni proba.
+
+**Indiciu.** Schimbă ordinea comenzilor verde și portocaliu la robot. Aceleași piese ajung în aceleași tăvi. Confirmarea rămâne după ultimul retur.
+
+| Personaj | Program |
 | --- | --- |
-| Robot curier | Atingere → Trimite verde → Stânga 8 → Trimite portocaliu → Stânga 8 → Spune Livrate! |
+| Mara • magazie | La atingere → Trimite galben |
+| Dan • banc de probe | Primește roșu → Spune Pot testa roverul! |
+| Robot curier | Primește galben → Trimite verde → Stânga 8 → Trimite portocaliu → Stânga 8 → Trimite roșu |
 | Robot curier | Primește albastru → Dreapta 8 |
 | Robot curier | Primește mov → Dreapta 8 |
-| Minge fotbal | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
-| Minge fotbal | Primește albastru → Dreapta 8 |
-| Minge baschet | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
-| Minge baschet | Primește mov → Dreapta 8 |
+| Baterie | Primește portocaliu → Sus 3 → Dreapta 2 → Trimite albastru → Dreapta 3 → Jos 3 |
+| Baterie | Primește albastru → Dreapta 8 |
+| Cameră | Primește verde → Sus 3 → Dreapta 4 → Trimite mov → Dreapta 5 → Jos 3 |
+| Cameră | Primește mov → Dreapta 8 |
+| Barieră de service | Fără program în această etapă. |
 
-**Probă:** baschetul este livrat primul. Fotbalul așteaptă returul mașinii. Fiecare minge ajunge la locul ei; „Livrate!” apare la sfârșit.
+[Soluția editabilă pentru această etapă](solutii_curier/r2.sjr).
 
-## Când un copil se blochează
+## Dacă un copil se blochează
 
-- Mingea nu ajunge pe plafon: resetăm și verificăm poziția inițială, mărimea și cei 3 pași în sus. Nu o mutăm cu degetul în timpul probei.
-- Mingea merge, mașina rămâne: verificăm culoarea și existența firului Primește la mașină.
-- Se mișcă separat: transportul trebuie să aibă aceleași blocuri, valori și viteze la ambele personaje.
-- A doua cursă pornește din loc greșit: verdele trebuie să urmeze primul retur, nu să fie într-un fir Atingere separat.
-- La a doua probă mingile sunt la destinație: Stop, Reset Characters, apoi atinge mașina. Programele sunt construite pentru pozițiile de pornire.
+- În editorul din browser, un bloc de mesaj poate apărea gol la primul import. Deschide săgeata de sub bloc și alege din nou culoarea din PDF. Plicul se va vedea.
+- Atingerea nu are efect. Selectați Mara din lista personajelor și verificați „La atingere → Trimite galben”. Selectați apoi curierul și găsiți „Primește galben”.
+- Piesa alunecă de pe platformă. Comparați culoarea, viteza și distanța de transport la curier și la piesă. La descărcare se mișcă doar piesa.
+- Camera pleacă prea devreme. În firul galben, primul „Stânga 8” aduce curierul în magazie înaintea plicului verde.
+- La o nouă probă, piesele sunt încă la banc. Apăsați Reset Characters înainte de atingerea Marei.
 
-PDF-ul are **12 pagini**: plan p. 1; pregătire p. 2; M1 p. 3; M2 p. 4; M3 p. 5-6; creație p. 7-8; R1 p. 9-10; R2 p. 11-12. În PDF-ul cursului, adaugă 49 la aceste pagini. Fiecare variantă are toate programele, inclusiv cele neschimbate și dificile.
+În PDF, pagina 1 este planul și pagina 2 arată laboratorul. M1 și M2 sunt la paginile 3 și 4. Puzzle-ul greu este la 5–6, creația la 7–8, bateria fragilă la 9–10 și comanda urgentă la 11–12. În volumul cursului, lecția ocupă paginile 50–61.
 
-[Testarea efectuată în browser](verificare/Curierul_60min.md). Proiectele sunt referințe opționale pentru profesor; copiii construiesc direct în aplicația deja instalată.
+[Probe în browser](verificare/Curierul_60min.md) · [Fișa de observație](Observatii_dupa_lectie.md)

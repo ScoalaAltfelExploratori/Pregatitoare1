@@ -10,9 +10,9 @@ Materialele și explicațiile pentru copii vor fi în română, cu pictograme ș
 
 Înaintea celor zece întâlniri practice avem [Lecția 0 — Picnicul întrerupt de ploaie](../scratchjr/lectia-0/index.html): 50 de minute la proiector, conduse de profesor în ScratchJr. Proiectul nativ are patru pagini: ocolirea gardului, culesul merelor, masa prietenilor și adăpostirea de ploaie; cinci rezerve extind povestea, repetarea și statuile. Copiii propun codul, prezic rezultatul și vin pe rând la laptop. Adunările și scăderile 0–10 sprijină deciziile din poveste: câte mere mai culegem, pentru cine le păstrăm pe cele rămase și câți prieteni mai trebuie adăpostiți. [Proiecte și instrucțiuni](Lectia_00_ScratchJr/README.md). Numerotarea lecțiilor 1–10 rămâne aceeași.
 
-Folosim blocurile standard ScratchJr. Lecțiile 1–5 folosesc resursele instalate. Lecțiile 6–10 adaugă resurse noi: atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. Fiecare starter include toate imaginile. Importăm o singură dată pe fiecare tabletă, înaintea orei; nu copiem imagini separat. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
+Folosim blocurile standard ScratchJr. Lecțiile 1–4 folosesc resursele instalate. Lecțiile 5–10 adaugă resurse noi: laboratorul cu Mara, Dan și piesele roverului; atelierul cu încărcător, resturi și ușă; fabrica cu robot industrial, șasiu și roți; misiunea submarină cu ROV, capsulă și platformă; stația de reciclare cu robot, ambalaje și recipiente; sera cu robot grădinar, plante și stație de apă. Fiecare starter include toate imaginile. Importăm o singură dată pe fiecare tabletă, înaintea orei; nu copiem imagini separat. Verificăm importul pe K10 înainte de clasă. După pregătire nu sunt necesare descărcări în timpul lecției.
 
-Profesorul arată un pas, copiii îl fac în propriul proiect, apoi continuăm. Scenele de început se construiesc împreună, cu excepția Lecțiilor 6–10: pornim din scenele importate și construim programele. Soluțiile pregătite rămân referințe opționale pentru profesor.
+Profesorul arată un pas, copiii îl fac în propriul proiect, apoi continuăm. Scenele de început se construiesc împreună, cu excepția Lecțiilor 5–10: pornim din scenele importate și construim programele. Soluțiile pregătite rămân referințe opționale pentru profesor.
 
 **Decizie de proiectare, 9 noiembrie 2026:** pentru toate lecțiile folosim misiuni de construire, cu ținte concrete. Copiii nu construiesc intenționat programe greșite pentru a le repara. Depanarea apare firesc atunci când propriul proiect nu face încă ce au intenționat. Profesorul ajută prin întrebări și indicii, fără o etapă separată de copiere a unei greșeli.
 
@@ -28,14 +28,14 @@ Păstrăm aceeași tabletă pentru fiecare copil. Lecția 2 începe un muzeu nou
 | 2 | Earth, Planet, Father, Empty Room | Proiect nou; exponate animate, oprire și reluare după inspecție |
 | 3 | Bus, trei Child, Suburbs, Beach Day; Park la creație și rezervă | Urcare, scene, coborâre; 60 min |
 | 4 | Theatre, două Teen, Mother și Pop | Ritmuri finite, două runde dirijate, final; 60 min |
-| 5 | Gym, Car, Soccerball, Basketball; Fence la ocol | Încărcare, livrare, retur și două curse autonome; 60 min |
+| 5 | Laborator cu magazie și banc de probe, Mara, Dan, curier, baterie, cameră și barieră | Încărcare, livrare, retur și două curse autonome; 60 min |
 | 6 | Robot, încărcător, resturi, ușă și butoane în starter; Pop standard | Încărcare, curățenie și acces; 60 min; un import înainte de oră |
 | 7 | Robot industrial, șasiu, roți, rover complet, far, banc și fabrică în starter | Montaj în paralel, probă și plecare; 60 min; un import înaintea orei |
 | 8 | ROV, capsulă, platformă, stâncă, butoane și fundal subacvatic în starter | Telecomandă, recuperare, transport și depunere; 60 min; un import înaintea orei |
 | 9 | Robot de reciclare, ambalaje, trei recipiente și panou în starter | Lot mixt, transport și două sticle alăturate; un import înaintea orei |
 | 10 | Robot grădinar, seră, plante, jeturi, stație și indicator | Resurse originale incluse în starter; două porții pentru fiecare plantă |
 
-Nu presupunem existența unui magazin de resurse în aplicație. Biblioteca instalată este suficientă pentru celelalte lecții; Lecțiile 6–10 adaugă resursele incluse în startere. Desenul sau înregistrarea făcute direct în editor pot fi extensii alese de copil, fără descărcări, dar nu sunt necesare pentru exercițiile de bază.
+Nu presupunem existența unui magazin de resurse în aplicație. Biblioteca instalată este suficientă pentru celelalte lecții; Lecțiile 5–10 adaugă resursele incluse în startere. Desenul sau înregistrarea făcute direct în editor pot fi extensii alese de copil, fără descărcări, dar nu sunt necesare pentru exercițiile de bază.
 
 ## Ce urmărim
 
@@ -66,7 +66,7 @@ Profesorul cere o predicție înainte de rulare, o alegere făcută de copil și
 | 9 | [Ghidul blocurilor](https://www.scratchjr.org/explore/blocks) | Lot mixt și două locuri la plastic; fără creație proprie | 60 min, puzzle greu în bază |
 | 10 | [Ghidul blocurilor](https://www.scratchjr.org/explore/blocks) | Udare și gestionarea apei; fără creație proprie | 60 min, puzzle greu în bază |
 
-Exemplele sunt adaptate la personajele și blocurile cunoscute. La Lecțiile 6–10 pregătim înaintea fiecărei ore un import SJR cu resursele noi; Lecțiile 1–5 se construiesc din biblioteca instalată. [Surse și adaptări](Surse_oficiale_ScratchJr.md).
+Exemplele sunt adaptate la personajele și blocurile cunoscute. La Lecțiile 5–10 pregătim înaintea fiecărei ore un import SJR cu resursele noi; Lecțiile 1–4 se construiesc din biblioteca instalată. [Surse și adaptări](Surse_oficiale_ScratchJr.md).
 
 ## Parcursul celor 10 lecții
 
@@ -143,19 +143,19 @@ Trei copii vin din locuri diferite. Autobuzul așteaptă să urce toți; la plaj
 
 ## Lecția 5 Robotul curier
 
-**60 de minute.** În sala de sport, un vehicul automat duce mingile din magazie la antrenament. Car reprezintă robotul. Încărcătura rămâne vizibilă: încărcare, transport, descărcare și retur gol.
+Dan a terminat de montat roverul. Ca să-l testeze pe pistă, îi trebuie o baterie pentru motoare și o cameră ca să vadă marcajele. Ambele sunt la Mara, în magazie. Pe platforma curierului încape o singură piesă. Cum le ducem pe amândouă dintr-o singură comandă?
 
-- 0-8: scena Gym, Car și Soccerball; poziționare cu grila.
-- 8-18: încărcare precisă pe plafon; vehiculul așteaptă.
-- 18-32: transport sincronizat de 8 pași, descărcare, întoarcere fără marfă.
-- 32-35: pauză activă; când poate pleca și când poate reveni robotul?
-- 35-48: puzzle greu, în baza lecției. O atingere: fotbal, retur, baschet, retur, apoi Livrate! Adăugăm Basketball și comenzile verde/mov.
-- 48-58: creație proprie. Exemplul cu Fence include ocolul la dus și la întors.
-- 58-60: resetare, probă și salvare.
+- 0-8 min · **Descoperim laboratorul.** Găsim roverul, piesele din magazie, platforma cu un loc și cele două tăvi de la banc.
+- 8-18 min · **Bateria pe platformă.** O atingere pe Mara încarcă bateria. Curierul stă la magazie până când piesa se așază pe platformă.
+- 18-32 min · **Prima livrare.** Robotul și bateria parcurg împreună opt pătrățele. Bateria ajunge la fulger. Robotul revine gol.
+- 32-35 min · **Pauză activă.** Un copil este curierul, altul este magazionerul. Clasa dă semnalul pentru fiecare retur gol.
+- 35-48 min · **Roverul intră la probe · dificil, pentru toți.** Adăugăm camera după primul retur. Dan confirmă după a doua livrare și întoarcerea curierului.
+- 48-58 min · **Creație · culoarul de service.** Așază bariera pe traseu. Alege și programează un ocol pe care să încapă robotul cu piesa și la dus, și la întors.
+- 58-60 min · **Probă și salvare.** Resetăm și o atingem pe Mara. Copilul arată plicul care pornește a doua livrare. Salvăm în galerie.
 
-**Toate părțile dificile sunt pentru toți și au soluții complete.** Două rezerve suplimentare: Încărcare lentă (+5 min), cu revenire la viteza normală înainte de transport; Comanda urgentă (+10 min), baschetul livrat primul.
+Rezervele sunt încărcarea lentă a bateriei (+5 min) și livrarea cu prioritate a camerei (+10 min).
 
-[Ghid](Lectia_05_ScratchJr/ghid-profesor.html) · [PDF de 12 pagini cu toate programele](Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf) · [Proiecte native](Lectia_05_ScratchJr/solutii_curier/README.md). Numai elemente instalate, fără importuri pe tabletele copiilor.
+[Starter cu laboratorul](Lectia_05_ScratchJr/solutii_curier/start.sjr) · [Ghid](Lectia_05_ScratchJr/ghid-profesor.html) · [PDF cu programe](Lectia_05_ScratchJr/Ghid_profesor_Lectia_05.pdf)
 
 ## Lecția 6 Robotul pregătește atelierul
 
@@ -262,7 +262,7 @@ Pentru fiecare întâlnire pregătim același pachet:
 - O fișă pentru profesor: obiectiv, demonstrație, întrebări, dificultăți probabile și criteriul de reușită.
 - Două cartonașe vizuale pentru exercițiile de bază, cu o cerință scurtă și rezultatul așteptat.
 - Un cartonaș cu exercițiul dificil, ținta observabilă și indicii progresive; este inclus în fiecare lecție și prezentat tuturor.
-- Un proiect demonstrativ opțional pe dispozitivul profesorului și pașii de construire din biblioteca aplicației. Excepție: pentru Lecțiile 6–10 distribuim starterul cu resursele noi înaintea orei.
+- Un proiect demonstrativ opțional pe dispozitivul profesorului și pașii de construire din biblioteca aplicației. Excepție: pentru Lecțiile 5–10 distribuim starterul cu resursele noi înaintea orei.
 - Întrebări și indicii pentru dificultățile care apar în proiectele construite de copii; nu pregătim programe greșite pe care copiii să le copieze.
 - O observație scurtă după predare, pentru ajustarea întâlnirii următoare.
 

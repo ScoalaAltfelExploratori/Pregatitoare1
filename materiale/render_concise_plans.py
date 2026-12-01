@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+import tempfile
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -88,12 +89,23 @@ for lesson in DATA['lessons']:append_lesson(writer,lesson,len(writer.pages)+1)
 writer.add_metadata({'/Title':'ScratchJr - Planuri de 60 de minute și programe ilustrate','/Author':'Școala altfel'})
 with OUT.open('wb') as stream:writer.write(stream)
 assert len(PdfReader(str(OUT)).pages)==len(writer.pages)
-shutil.copyfile(OUT,ROOT/OUT.name)
+
+def publish_pdf(source, destination):
+    # Replace the completed export in one operation. An existing guide may be open for reading.
+    with tempfile.NamedTemporaryFile(dir=destination.parent, suffix='.pdf', delete=False) as temp:
+        staged = Path(temp.name)
+    try:
+        shutil.copyfile(source, staged)
+        staged.replace(destination)
+    finally:
+        staged.unlink(missing_ok=True)
+
+publish_pdf(OUT,ROOT/OUT.name)
 for lesson in DATA['lessons']:
     single=PdfWriter();append_lesson(single,lesson,1)
     single.add_metadata({'/Title':f'Lecția {lesson["number"]} - {lesson["title"]} - Plan și programe ilustrate','/Author':'Școala altfel'})
     dest=OUT.parent/f'Ghid_profesor_Lectia_{lesson["number"]:02}.pdf'
     with dest.open('wb') as stream:single.write(stream)
     assert len(PdfReader(str(dest)).pages)==len(single.pages)
-    shutil.copyfile(dest,ROOT/f'Lectia_{lesson["number"]:02}_ScratchJr'/dest.name)
+    publish_pdf(dest,ROOT/f'Lectia_{lesson["number"]:02}_ScratchJr'/dest.name)
 print(f'Created course PDF ({len(writer.pages)} pages) and all {len(DATA["lessons"])} individual lesson PDFs.')

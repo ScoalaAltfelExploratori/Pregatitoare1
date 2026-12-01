@@ -108,7 +108,7 @@ for number, name in enumerate(NAMES, 1):
     for page, combined in zip(pdf.pages, course.pages[offset:offset + len(pdf.pages)]):
         assert norm(page.extract_text()) == norm(combined.extract_text()), (number, 'different PDF text')
         assert images(page) == images(combined), (number, 'different PDF screenshots')
-    scripts = sum(verify_project(folder, p, number >= 6) for p in manifest['projects'])
+    scripts = sum(verify_project(folder, p, number >= 5) for p in manifest['projects'])
     # The detailed capture maps also prove coverage of every script in the last two lessons.
     if number >= 9:
         coverage = read(folder / 'verificare/pdf-capture-coverage.json')
@@ -147,8 +147,9 @@ for file, keys in [('lectia_1.sjr', ['m1', 'm2', 'm3', 'creatie']), ('rezerve.sj
                 assert [a['homex'], a['homey']] == actor['position']
     collections.append({'file': file, 'sha256': sha(path.read_bytes()), 'result': 'PASS'})
 
-# Fresh regression observations collected through normal UI controls on 27 November.
-runs = read(HERE / 'browser-runs.json')
+# Reuse the November course observations, replacing L5 with its December laboratory run.
+runs = [r for r in read(HERE / 'browser-runs.json') if r['lesson'] != 5]
+runs.append(dict(lesson=5, label='core', **read(M / 'Lectia_05_ScratchJr/capturi_laborator/m3.json')))
 for run in runs:
     assert run['sha256'] == manifests[run['lesson']][run['key']]['sha256'], run['lesson']
 
@@ -186,7 +187,7 @@ for f in frames(3):
 assert episodes([actor(f, 'a')['y'] < 216 for f in frames(4)]) == 4
 assert episodes([actor(f, 'b')['y'] < 216 for f in frames(4)]) == 6
 assert pos(final(5, 'robot')) == (144, 276)
-assert pos(final(5, 'fotbal')) == (408, 312) and pos(final(5, 'baschet')) == (456, 312)
+assert pos(final(5, 'baterie')) == (408, 312) and pos(final(5, 'camera')) == (456, 312)
 assert frames(6)[-1]['page'] == 'page2' and pos(final(6, 'robot')) == (420, 300)
 assert all(final(6, name)['opacity'] == 0 for name in ['rest1', 'rest2', 'rest3'])
 assert pos(final(6, 'usa')) == (414, 152)
@@ -228,7 +229,7 @@ for jet, target in [('jeta', (240, 108)), ('jetb', (240, 252))]:
 for n in [1, 3, 4, 5, 6, 7, 9, 10]:
     assert frames(n)[-1]['go'] == 'go on', (n, 'program did not finish')
 
-result = {'result': 'PASS', 'review_date': '2026-11-27', 'lessons': lessons,
+result = {'result': 'PASS', 'review_date': '2026-12-01', 'browser_run_dates': {'5': '2026-12-01', 'other_lessons': '2026-11-27'}, 'lessons': lessons,
           'native_exports': sum(l['manifest_projects'] for l in lessons) + len(collections),
           'extra_collections': collections, 'pdf_pages': offset,
           'fresh_core_browser_runs': 10,

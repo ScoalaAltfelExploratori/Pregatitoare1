@@ -4,34 +4,190 @@
   "duration": 60,
   "projects": [
     {
-      "key": "m1",
-      "file": "m1.sjr",
-      "name": "L05 Curier - 1. Încărcarea corectă · 60 min",
-      "sha256": "183b28439745caf496647286c041444a1cd1ada1d131b3683afa6a0e3a64081c",
+      "key": "start",
+      "name": "L05 Laborator - Laboratorul fără cod",
+      "file": "start.sjr",
+      "sha256": "63242488f53a39f5e7cb5442795a6f5eeb57816c52a371350d1619c710cd0a43",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
+              "id": "mara",
+              "name": "Mara • magazie",
+              "position": [
+                120,
+                100
               ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
+              "scripts": []
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": []
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
               "position": [
                 144,
                 276
               ],
-              "scale": 0.25,
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": []
+            },
+            {
+              "id": "baterie",
+              "name": "Baterie",
+              "position": [
+                96,
+                312
+              ],
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
+              "scripts": []
+            },
+            {
+              "id": "camera",
+              "name": "Cameră",
+              "position": [
+                48,
+                312
+              ],
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
+              "scripts": []
+            },
+            {
+              "id": "bariera",
+              "name": "Barieră de service",
+              "position": [
+                240,
+                335
+              ],
+              "size": [
+                48,
+                36
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
+              "scripts": []
+            }
+          ],
+          "texts": []
+        }
+      ]
+    },
+    {
+      "key": "m1",
+      "name": "L05 Laborator - Bateria pe platformă",
+      "file": "m1.sjr",
+      "sha256": "ad37f129902defc4f6971c08572995a05df0d6a79304a2b8cbec80606d0542b4",
+      "pages": [
+        {
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
+          "sprites": [
+            {
+              "id": "mara",
+              "name": "Mara • magazie",
+              "position": [
+                120,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": []
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -43,19 +199,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -74,69 +230,131 @@
                   ]
                 }
               ]
-            }
-          ],
-          "texts": [
+            },
             {
-              "text": "Robotul curier",
+              "id": "camera",
+              "name": "Cameră",
+              "position": [
+                48,
+                312
+              ],
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
+              "scripts": []
+            },
+            {
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
-                22
+                335
               ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
+              "size": [
+                48,
+                36
               ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
+              "scale": 1,
+              "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
+              "scripts": []
             }
-          ]
+          ],
+          "texts": []
         }
       ]
     },
     {
       "key": "m2",
+      "name": "L05 Laborator - Prima livrare",
       "file": "m2.sjr",
-      "name": "L05 Curier - 2. Livrare și întoarcere · 60 min",
-      "sha256": "f43a64225f62f65c5bc23a17e6e44096234f59229220115167865651c1e217f6",
+      "sha256": "cca1b11a023c9e6c009450ea9cdd176d1f050afde001349254721e102e62648f",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
-              ],
+              "id": "mara",
+              "name": "Mara • magazie",
               "position": [
-                144,
-                276
+                120,
+                100
               ],
-              "scale": 0.25,
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Red"
+                  },
+                  "actions": [
+                    {
+                      "block": "say",
+                      "value": "Am bateria!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -148,8 +366,8 @@
                       "value": 8
                     },
                     {
-                      "block": "say",
-                      "value": "Livrat!"
+                      "block": "message",
+                      "value": "Red"
                     }
                   ]
                 },
@@ -168,19 +386,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -223,69 +441,131 @@
                   ]
                 }
               ]
-            }
-          ],
-          "texts": [
+            },
             {
-              "text": "Robotul curier",
+              "id": "camera",
+              "name": "Cameră",
+              "position": [
+                48,
+                312
+              ],
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
+              "scripts": []
+            },
+            {
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
-                22
+                335
               ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
+              "size": [
+                48,
+                36
               ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
+              "scale": 1,
+              "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
+              "scripts": []
             }
-          ]
+          ],
+          "texts": []
         }
       ]
     },
     {
       "key": "m3",
+      "name": "L05 Laborator - Roverul intră la probe",
       "file": "m3.sjr",
-      "name": "L05 Curier - 3. Două livrări autonome · 60 min",
-      "sha256": "c453c68676e79d9ecdcf627d67e63d8cb312017a03c1314b01a58293ea9dbe2b",
+      "sha256": "9d3e867e748632a91b0c6deac6c8f5ac065e421b05c1db26b79e8d605a58ac2d",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
-              ],
+              "id": "mara",
+              "name": "Mara • magazie",
               "position": [
-                144,
-                276
+                120,
+                100
               ],
-              "scale": 0.25,
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Red"
+                  },
+                  "actions": [
+                    {
+                      "block": "say",
+                      "value": "Pot testa roverul!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -305,8 +585,8 @@
                       "value": 8
                     },
                     {
-                      "block": "say",
-                      "value": "Livrate!"
+                      "block": "message",
+                      "value": "Red"
                     }
                   ]
                 },
@@ -337,19 +617,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -394,19 +674,19 @@
               ]
             },
             {
-              "id": "baschet",
-              "asset": "Basketball.svg",
-              "name": "Minge baschet",
-              "size": [
-                96,
-                96
-              ],
+              "id": "camera",
+              "name": "Cameră",
               "position": [
                 48,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -449,69 +729,115 @@
                   ]
                 }
               ]
-            }
-          ],
-          "texts": [
+            },
             {
-              "text": "Robotul curier",
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
-                22
+                335
               ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
+              "size": [
+                48,
+                36
               ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
+              "scale": 1,
+              "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
+              "scripts": []
             }
-          ]
+          ],
+          "texts": []
         }
       ]
     },
     {
       "key": "creatie",
+      "name": "L05 Laborator - Culoarul de service",
       "file": "creatie.sjr",
-      "name": "L05 Curier - 4. Ocolim în ambele sensuri · 60 min",
-      "sha256": "9b28f1ffaeb1af8edcf12b453d8a5c6f0e6a1ee552a04b2bc6f08825ff63d5ec",
+      "sha256": "847c3e6bd4ed99132702c118fc326feba0ff05401e60dd9fe33e1437e128c3e3",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
-              ],
+              "id": "mara",
+              "name": "Mara • magazie",
               "position": [
-                144,
-                276
+                120,
+                100
               ],
-              "scale": 0.25,
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Red"
+                  },
+                  "actions": [
+                    {
+                      "block": "say",
+                      "value": "Pot testa roverul!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -547,8 +873,8 @@
                       "value": 3
                     },
                     {
-                      "block": "say",
-                      "value": "Livrate!"
+                      "block": "message",
+                      "value": "Red"
                     }
                   ]
                 },
@@ -595,19 +921,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -660,19 +986,19 @@
               ]
             },
             {
-              "id": "baschet",
-              "asset": "Basketball.svg",
-              "name": "Minge baschet",
-              "size": [
-                96,
-                96
-              ],
+              "id": "camera",
+              "name": "Cameră",
               "position": [
                 48,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -725,83 +1051,113 @@
               ]
             },
             {
-              "id": "gard",
-              "asset": "Fence.svg",
-              "name": "Zonă închisă",
-              "size": [
-                219,
-                123
-              ],
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
                 276
               ],
-              "scale": 0.24,
+              "size": [
+                48,
+                36
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
               "scripts": []
             }
           ],
-          "texts": [
-            {
-              "text": "Robotul curier",
-              "position": [
-                240,
-                22
-              ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            }
-          ]
+          "texts": []
         }
       ]
     },
     {
       "key": "r1",
+      "name": "L05 Laborator - Bateria fragilă",
       "file": "r1.sjr",
-      "name": "L05 Curier - R1. Încărcare lentă · 60 min",
-      "sha256": "c2e3f64f5476f528ed1a099f3ae8f32f57e58c7101707ad79e5b7db999ba492b",
+      "sha256": "a28316ca277a7cc5ba7809a7e6f5a601cc1c65c5f339ce147a47a57d355efd3e",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
-              ],
+              "id": "mara",
+              "name": "Mara • magazie",
               "position": [
-                144,
-                276
+                120,
+                100
               ],
-              "scale": 0.25,
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Red"
+                  },
+                  "actions": [
+                    {
+                      "block": "say",
+                      "value": "Pot testa roverul!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -821,8 +1177,8 @@
                       "value": 8
                     },
                     {
-                      "block": "say",
-                      "value": "Livrate!"
+                      "block": "message",
+                      "value": "Red"
                     }
                   ]
                 },
@@ -853,19 +1209,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -918,19 +1274,19 @@
               ]
             },
             {
-              "id": "baschet",
-              "asset": "Basketball.svg",
-              "name": "Minge baschet",
-              "size": [
-                96,
-                96
-              ],
+              "id": "camera",
+              "name": "Cameră",
               "position": [
                 48,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -973,69 +1329,115 @@
                   ]
                 }
               ]
-            }
-          ],
-          "texts": [
+            },
             {
-              "text": "Robotul curier",
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
-                22
+                335
               ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
+              "size": [
+                48,
+                36
               ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
+              "scale": 1,
+              "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
+              "scripts": []
             }
-          ]
+          ],
+          "texts": []
         }
       ]
     },
     {
       "key": "r2",
+      "name": "L05 Laborator - Camera are prioritate",
       "file": "r2.sjr",
-      "name": "L05 Curier - R2. Comanda urgentă · 60 min",
-      "sha256": "49309dcd180a679c57f50136801a2a30b71c877f6f62fc1d5664ccf61a9f0962",
+      "sha256": "e2a5fd60c35e7ff5d6364fbfcd79673622216ad751f72770e48728bdacadda93",
       "pages": [
         {
-          "background": "Gym.svg",
-          "focus": "robot",
+          "background": "be53dd5310338a3851969af2bdcebb49.svg",
+          "focus": "mara",
           "sprites": [
             {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
-              "size": [
-                534,
-                220
-              ],
+              "id": "mara",
+              "name": "Mara • magazie",
               "position": [
-                144,
-                276
+                120,
+                100
               ],
-              "scale": 0.25,
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "46e3ef189066a0694959d290d6d7a935.svg",
               "scripts": [
                 {
                   "trigger": {
                     "block": "onclick",
                     "value": "null"
+                  },
+                  "actions": [
+                    {
+                      "block": "message",
+                      "value": "Yellow"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dan",
+              "name": "Dan • banc de probe",
+              "position": [
+                360,
+                100
+              ],
+              "size": [
+                240,
+                200
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "fe5269dd3a4d11ec329a6cee42075dd4.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Red"
+                  },
+                  "actions": [
+                    {
+                      "block": "say",
+                      "value": "Pot testa roverul!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "robot",
+              "name": "Robot curier",
+              "position": [
+                144,
+                276
+              ],
+              "size": [
+                108,
+                54
+              ],
+              "scale": 1,
+              "shown": true,
+              "asset": "a8adb32b6b1e67f277ef99cd3c85a61f.svg",
+              "scripts": [
+                {
+                  "trigger": {
+                    "block": "onmessage",
+                    "value": "Yellow"
                   },
                   "actions": [
                     {
@@ -1055,8 +1457,8 @@
                       "value": 8
                     },
                     {
-                      "block": "say",
-                      "value": "Livrate!"
+                      "block": "message",
+                      "value": "Red"
                     }
                   ]
                 },
@@ -1087,19 +1489,19 @@
               ]
             },
             {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
+              "id": "baterie",
+              "name": "Baterie",
               "position": [
                 96,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "2e38bc0377c2d5ace7675d43811bead8.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1144,19 +1546,19 @@
               ]
             },
             {
-              "id": "baschet",
-              "asset": "Basketball.svg",
-              "name": "Minge baschet",
-              "size": [
-                96,
-                96
-              ],
+              "id": "camera",
+              "name": "Cameră",
               "position": [
                 48,
                 312
               ],
-              "scale": 0.25,
+              "size": [
+                40,
+                32
+              ],
+              "scale": 1,
               "shown": true,
+              "asset": "18e8758b4bf04d194d07c776571be272.svg",
               "scripts": [
                 {
                   "trigger": {
@@ -1199,128 +1601,25 @@
                   ]
                 }
               ]
-            }
-          ],
-          "texts": [
+            },
             {
-              "text": "Robotul curier",
+              "id": "bariera",
+              "name": "Barieră de service",
               "position": [
                 240,
-                22
+                335
               ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "start",
-      "file": "start.sjr",
-      "name": "L05 Curier - de la zero · 60 min",
-      "sha256": "e10f7582606f87c0cefefd0b450feefecd90ca7d3b6dc5419b8ccd703091a57a",
-      "pages": [
-        {
-          "background": "Gym.svg",
-          "focus": "robot",
-          "sprites": [
-            {
-              "id": "robot",
-              "asset": "Car.svg",
-              "name": "Robot curier",
               "size": [
-                534,
-                220
-              ],
-              "position": [
-                144,
-                276
-              ],
-              "scale": 0.25,
-              "shown": true,
-              "scripts": []
-            },
-            {
-              "id": "fotbal",
-              "asset": "Soccerball.svg",
-              "name": "Minge fotbal",
-              "size": [
-                96,
-                96
-              ],
-              "position": [
-                96,
-                312
-              ],
-              "scale": 0.25,
-              "shown": true,
-              "scripts": []
-            },
-            {
-              "id": "baschet",
-              "asset": "Basketball.svg",
-              "name": "Minge baschet",
-              "size": [
-                96,
-                96
-              ],
-              "position": [
                 48,
-                312
+                36
               ],
-              "scale": 0.25,
+              "scale": 1,
               "shown": true,
+              "asset": "7973f34862c4eb16dff9280619b1d0bc.svg",
               "scripts": []
             }
           ],
-          "texts": [
-            {
-              "text": "Robotul curier",
-              "position": [
-                240,
-                22
-              ],
-              "size": 22,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "MAGAZIE",
-              "position": [
-                72,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            },
-            {
-              "text": "ANTRENAMENT",
-              "position": [
-                408,
-                344
-              ],
-              "size": 14,
-              "color": "#1b2a34"
-            }
-          ]
+          "texts": []
         }
       ]
     }

@@ -2,7 +2,9 @@
 
 27 noiembrie 2026. Rezultat: **PASS** pentru verificările descrise mai jos. [Rezultatele automate](course-results.json) · [Parcursul cursului](../../scratchjr/parcurs.html) · [PDF complet](../Plan_lectii_ScratchJr_60min.pdf).
 
-## Ce am corectat
+**Actualizare la 1 decembrie.** Lecția 5 folosește acum laboratorul roverului. Am importat toate cele șapte proiecte și am verificat transportul bateriei și al camerei, ambele retururi și confirmarea lui Dan. [Probe și capturi](../Lectia_05_ScratchJr/verificare/Curierul_60min.md).
+
+## Revizia cursului din 27 noiembrie
 
 - Ghidul principal și PDF-ul individual al Lecției 1 prezentau încă varianta de 50 de minute, „Ne întâlnim la joacă”. Acum prezintă ștafeta, cu toate programele și rezervele; varianta veche are fișiere și legături distincte în arhivă.
 - Generatorul PDF actualiza numai ultima lecție. Acum regenerează toate cele zece PDF-uri individuale împreună cu volumul cursului.
@@ -28,7 +30,7 @@ Am importat din nou proiectul dificil al fiecărei lecții în [ScratchJr Deskto
 | 2 | M3, inspecția completă | Ambele exponate stau pe durata drumului paznicului și reiau rotația la întoarcere | [Imagine](lectia-02.jpg) |
 | 3 | M3, trei pasageri | Călătoria ajunge pe pagina 2; coborârea are loc după oprirea autobuzului | [Imagine](lectia-03.jpg) |
 | 4 | M3, două runde | Patru sărituri la A, șase la B, apoi terminarea programului | [Imagine](lectia-04.jpg) |
-| 5 | M3, două livrări | Mingile ajung în două locuri distincte; robotul revine gol | [Imagine](lectia-05.jpg) |
+| 5 | M3, două livrări | Bateria și camera ajung în tăvile lor. Curierul revine la Mara înainte de răspunsul lui Dan (1 decembrie) | [Imagine](../Lectia_05_ScratchJr/capturi_laborator/m3-final.jpg) |
 | 6 | M4, misiunea completă | Trecere în atelier, trei resturi strânse, intrare numai după ridicarea ușii | [Imagine](lectia-06.jpg) |
 | 7 | M3, rover complet | Roțile sunt montate înaintea probei; două clipiri, roverul pleacă | [Imagine](lectia-07.jpg) |
 | 8 | M3, pilotaj și depunere | Patru direcții, recuperare, transport solidar; după depunere robotul pleacă și capsula rămâne | [Imagine](lectia-08.jpg) |
@@ -37,7 +39,7 @@ Am importat din nou proiectul dificil al fiecărei lecții în [ScratchJr Deskto
 
 [Observațiile brute](browser-runs.json) și [pașii telecomenzii submarinului](submarin-steps.json) conțin 1.674 de eșantioane. Fiecare rulare este legată de amprenta SHA-256 a proiectului importat. În Lecția 2, înregistrarea `rotating` surprinde pregătirea, înainte ca pagina editorului să fie gata; proba activă începe la `rotating-ready`. Captura finală nu dovedește singură ordinea evenimentelor; verificatorul folosește succesiunea eșantioanelor.
 
-## Variantele și rezervele
+## Variantele și rezervele verificate în noiembrie
 
 Am rulat din nou cei zece verificatori existenți ai lecțiilor; toți au trecut. Aceștia verifică **observațiile înregistrate anterior în aplicația reală**, inclusiv variantele, rezervele, starterele și probele de salvare prevăzute de fiecare lecție. Nu înseamnă că toate variantele au fost executate din nou acum. Fișierele SJR au rămas identice cu cele din acele probe.
 
