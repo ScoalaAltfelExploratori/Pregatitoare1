@@ -76,19 +76,19 @@ def html_page(lesson, title, filename, puzzle, examples):
 <p>{escape(step["action"])}</p><p class="check">{escape(step["check"])}</p>
 <details><summary>Arată-mi blocurile</summary>
 <div class="block-examples">{examples[key]}</div>
-<p class="sheet-links"><a href="{filename}#page={step["page"]}">Deschide fișa PDF la pagina {step["page"]}</a><a href="{models}/{key}.sjr" download>Descarcă exemplul în ScratchJr</a></p></details></article>''')
+<p class="sheet-links"><a href="{filename}#page={step["page"]}">Fișa PDF · p. {step["page"]}</a><a href="{models}/{key}.sjr" download>Exemplul · SJR</a></p></details></article>''')
     prev = f'<a rel="prev" href="../Lectia_{n-1:02}_ScratchJr/index.html">← Lecția {n-1}</a>' if n > 1 else ''
     nxt = f'<a rel="next" href="../Lectia_{n+1:02}_ScratchJr/index.html">Lecția {n+1} →</a>' if n < 10 else ''
-    png = f'<a href="../../scratchjr/resurse/lectia-{num}-png/index.html">Ia imaginile PNG pentru editorul web</a>' if n >= 5 else ''
+    png = f'<a href="../../scratchjr/resurse/lectia-{num}-png/index.html">Imagini pentru browser · PNG</a>' if n >= 5 else ''
     return f'''<!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Fișa ta ScratchJr</title><link rel="stylesheet" href="../../site.css"><link rel="stylesheet" href="../../site-navigation.css"><link rel="stylesheet" href="../student-sheets.css"></head>
 <body><a class="skip-link" href="#continut">Sari la fișă</a><div class="site-navigation"><nav aria-label="Secțiunile siteului"><a class="site-home" href="../../index.html">Școala altfel</a><a href="../../scratchjr/index.html">ScratchJr · 10 lecții</a><a href="../../robo/index.html">Robo · exerciții</a></nav></div>
-<main id="continut"><header class="hero sheet-intro"><div><p class="eyebrow">ScratchJr · Lecția {n}</p><h1>{escape(title)}</h1><p class="intro">{escape(lesson["story"])}</p><a class="action" href="{filename}">Deschide fișa cu blocuri · PDF</a></div>
-<figure><img src="{lesson["image"]}" alt="{escape(lesson["alt"])}"><figcaption>{escape(lesson["alt"])}</figcaption></figure></header>
-<section class="sheet-steps"><h2>Pregătește scena</h2><p>{escape(lesson["setup"])}</p><p class="sheet-links"><a href="{models}/start.sjr" download>Descarcă scena de pornire</a><a href="../../scratchjr/resurse/index.html#lectia-{num}">Găsește imaginile pentru tabletă</a>{png}</p>
+<main id="continut"><header class="hero sheet-intro"><div><p class="eyebrow">ScratchJr · Lecția {n}</p><h1>{escape(title)}</h1><p class="intro">{escape(lesson["story"])}</p><a class="action" href="{filename}">Fișa cu blocuri · PDF</a></div>
+<figure><img src="{lesson["image"]}" alt="{escape(lesson["alt"])}"></figure></header>
+<section class="sheet-steps"><h2>Pregătește scena</h2><p>{escape(lesson["setup"])}</p><p class="sheet-links"><a href="{models}/start.sjr" download>Scena de pornire · SJR</a><a href="../../scratchjr/resurse/index.html#lectia-{num}">Imagini pentru tabletă</a>{png}</p>
 {''.join(tasks)}
-<p>Ca să-ți păstrezi proiectul, întoarce-te în galerie cu butonul în formă de casă.</p></section>
+<p>Apasă căsuța ca să salvezi proiectul.</p></section>
 <nav class="lesson-pager" aria-label="Navigare între lecții">{prev}<a href="../../scratchjr/index.html">Toate cele 10 lecții</a>{nxt}</nav>
 <footer id="profesor"><a href="ghid-profesor.html">Ghidul profesorului</a></footer></main></body></html>
 '''

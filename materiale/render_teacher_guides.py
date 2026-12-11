@@ -68,15 +68,24 @@ def teacher_html(folder, duration=50):
         else:
             rendered.append('<p>' + inline(value) + '</p>')
     pdf = f'Ghid_profesor_Lectia_{n:02}.pdf'
+    intro = []
+    for kind, value in parts:
+        if kind == 'h2':
+            break
+        intro.append(value)
+    intro_text = '\n'.join(intro)
+    actions = [(url, label) for url, label in [
+        ('index.html', f'← Lecția {n}'), (pdf, 'Ghid PDF'), ('Ghid_profesor.md', 'Text editabil')
+    ] if f'({url})' not in intro_text]
     page = f'''<!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Ghidul profesorului</title>
 <link rel="stylesheet" href="../../site-navigation.css"><link rel="stylesheet" href="../teacher-guides.css"></head>
 <body><a class="skip-link" href="#continut">Sari la ghid</a>
 <div class="site-navigation"><nav aria-label="Secțiunile siteului"><a class="site-home" href="../../index.html">Școala altfel</a><a href="../../scratchjr/index.html">ScratchJr · 10 lecții</a><a href="../../robo/index.html">Robo · exerciții</a></nav></div>
-<main id="continut"><p class="eyebrow">Ghid pentru profesor · {duration} de minute · 7–8 ani</p>
-<nav class="guide-actions" aria-label="Materialele lecției"><a href="index.html">← Lecția {n}</a><a href="{pdf}">Descarcă ghidul PDF</a><a href="Ghid_profesor.md">Text editabil</a></nav>
-<details class="guide-toc"><summary>Cuprinsul ghidului</summary><ol>{''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i,t in toc)}</ol></details>
+<main id="continut"><p class="eyebrow">Ghid pentru profesor{'' if str(duration) + ' de minute' in intro_text else f' · {duration} de minute'}</p>
+<nav class="guide-actions" aria-label="Materialele lecției">{''.join(f'<a href="{url}">{label}</a>' for url, label in actions)}</nav>
+<details class="guide-toc"><summary>Cuprins</summary><ol>{''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i,t in toc)}</ol></details>
 {''.join(rendered)}
 </main><footer>Școala altfel · <a href="../../scratchjr/index.html">Toate lecțiile ScratchJr</a></footer></body></html>'''
     (folder / 'ghid-profesor.html').write_text(page, encoding='utf-8')

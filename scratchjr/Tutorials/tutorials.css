@@ -9,7 +9,6 @@ a{color:var(--green);text-underline-offset:.2em}a:focus-visible,summary:focus-vi
 main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82rem;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
 .lead{font-size:1.24rem;max-width:720px;margin:12px 0 24px}
 .skip{position:absolute;top:-80px;background:white;padding:8px}.skip:focus{top:0}
-.start{display:inline-block;background:var(--green);color:white;padding:12px 20px;border-radius:10px;font-weight:bold;text-decoration:none}
 .work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,50px);align-items:start}.work h2{margin-top:16px}.steps{padding-left:1.65rem}.steps li,.schedule li{padding-left:.2rem;margin-bottom:.75rem}.steps li::marker{font-weight:bold;color:var(--green)}
 .scene img,.card img{width:100%;height:auto;display:block}.scene img{border-radius:12px;border:1px solid var(--line)}.scene figcaption{font-size:.9rem}
 .controls{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0}.controls li{display:grid;justify-items:center;gap:5px;font-size:.84rem}.controls img{height:40px;width:50px;object-fit:contain}
@@ -22,4 +21,6 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 .mission{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0 24px;scroll-margin-top:12px}.mission h3{font-size:1.28rem}.mission h3 span{display:block;color:var(--green);font-size:.83rem;margin-bottom:4px}.mission details{border-top:1px solid var(--line)}.mission .target{margin:12px 0}.workshop h2{margin-top:30px}
 .setup{max-width:480px}
 @media(max-width:720px){.work{grid-template-columns:1fr}.scene{max-width:440px}.bar nav{gap:4px 16px}.card div{padding:12px}.check,.challenge,.help{padding:14px}.lead{font-size:1.12rem}}
-@media print{.bar,.skip,.turn,.start{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
+@media print{.bar,.skip,.turn{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

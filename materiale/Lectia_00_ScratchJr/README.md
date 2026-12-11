@@ -4,22 +4,20 @@
 
 Cinci prieteni pregătesc un picnic. Îl chemăm pe cățel, culegem mere pentru fiecare și îi poftim la masă. Norul de furtună schimbă planul: trebuie să-i conducem pe toți la adăpost.
 
-Adunările și scăderile ne ajută să hotărâm ce programăm: câte mere mai trebuie culese, pentru cine le păstrăm pe cele rămase și câți prieteni mai trebuie chemați în casă. Copiii răspund arătând obiectele din scenă, apoi construiesc sau pornesc acțiunea potrivită.
+Câte mere mai lipsesc? Câți prieteni mai sunt afară? Copiii numără ce văd pe scenă și programează următoarea mișcare.
 
-[Desfășurătorul lecției](../../scratchjr/lectia-0/index.html) · [Toate lecțiile](../../scratchjr/index.html)
+## Proiecte și soluții
 
-## Ghidul profesorului și toate soluțiile
+[**Ghidul profesorului**](Ghid_profesor.md)
 
-[**Ghidul profesorului — ce spui și ce faci, pas cu pas**](Ghid_profesor.md)
-
-Fiecare activitate are un model ScratchJr complet, editabil. Selectează orice personaj din stânga ca să-i vezi programul.
+Atinge un personaj din lista din stânga ca să-i vezi blocurile.
 
 - **Cele patru scene principale:** [soluția completă a poveștii](proiecte/00_Laboratorul_ScratchJr.sjr). Pentru lucru live: [Construim împreună](proiecte/01_Construim_impreuna.sjr).
-- **Rezerva 1 — Ocolul cu Repetă:** [soluția rezolvată](proiecte/02_Rezerva_Contact.sjr).
-- **Rezerva 2 — Dansăm și înghețăm:** [soluția rezolvată](proiecte/03_Rezerva_Statui.sjr).
-- **Rezerva 3 — Scuturăm pomul:** [soluția rezolvată](solutii/03_Scuturam_pomul.sjr).
-- **Rezerva 4 — Cei trei, primii:** [soluția rezolvată](solutii/04_Cei_trei_primii.sjr).
-- **Rezerva 5 — A trecut ploaia:** [soluția rezolvată](solutii/05_A_trecut_ploaia.sjr).
+- Rezerva 1 · [Ocolul cu Repetă](proiecte/02_Rezerva_Contact.sjr)
+- Rezerva 2 · [Dansăm și înghețăm](proiecte/03_Rezerva_Statui.sjr)
+- Rezerva 3 · [Scuturăm pomul](solutii/03_Scuturam_pomul.sjr)
+- Rezerva 4 · [Cei trei, primii](solutii/04_Cei_trei_primii.sjr)
+- Rezerva 5 · [A trecut ploaia](solutii/05_A_trecut_ploaia.sjr)
 
 Soluțiile rezervelor au câte o singură pagină. Cele trei provocări noi se pot construi pe paginile 2–4 ale poveștii; modelele separate sunt pentru demonstrație și verificare.
 
