@@ -38,6 +38,25 @@ test('all ten course entries lead to their own lesson and downloadable materials
   dom.window.close();
 });
 
+test('every pupil task opens illustrated programs inline', () => {
+  const sheets = require('../materiale/fise_elev.json');
+  for (const { number, steps } of sheets) {
+    const stem = `materiale/Lectia_${String(number).padStart(2, '0')}_ScratchJr`;
+    const dom = open(stem + '/index.html');
+    for (const { key } of steps) {
+      const help = dom.window.document.querySelector(`#${key} details`);
+      assert.equal(help.querySelector('summary').textContent, 'Arată-mi blocurile');
+      const figures = [...help.querySelectorAll('figure')];
+      assert.ok(figures.length, `lesson ${number}, ${key}: missing block screenshots`);
+      for (const figure of figures) {
+        assert.ok(figure.querySelector('figcaption').textContent.trim());
+        assert.ok(figure.querySelector('img[src][width][height]'));
+      }
+    }
+    dom.window.close();
+  }
+});
+
 test('course progression is reachable and links to all ten current guides', () => {
   const menu = open('scratchjr/index.html'), progression = open('scratchjr/parcurs.html');
   assert.ok([...menu.window.document.querySelectorAll('a')].some(a => a.href === new URL('scratchjr/parcurs.html', site).href));

@@ -1,4 +1,5 @@
 """Build the ten pupil handouts. Requires PyMuPDF, ReportLab, Pillow and Arial."""
+import argparse
 import io
 import json
 from html import escape
@@ -13,6 +14,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
+
+from student_block_captures import block_examples
 
 ROOT = Path(__file__).resolve().parent
 FONTS = Path("C:/Windows/Fonts")
@@ -61,7 +64,7 @@ def task_label(key, puzzle):
     return "Pasul " + key[1:]
 
 
-def html_page(lesson, title, filename, puzzle):
+def html_page(lesson, title, filename, puzzle, examples):
     n = lesson["number"]
     num = f"{n:02}"
     models = "solutii_" + lesson["project"]
@@ -71,7 +74,9 @@ def html_page(lesson, title, filename, puzzle):
         tasks.append(f'''<article class="sheet-step" id="{key}">
 <p class="eyebrow">{task_label(key, puzzle)}</p><h2>{escape(step["title"])}</h2>
 <p>{escape(step["action"])}</p><p class="check">{escape(step["check"])}</p>
-<details><summary>Arată-mi blocurile</summary><p class="sheet-links"><a href="{filename}#page={step["page"]}">Vezi blocurile la pagina {step["page"]} din fișă</a><a href="{models}/{key}.sjr" download>Descarcă exemplul în ScratchJr</a></p></details></article>''')
+<details><summary>Arată-mi blocurile</summary>
+<div class="block-examples">{examples[key]}</div>
+<p class="sheet-links"><a href="{filename}#page={step["page"]}">Deschide fișa PDF la pagina {step["page"]}</a><a href="{models}/{key}.sjr" download>Descarcă exemplul în ScratchJr</a></p></details></article>''')
     prev = f'<a rel="prev" href="../Lectia_{n-1:02}_ScratchJr/index.html">← Lecția {n-1}</a>' if n > 1 else ''
     nxt = f'<a rel="next" href="../Lectia_{n+1:02}_ScratchJr/index.html">Lecția {n+1} →</a>' if n < 10 else ''
     png = f'<a href="../../scratchjr/resurse/lectia-{num}-png/index.html">Ia imaginile PNG pentru editorul web</a>' if n >= 5 else ''
@@ -172,7 +177,26 @@ def clean_reference(page, new_number, lesson_number):
                 raise ValueError(f"Caption does not fit: {text}")
 
 
-def build():
+def build_pdf(folder, n, lesson, title, puzzle, first, filename):
+    steps = lesson["steps"]
+    with pdf.open(folder / f"Ghid_profesor_Lectia_{n:02}.pdf") as source, front_pages(folder, lesson, title, puzzle) as dest:
+        last = len(source) - (1 if n in (9,10) else 0)
+        dest.insert_pdf(source, from_page=first-1, to_page=last-1)
+        for i in range(2, len(dest)):
+            clean_reference(dest[i], i+1, n)
+        for step in steps:
+            sheet = dest[0 if step["key"].startswith("m") else 1]
+            matches = sheet.search_for(f'Vezi blocurile la pagina {step["page"]}.')
+            assert len(matches) == 1, step["title"]
+            sheet.insert_link({"kind": pdf.LINK_GOTO, "from": matches[0], "page": step["page"]-1})
+        dest.set_toc([[1, title, 1], [1, "Alte provocări", 2],
+                      *[[1, s["title"], s["page"]] for s in steps]])
+        dest.set_metadata({"title": title + " · Fișa ta ScratchJr", "author": "Școala altfel"})
+        dest.subset_fonts()
+        dest.save(folder / filename, garbage=4, deflate=True)
+
+
+def build(web_only=False):
     for alias, file in [("Fisa", "arial.ttf"), ("FisaBold", "arialbd.ttf")]:
         pdfmetrics.registerFont(TTFont(alias, str(FONTS / file)))
     plans = json.loads((ROOT / "Plan_lectii_ScratchJr_60min.json").read_text(encoding="utf-8"))["lessons"]
@@ -188,23 +212,13 @@ def build():
         for step in steps:
             step["page"] = 3 + step["source_page"] - first
         title = plan["title"]
-        with pdf.open(folder / f"Ghid_profesor_Lectia_{n:02}.pdf") as source, front_pages(folder, lesson, title, puzzle) as dest:
-            last = len(source) - (1 if n in (9,10) else 0)
-            dest.insert_pdf(source, from_page=first-1, to_page=last-1)
-            for i in range(2, len(dest)):
-                clean_reference(dest[i], i+1, n)
-            for step in steps:
-                sheet = dest[0 if step["key"].startswith("m") else 1]
-                matches = sheet.search_for(f'Vezi blocurile la pagina {step["page"]}.')
-                assert len(matches) == 1, step["title"]
-                sheet.insert_link({"kind": pdf.LINK_GOTO, "from": matches[0], "page": step["page"]-1})
-            dest.set_toc([[1, title, 1], [1, "Alte provocări", 2],
-                          *[[1, s["title"], s["page"]] for s in steps]])
-            dest.set_metadata({"title": title + " · Fișa ta ScratchJr", "author": "Școala altfel"})
-            dest.subset_fonts()
-            dest.save(folder / filename, garbage=4, deflate=True)
-        (folder / "index.html").write_text(html_page(lesson, title, filename, puzzle), encoding="utf-8")
+        if not web_only:
+            build_pdf(folder, n, lesson, title, puzzle, first, filename)
+        examples = block_examples(folder, lesson)
+        (folder / "index.html").write_text(html_page(lesson, title, filename, puzzle, examples), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--web-only", action="store_true", help="Update the lesson pages and block captures only.")
+    build(web_only=parser.parse_args().web_only)
