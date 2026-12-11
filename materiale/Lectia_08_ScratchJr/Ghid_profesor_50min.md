@@ -1,6 +1,6 @@
 # Lecția 8 Statuile fermecate
 
-50 de minute, copii de 6-7 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare. Copiii construiesc artiști care se transformă continuu și inventează comenzi pentru a-i îngheța și reporni.
+50 de minute, copii de 7-8 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare. Copiii construiesc artiști care se transformă continuu și inventează comenzi pentru a-i îngheța și reporni.
 
 ## Ideea nouă: continuă până primește alt semnal
 

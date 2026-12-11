@@ -1,6 +1,6 @@
 # Lecția 5 Fabrica de ritmuri
 
-50 de minute, copii de 6-7 ani. Trei misiuni principale, inclusiv provocarea dificilă, plus două rezerve. Copiii programează tipare pe care le aud: contează și sunetele, și liniștea dintre ele. Construiesc propriile programe, fără greșeli impuse pentru reparare.
+50 de minute, copii de 7-8 ani. Trei misiuni principale, inclusiv provocarea dificilă, plus două rezerve. Copiii programează tipare pe care le aud: contează și sunetele, și liniștea dintre ele. Construiesc propriile programe, fără greșeli impuse pentru reparare.
 
 ## Ideea nouă: Pop este o acțiune
 

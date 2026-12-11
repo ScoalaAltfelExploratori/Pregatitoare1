@@ -13,7 +13,7 @@ steps={
 'r2':('R2 — Două treceri','Rezervă · +8–10 min','Pornim separat din M3, cu Indicatorul la 3. Plantele primesc întâi câte o porție. Robotul revine la A pentru a doua, apoi se reumple și termină B. Înlocuim repetările cu mesaje individuale în ordinea traseului.','După A, B, A mai putem uda B înainte de stație?','3 − 1 − 1 − 1 = 0. Reumplem, apoi dăm ultima porție lui B. Verde vine doar la al doilea A, mov doar la al doilea B.')}
 intro='''# Lecția 10 — Robotul grădinar
 
-60 de minute · 6–7 ani · fără creație proprie · puzzle greu în bază · două rezerve.
+60 de minute · 7–8 ani · fără creație proprie · puzzle greu în bază · două rezerve.
 
 ## Povestea pentru copii
 

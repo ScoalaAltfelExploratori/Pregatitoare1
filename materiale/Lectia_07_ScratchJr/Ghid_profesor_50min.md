@@ -1,6 +1,6 @@
 # Lecția 7 Povestea cu două finaluri
 
-50 de minute, copii de 6-7 ani. Trei misiuni, un puzzle dificil pentru toți și două rezerve suplimentare. Copiii construiesc o poveste în care spectatorul alege unde ajunge și se poate întoarce să vadă celălalt final.
+50 de minute, copii de 7-8 ani. Trei misiuni, un puzzle dificil pentru toți și două rezerve suplimentare. Copiii construiesc o poveste în care spectatorul alege unde ajunge și se poate întoarce să vadă celălalt final.
 
 ## Ideea nouă: programul schimbă pagina
 

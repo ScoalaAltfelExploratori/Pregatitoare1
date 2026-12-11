@@ -1,6 +1,6 @@
 # Lecția 0 — Ghidul profesorului
 
-**Picnicul întrerupt de ploaie · 50 de minute · copii de 6–7 ani**
+**Picnicul întrerupt de ploaie · 50 de minute · copii de 7–8 ani**
 
 [Lecția și toate descărcările](README.md)
 

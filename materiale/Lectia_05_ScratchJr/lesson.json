@@ -1,7 +1,7 @@
 {
   "lesson": 5,
   "title": "Fabrica de ritmuri",
-  "age": "6-7 ani",
+  "age": "7-8 ani",
   "duration": 50,
   "new_mechanics": [
     "playsnd"

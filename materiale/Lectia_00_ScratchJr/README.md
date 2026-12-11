@@ -1,6 +1,6 @@
 # Lecția 0 — Picnicul întrerupt de ploaie
 
-**50 de minute · 6–7 ani · laptop și proiector · lucrăm în ScratchJr**
+**50 de minute · 7–8 ani · laptop și proiector · lucrăm în ScratchJr**
 
 Cinci prieteni pregătesc un picnic. Îl chemăm pe cățel, culegem mere pentru fiecare și îi poftim la masă. Norul de furtună schimbă planul: trebuie să-i conducem pe toți la adăpost.
 

@@ -1,6 +1,6 @@
 # Lecția 9 Insula misterioasă
 
-50 de minute, copii de 6-7 ani. Trei misiuni de construire, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare. Fiecare copil lucrează și testează pe propria tabletă. Nu cerem schimb de tablete, lucru în perechi sau testarea proiectului altui copil.
+50 de minute, copii de 7-8 ani. Trei misiuni de construire, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare. Fiecare copil lucrează și testează pe propria tabletă. Nu cerem schimb de tablete, lucru în perechi sau testarea proiectului altui copil.
 
 ## Ideea: descopăr următorul pas
 

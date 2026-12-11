@@ -53,7 +53,7 @@ def plan_story(lesson):
 def decorate(c, doc, lesson, number):
     c.saveState();c.setFont('Bold',8);c.setFillColor(TEAL)
     c.drawString(34,A4[1]-29,f'SCRATCHJR / LECȚIA {lesson["number"]:02} / PLAN CONCIS')
-    c.drawRightString(A4[0]-34,A4[1]-29,'60 MINUTE / 6-7 ANI')
+    c.drawRightString(A4[0]-34,A4[1]-29,'60 MINUTE / 7-8 ANI')
     c.setStrokeColor(colors.HexColor('#d9e2e8'));c.line(34,31,A4[0]-34,31)
     c.setFont('Body',7.5);c.setFillColor(MUTED)
     c.drawString(34,19,lesson.get('footer','Biblioteca ScratchJr / Construim pe tabletă')+' / '+lesson.get('revision',DATA['revision']))

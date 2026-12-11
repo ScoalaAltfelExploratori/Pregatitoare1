@@ -3,7 +3,7 @@
 > Această versiune de 50 de minute continuă [Insula misterioasă din arhiva Lecției 9](../../Lectia_09_ScratchJr/README_50min.md). Nu continuă noul proiect Robotul de reciclare; Aceasta este arhiva versiunii de 50 de minute.
 
 
-**50 de minute, 6-7 ani. Lucru individual.** Continuăm propriul proiect din lecția 9 și construim o sărbătoare cu început, ordine și sfârșit. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare.
+**50 de minute, 7-8 ani. Lucru individual.** Continuăm propriul proiect din lecția 9 și construim o sărbătoare cu început, ordine și sfârșit. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare.
 
 ## Exemplu, puzzle și creație proprie
 

@@ -2,7 +2,7 @@
 
 Aceasta este varianta veche, de 50 de minute. Pentru cursul actual folosește [Cursa cu ștafetă, 60 de minute](index.html).
 
-50 de minute, copii de 6–7 ani. Construim o scenă cu **Rabbit (iepurele), Ball (mingea) și Park (parcul)**, toate din biblioteca ScratchJr. Copiii creează două programe, rezolvă mini-puzzle-ul „Două blocuri până acasă” și inventează un final.
+50 de minute, copii de 7–8 ani. Construim o scenă cu **Rabbit (iepurele), Ball (mingea) și Park (parcul)**, toate din biblioteca ScratchJr. Copiii creează două programe, rezolvă mini-puzzle-ul „Două blocuri până acasă” și inventează un final.
 
 ## Exemplu, puzzle și creație proprie
 

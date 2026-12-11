@@ -1,6 +1,6 @@
 # Parcursul celor zece lecții ScratchJr
 
-**10 întâlniri × 60 de minute · 6-7 ani · puzzle greu în bază · două rezerve la fiecare lecție.**
+**10 întâlniri × 60 de minute · 7-8 ani · puzzle greu în bază · două rezerve la fiecare lecție.**
 
 Copiii cunosc deja secvențele din Robo. Lecția 1 introduce mesajele explicit; experiența cu Robo nu înlocuiește această demonstrație. Lecțiile 1–4 se construiesc din biblioteca instalată. Lecțiile 5–10 au câte un starter cu toate imaginile, importat înaintea orei. Copiii construiesc programele în același proiect.
 

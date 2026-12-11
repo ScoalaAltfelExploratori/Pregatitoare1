@@ -1,6 +1,6 @@
 # Lecția 9 – Robotul de reciclare
 
-60 de minute · 6–7 ani · fără creație proprie · puzzle greu în bază · două rezerve.
+60 de minute · 7–8 ani · fără creație proprie · puzzle greu în bază · două rezerve.
 
 ## Locul lecției în curs
 

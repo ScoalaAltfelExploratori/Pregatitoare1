@@ -1,6 +1,6 @@
 # Lecția 4 - Telecomanda fermecată
 
-**50 de minute, 6-7 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve.** Copiii folosesc mesaje colorate pentru a comanda alte personaje și pentru a lega trucuri într-un spectacol.
+**50 de minute, 7-8 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve.** Copiii folosesc mesaje colorate pentru a comanda alte personaje și pentru a lega trucuri într-un spectacol.
 
 ## Exemplu, puzzle și creație proprie
 

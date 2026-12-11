@@ -1,6 +1,6 @@
 # Lecția 8 - Statuile fermecate
 
-**50 de minute, 6-7 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare.** Ideile noi sunt Repeat Forever și Stop: controlăm un program în timp ce rulează și îl repornim de la un început clar.
+**50 de minute, 7-8 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, plus două rezerve suplimentare.** Ideile noi sunt Repeat Forever și Stop: controlăm un program în timp ce rulează și îl repornim de la un început clar.
 
 ## Exemplu, puzzle și creație proprie
 

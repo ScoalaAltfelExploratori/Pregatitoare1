@@ -1,6 +1,6 @@
 # Lecția 3 - Autobuzul spre plajă
 
-60 de minute pentru copii de 6-7 ani. Trei misiuni, 10 minute de creație și două rezerve suplimentare. Autobuzul așteaptă urcarea tuturor, apoi îi duce la plajă. Copiii folosesc Ascunde, Arată, mesaje și pagini.
+60 de minute pentru copii de 7-8 ani. Trei misiuni, 10 minute de creație și două rezerve suplimentare. Autobuzul așteaptă urcarea tuturor, apoi îi duce la plajă. Copiii folosesc Ascunde, Arată, mesaje și pagini.
 
 - [Plan și capturi - PDF, 15 pagini](Ghid_profesor_Lectia_03.pdf)
 - [Ghidul profesorului, pas cu pas](ghid-profesor.html) · [sursa text](Ghid_profesor.md)

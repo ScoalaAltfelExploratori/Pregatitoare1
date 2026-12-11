@@ -1,6 +1,6 @@
 # Lecția 4 - Repetiția pentru spectacol
 
-**60 de minute · 6-7 ani · puzzle greu, 10 minute de creație și două rezerve.**
+**60 de minute · 7-8 ani · puzzle greu, 10 minute de creație și două rezerve.**
 
 [Plan și programe cu capturi - PDF](Ghid_profesor_Lectia_04.pdf) · [Pagina lecției](index.html) · [Proiecte editabile](solutii_spectacol/README.md)
 

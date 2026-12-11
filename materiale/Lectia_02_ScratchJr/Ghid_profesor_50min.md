@@ -1,6 +1,6 @@
 # Lecția 2 - Provocările iepurașului
 
-50 de minute pentru copii de 6-7 ani. Ideea nouă: **Repeat repetă un grup de acțiuni, în aceeași ordine**. Copiii construiesc trei proiecte succesive în aceeași scenă: patrulare, deplasare la țintă și o expediție dus-întors.
+50 de minute pentru copii de 7-8 ani. Ideea nouă: **Repeat repetă un grup de acțiuni, în aceeași ordine**. Copiii construiesc trei proiecte succesive în aceeași scenă: patrulare, deplasare la țintă și o expediție dus-întors.
 
 ## Pregătirea profesorului
 

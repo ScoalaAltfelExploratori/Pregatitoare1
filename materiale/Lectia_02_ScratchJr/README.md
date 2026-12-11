@@ -1,6 +1,6 @@
 # Lecția 2 - Muzeul după închidere
 
-**60 de minute · 6-7 ani.** Exponatele se animă după închiderea muzeului, încremenesc la inspecție și reiau mișcarea după întoarcerea paznicului.
+**60 de minute · 7-8 ani.** Exponatele se animă după închiderea muzeului, încremenesc la inspecție și reiau mișcarea după întoarcerea paznicului.
 
 [Lecția pe site](index.html) · [PDF cu plan și capturi](Ghid_profesor_Lectia_02.pdf) · [Ghidul profesorului](ghid-profesor.html) · [Proiectele demonstrative](solutii_muzeu/README.md).
 

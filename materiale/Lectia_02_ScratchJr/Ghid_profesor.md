@@ -1,6 +1,6 @@
 # Lecția 2 - Muzeul după închidere
 
-**60 de minute · 6-7 ani · trei misiuni, creație proprie și două rezerve.**
+**60 de minute · 7-8 ani · trei misiuni, creație proprie și două rezerve.**
 
 [Plan și programe cu capturi - PDF](Ghid_profesor_Lectia_02.pdf) · [Pagina lecției](index.html) · [Proiectele profesorului](solutii_muzeu/README.md)
 

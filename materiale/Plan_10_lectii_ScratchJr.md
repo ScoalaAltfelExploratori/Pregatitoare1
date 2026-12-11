@@ -1,4 +1,4 @@
-# Planul celor 10 lecții ScratchJr pentru copii de 6 și 7 ani
+# Planul celor 10 lecții ScratchJr pentru copii de 7 și 8 ani
 
 **Revizie din 27 noiembrie 2026:** toate cele zece lecții sunt revizuite, cu puzzle-uri dificile, povești coerente și **60 de minute**. [PDF-ul cursului](Plan_lectii_ScratchJr_60min.pdf) cuprinde **Lecția 1 - Cursa cu ștafetă (p. 1-13)** și **Lecția 2 - Muzeul după închidere (p. 14-26)** și **Lecția 3 - Autobuzul spre plajă (p. 27-41)** și **Lecția 4 - Repetiția pentru spectacol (p. 42-49)** și **Lecția 5 - Robotul curier (p. 50-61)** și **Lecția 6 - Robotul pregătește atelierul (p. 62-86)** și **Lecția 7 - Fabrica de roboți: construim un rover (p. 87-104)** și **Lecția 8 - Robotul submarin (p. 105-123)** și **Lecția 9 - Robotul de reciclare (p. 124-140)** și **Lecția 10 - Robotul grădinar (p. 141-160)**. Fiecare are un plan concis, pregătire și capturi reale cu programele tuturor personajelor. Toate cele zece lecții au 60 de minute. Lecțiile 9–10 nu au creație proprie.
 

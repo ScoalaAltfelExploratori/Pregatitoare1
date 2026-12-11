@@ -1,6 +1,6 @@
 # Lecția 1 - Cursa cu ștafetă
 
-**60 de minute · 6-7 ani · puzzle greu în bază · 10 minute de creație · două rezerve.**
+**60 de minute · 7-8 ani · puzzle greu în bază · 10 minute de creație · două rezerve.**
 
 [Plan și capturi PDF](Ghid_profesor_Lectia_01.pdf) · [Lecția pe site](index.html) · [Proiecte demonstrative](solutii_stafeta/README.md)
 

@@ -1,6 +1,6 @@
 # Lecția 10 Marea finală
 
-Jocul meu complet. 50 de minute, copii de 6-7 ani. Continuăm insula salvată la lecția 9. Fiecare copil construiește și testează individual, cu ajutorul profesorului. Avem trei misiuni, un puzzle dificil pentru toți și două rezerve peste timpul de bază.
+Jocul meu complet. 50 de minute, copii de 7-8 ani. Continuăm insula salvată la lecția 9. Fiecare copil construiește și testează individual, cu ajutorul profesorului. Avem trei misiuni, un puzzle dificil pentru toți și două rezerve peste timpul de bază.
 
 ## Ideea: am terminat, poți continua
 

@@ -1,6 +1,6 @@
 # Lecția 6 - Parcul cu surprize
 
-**50 de minute, 6-7 ani. Trei misiuni, inclusiv una dificilă pentru toți, plus două rezerve în afara celor 50 de minute.** Copiii construiesc propriile programe pentru ținte concrete.
+**50 de minute, 7-8 ani. Trei misiuni, inclusiv una dificilă pentru toți, plus două rezerve în afara celor 50 de minute.** Copiii construiesc propriile programe pentru ținte concrete.
 
 ## Exemplu, puzzle și creație proprie
 

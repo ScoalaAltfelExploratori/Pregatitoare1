@@ -1,6 +1,6 @@
 # Lecția 3 - Atelierul de magie
 
-**50 de minute, 6-7 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve.** Copiii creează transformări pornite prin atingere: mărire, micșorare, dispariție și reapariție. Personajele rămân pe loc.
+**50 de minute, 7-8 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve.** Copiii creează transformări pornite prin atingere: mărire, micșorare, dispariție și reapariție. Personajele rămân pe loc.
 
 ## Exemplu, puzzle și creație proprie
 

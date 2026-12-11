@@ -1,7 +1,7 @@
 {
   "lesson": 2,
   "title": "Provocările iepurașului",
-  "age": "6-7 ani",
+  "age": "7-8 ani",
   "duration": 50,
   "assets": ["Rabbit.svg", "Ball.svg", "Park.svg"],
   "start": {"x": 96, "y": 192},

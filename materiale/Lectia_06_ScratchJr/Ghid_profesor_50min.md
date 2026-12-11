@@ -1,6 +1,6 @@
 # Lecția 6 Parcul cu surprize
 
-50 de minute, copii de 6-7 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, și două rezerve suplimentare. Construim reacții la contact: personajele se întâlnesc pe scenă și pornesc alte acțiuni.
+50 de minute, copii de 7-8 ani. Trei misiuni, inclusiv un puzzle dificil pentru toți, și două rezerve suplimentare. Construim reacții la contact: personajele se întâlnesc pe scenă și pornesc alte acțiuni.
 
 ## Ideea nouă: pornește la ciocnire
 

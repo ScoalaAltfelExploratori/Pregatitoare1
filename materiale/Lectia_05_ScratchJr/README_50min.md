@@ -1,6 +1,6 @@
 # Lecția 5 - Fabrica de ritmuri
 
-**50 de minute, 6-7 ani. Trei misiuni principale, una dificilă și două rezerve suplimentare.** Programăm numărul sunetelor și pauzele dintre ele. Singurul bloc nou este Pop; refolosim Repeat, Așteaptă și mesajele.
+**50 de minute, 7-8 ani. Trei misiuni principale, una dificilă și două rezerve suplimentare.** Programăm numărul sunetelor și pauzele dintre ele. Singurul bloc nou este Pop; refolosim Repeat, Așteaptă și mesajele.
 
 ## Exemplu, puzzle și creație proprie
 

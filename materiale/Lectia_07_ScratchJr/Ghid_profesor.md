@@ -1,6 +1,6 @@
 # Lecția 7 - Fabrica de roboți: construim un rover
 
-**60 de minute · 6-7 ani · părțile grele în bază · 10 minute de creație · două rezerve.**
+**60 de minute · 7-8 ani · părțile grele în bază · 10 minute de creație · două rezerve.**
 
 [Plan și programe cu capturi](Ghid_profesor_Lectia_07.pdf) · [Starter fără cod](solutii_fabrica/start.sjr) · [Soluțiile profesorului](solutii_fabrica/README.md)
 

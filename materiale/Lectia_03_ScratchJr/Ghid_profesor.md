@@ -1,6 +1,6 @@
 # Lecția 3 - Autobuzul spre plajă
 
-**60 de minute · 6-7 ani · puzzle greu, creație proprie și două rezerve.**
+**60 de minute · 7-8 ani · puzzle greu, creație proprie și două rezerve.**
 
 [Plan și programe cu capturi - PDF](Ghid_profesor_Lectia_03.pdf) · [Pagina lecției](index.html) · [Proiectele profesorului](solutii_autobuz/README.md)
 

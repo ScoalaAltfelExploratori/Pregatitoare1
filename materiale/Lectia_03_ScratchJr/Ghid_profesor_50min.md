@@ -1,6 +1,6 @@
 # Lecția 3 Atelierul de magie
 
-50 de minute, copii de 6-7 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve de aproximativ 14-18 minute. Copiii construiesc transformări vizuale: personajele își schimbă mărimea și vizibilitatea, fără deplasare.
+50 de minute, copii de 7-8 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve de aproximativ 14-18 minute. Copiii construiesc transformări vizuale: personajele își schimbă mărimea și vizibilitatea, fără deplasare.
 
 ## Ce învățăm
 

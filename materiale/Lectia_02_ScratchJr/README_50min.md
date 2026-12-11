@@ -1,6 +1,6 @@
 # Lecția 2 - Provocările iepurașului
 
-**50 de minute, 6-7 ani. Trei misiuni de construire, cu ținte precise și o provocare dificilă inclusă.** Mecanismul nou este Repeat: repetarea unui grup de acțiuni.
+**50 de minute, 7-8 ani. Trei misiuni de construire, cu ținte precise și o provocare dificilă inclusă.** Mecanismul nou este Repeat: repetarea unui grup de acțiuni.
 
 ## Exemplu, puzzle și creație proprie
 

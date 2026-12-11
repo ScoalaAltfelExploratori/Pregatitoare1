@@ -1,6 +1,6 @@
 # Lecția 5 – Robotul curier
 
-**60 de minute · 6–7 ani · puzzle greu în bază · 10 minute de creație · două rezerve**
+**60 de minute · 7–8 ani · puzzle greu în bază · 10 minute de creație · două rezerve**
 
 [Laboratorul fără cod](solutii_curier/start.sjr) · [Planul și programele ilustrate](Ghid_profesor_Lectia_05.pdf) · [Soluțiile pe etape](solutii_curier/README.md)
 

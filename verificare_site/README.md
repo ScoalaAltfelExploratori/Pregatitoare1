@@ -15,6 +15,8 @@
 
 ## Dovezi
 
+Capturile meniului principal și ale catalogului ScratchJr au fost actualizate pe 11 decembrie 2026 pentru grupa de 7–8 ani. Rapoartele de navigare de mai jos păstrează rezultatele verificării din noiembrie.
+
 - [Verificarea HTTP locală](local-links.json)
 - [Referințe externe](external-links.json)
 - [Navigarea în browser](browser.json)

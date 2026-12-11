@@ -1,6 +1,6 @@
 # Lecția 1 Ne întâlnim la joacă
 
-Ghid de 50 de minute pentru copii de 6-7 ani care au parcurs deja exercițiile Robo. Copiii creează o scenă cu două personaje, programe separate și un final inventat de ei.
+Ghid de 50 de minute pentru copii de 7-8 ani care au parcurs deja exercițiile Robo. Copiii creează o scenă cu două personaje, programe separate și un final inventat de ei.
 
 ## Totul se construiește în ScratchJr
 

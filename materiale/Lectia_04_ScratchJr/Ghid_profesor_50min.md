@@ -1,6 +1,6 @@
 # Lecția 4 Telecomanda fermecată
 
-50 de minute, copii de 6-7 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve de 14-18 minute. Folosim trucurile vizuale din lecția 3 pentru a construi legături între personaje. Copiii creează programele; nu copiază greșeli intenționate.
+50 de minute, copii de 7-8 ani. Trei misiuni principale, inclusiv una dificilă, plus două rezerve de 14-18 minute. Folosim trucurile vizuale din lecția 3 pentru a construi legături între personaje. Copiii creează programele; nu copiază greșeli intenționate.
 
 ## Ce învățăm
 

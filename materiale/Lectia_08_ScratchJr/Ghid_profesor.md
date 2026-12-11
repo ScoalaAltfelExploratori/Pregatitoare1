@@ -1,6 +1,6 @@
 # Lecția 8 - Robotul submarin: recuperăm capsula de cercetare
 
-60 de minute · 6-7 ani · puzzle greu în bază · 10 minute de creație · două rezerve suplimentare.
+60 de minute · 7-8 ani · puzzle greu în bază · 10 minute de creație · două rezerve suplimentare.
 
 [Plan și programe cu capturi](Ghid_profesor_Lectia_08.pdf) · [Proiect de pornire](solutii_submarin/start.sjr) · [Toate soluțiile](solutii_submarin/README.md).
 
