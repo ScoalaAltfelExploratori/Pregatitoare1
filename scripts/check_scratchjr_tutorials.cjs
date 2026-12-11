@@ -218,11 +218,12 @@ async function run(browser, dir, variant) {
     const lessonIds=process.argv.slice(2).filter(n=>/^\d\d$/.test(n));
     const dirs=fs.readdirSync(root).filter(n=>/^\d\d-/.test(n) && (!lessonIds.length || lessonIds.includes(n.slice(0,2))));
     const stages=['atelier','puzzle','rezerva-1','rezerva-2'];
-    const requested=stages.filter(key=>process.argv.includes(key));
-    const variants=requested.length ? requested : (process.argv.includes('--extras') ? stages : [null]);
+    const taxiStages=['jumatate','atelier','retur','puzzle','rezerva-1','rezerva-2'];
+    const requested=taxiStages.filter(key=>process.argv.includes(key));
     for (const dir of dirs) {
+      const available=dir.startsWith('00-') ? taxiStages : stages;
+      const variants=requested.length ? requested.filter(key=>available.includes(key)) : (process.argv.includes('--extras') ? available : [null]);
       for (const variant of variants) {
-        if (dir.startsWith('00-') && variant) continue;
         try { await run(browser,dir,variant); }
         catch (error) { console.error(dir,variant,error); process.exitCode=1; }
       }

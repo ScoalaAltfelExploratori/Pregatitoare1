@@ -23,10 +23,40 @@ function position(frame,id,...expected) {
   assert.deepEqual(frame[id]?.slice(0,expected.length),expected,id);
 }
 
+function taxiPauses(frames) {
+  const stops=[];
+  let lastX, stationary=0;
+  for (const frame of frames) {
+    const [x,y]=frame.p1_taxi;
+    assert.equal(y,170);
+    stationary=x===lastX ? stationary+1 : 1;
+    if(stationary===8 && (x===288 || x===360)) stops.push(x);
+    lastX=x;
+  }
+  return stops;
+}
+
 async function verifyMission(page, lesson, variant) {
   const n=['atelier','puzzle','rezerva-1','rezerva-2'].indexOf(variant);
   const run=await perform(page,'#go'), end=run.at(-1);
   const tap=id=>perform(page,'#'+id);
+  if(lesson===0) {
+    if(variant==='jumatate') {
+      position(end,'p1_taxi',288,170);
+    } else if(variant==='atelier') {
+      assert.equal(taxiPauses(run)[0],288);
+      position(end,'p1_taxi',360,170);
+    } else {
+      const expected=variant==='retur' ? [288,360] : [288,360,288];
+      assert.deepEqual(taxiPauses(run),expected);
+      position(end,'p1_taxi',216,170);
+    }
+    if(variant.startsWith('rezerva-')) {
+      const express=await tap('p1_taxi');
+      assert.deepEqual(taxiPauses(express),variant==='rezerva-1' ? [360] : [360,360]);
+      position(express.at(-1),'p1_taxi',216,170);
+    }
+  }
   if(lesson===1) {
     position(end,'p1_autobuz',[204,348,108,108][n],240);
     for(const [id,x] of [['p1_ana',187],['p1_dan',222]]) {

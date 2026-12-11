@@ -196,22 +196,68 @@ def build_taxi():
     pages = [page("Winter", actor("taxi", "Car2", "Taxi", 216, 170, .18, flag(b("forward", 6))))]
     sj.export(dict(name=f"Lecția 0 - {TAXI_TITLE}", short="Taxi", thumbnail_title="LECTIA 0",
                    path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages))
+    right3, left3 = b("forward", 3), b("back", 3)
+    right6, left6 = b("forward", 6), b("back", 6)
+    pause = b("wait", 10)
+    outward = [right3, pause, right3]
+    round_trip = [*outward, pause, left3, pause, left3]
+    express = [right6, pause, left6]
+    routes = [
+        ("jumatate", "2. Doar până la copac",
+         "Al doilea pasager coboară la copacul de la jumătatea drumului. Arată copacul pe grilă. Schimbă doar cifra de sub săgeată.",
+         "După câte pătrățele oprești dacă drumul întreg are șase?", [flag(right3)]),
+        ("atelier", "3. Ia un pasager de la copac",
+         "La copac te așteaptă cineva care merge la cabană. Păstrează prima săgeată. Adaugă ceasul portocaliu Așteaptă și scrie 10 pentru o secundă. Apoi adaugă săgeata care te duce până la cabană.",
+         "Încearcă și 20 pe ceas. Ce durează mai mult? Se schimbă locul unde ajungi? Pune ceasul la loc pe 10 pentru cursa următoare.", [flag(*outward)]),
+        ("retur", "4. Adu taxiul înapoi",
+         "Pasagerul coboară la cabană. Adaugă o pauză la capătul șirului. Taxiul se întoarce apoi la plecare cu o singură săgeată. Alege sensul și numără pătrățelele.",
+         "Pune degetul sub locul de plecare. Taxiul revine în dreptul lui?", [flag(*outward, pause, left6)]),
+        ("puzzle", "5. Puzzle greu · Cine a rămas la copac?",
+         "La întoarcere te așteaptă încă un pasager la copac. Păstrează drumul până la cabană. Schimbă returul ca să oprești o secundă la copac, să iei pasagerul și să-l duci la locul de plecare.",
+         "Pornește o singură dată. Taxiul trebuie să stea la copac de două ori: o dată la dus și o dată la întors.", [flag(*round_trip)]),
+        ("rezerva-1", "Rezerva 1 · Taxi la comandă",
+         "Un pasager se grăbește. Când taxiul e la plecare, vrea să-l atingă și să meargă direct la cabană. Fă un al doilea șir cu blocul galben cu degetul. Lasă-i o secundă să coboare, apoi vino înapoi.",
+         "Încearcă ambele comenzi. De la steag oprești la copac. La atingere treci pe lângă el.", [flag(*round_trip), script("onclick", *express)]),
+        ("rezerva-2", "Rezerva 2 · Două curse pentru două familii",
+         "La plecare așteaptă două familii și încape doar una în taxi. Fă două curse directe la o singură atingere. În șirul cu degetul, prinde tot drumul dus–întors în blocul portocaliu Repetă și alege de câte ori.",
+         "Atinge taxiul o dată. Numără sosirile la cabană. După a doua familie, taxiul trebuie să fie iar la plecare.",
+         [flag(*round_trip), script("onclick", repeat(2, *express))]),
+    ]
+    cards = []
+    saved_images = {}
+    for key, title, action, check, programs in routes:
+        model = [page("Winter", {**pages[0]["sprites"][0], "scripts": programs})]
+        sj.export(dict(name="Taxi - " + title.split(" · ")[-1], short="Taxi", thumbnail_title="LECTIA 0",
+                       path=f"{TAXI_FOLDER}/{key}.sjr", pages=model))
+        examples = program_figures(model, saved_images, key+"-")
+        cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p><p class="target">{escape(check)}</p>
+<details data-model="{key}"><summary>Arată-mi blocurile</summary>{examples}<a href="{key}.sjr" download>Descarcă exemplul (.sjr)</a></details></article>''')
     body = f'''
-<div class="kicker">Lecția 0 · Pe tabletă</div><h1>{TAXI_TITLE}</h1>
+<div class="kicker">Lecția 0 · Pe tabletă · 60 de minute</div><h1>{TAXI_TITLE}</h1>
 <p class="lead">A nins! Pasagerul vrea să ajungă la cabană. Îl duci cu taxiul roșu?</p>
 <div class="work"><div><h2>Pregătește taxiul</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b> pentru un proiect nou. Atinge peisajul de sus, alege iarna cu cabana și apasă bifa.</li>
 <li>Apasă <b>+</b> sub personaje. Alege mașina roșie și apasă bifa. Pornește grila și așază taxiul pe zăpadă, la șase pătrățele în stânga cabanei.</li>
-</ol><h2>Pornește la drum</h2><ol class="steps">
+</ol><h2>1. Prima cursă la cabană</h2><ol class="steps">
 <li>Atinge poza mașinii din stânga. Din grupa galbenă trage jos blocul cu steagul verde.</li>
 <li>Din grupa albastră ia săgeata spre dreapta. Lipește-o de steag, atinge cifra de sub ea și scrie <b>6</b>.</li>
 <li>Arată unde crezi că vei opri. Apasă steagul verde de sus. Ai ajuns la cabană?</li>
 </ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Taxiul roșu pe zăpadă, cu cabana în dreapta"></figure></div>
 <details class="help"><summary>Arată-mi blocurile</summary>{program_figures(pages, {})}
 <a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
-<section class="challenge"><h2>Oprește la jumătate</h2><p>Al doilea pasager vrea să meargă doar jumătate din drum. Pune taxiul înapoi la plecare. Ce cifră schimbi înainte să pornești?</p>
-<details><summary>Un indiciu</summary><p>Numără trei pătrățele, apoi încă trei. Pentru cursa scurtă, pune <b>3</b> sub săgeată.</p></details></section>
+<section class="workshop"><h2>Mai departe pe același drum</h2>
+<p>Păstrează blocurile de la cursa dinainte. Înainte de fiecare probă, apasă săgeata de revenire de sus ca să aduci taxiul la plecare.</p>
+{''.join(cards[:4])}
+<h2>Dacă mai ai timp</h2>{''.join(cards[4:])}</section>
 <p>Apasă căsuța ca să salvezi cursa. La autobuz vei folosi aceleași două blocuri ca să oprești în stație.</p>
+<details class="help schedule" id="plan"><summary>Pentru profesor · Planul orei</summary>
+<ul><li><b>0–8 min.</b> Așezați taxiul pe zăpadă. Verificați pe grilă distanța până la cabană.</li>
+<li><b>8–16 min.</b> Construiți prima cursă. Fiecare copil arată locul de sosire înainte să apese steagul.</li>
+<li><b>16–23 min.</b> Găsiți jumătatea drumului. Copiii schimbă cifra, pornesc și verifică oprirea la copac.</li>
+<li><b>23–34 min.</b> Adăugați oprirea pentru pasager. Încercați ceasul la 10 și la 20. Alegeți o secundă pentru cursele următoare.</li>
+<li><b>34–43 min.</b> Programați returul de la cabană. Un copil urmărește pe grilă locul de unde a plecat taxiul.</li>
+<li><b>43–55 min.</b> Toți încearcă puzzle-ul cu două opriri la copac. Dacă se blochează, cereți-le să arate mai întâi doar drumul de întoarcere. Cine termină încearcă rezervele în ordine.</li>
+<li><b>55–60 min.</b> Un copil conduce, altul anunță opririle. Salvați cu butonul în formă de casă și regăsiți proiectul în galerie.</li></ul></details>
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     (OUT / TAXI_FOLDER / "index.html").write_text(frame(TAXI_TITLE, "../", body, credit), encoding="utf-8")
@@ -330,7 +376,7 @@ def render_activity(i, a, missions):
 
 
 def render_menu():
-    entries = [(TAXI_FOLDER, "Lecția 0", TAXI_TITLE, "Steagul și distanța")]
+    entries = [(TAXI_FOLDER, "Lecția 0 · 60 min", TAXI_TITLE, "De la primul drum la o cursă cu opriri")]
     entries.extend((folder(i), f"Tutorial {i+1}", a["title"], a["skill"]) for i, a in enumerate(activities))
     cards = ''.join(f'''<li><a class="card" href="{path}/index.html"><img loading="lazy" src="{path}/scena-1.jpg" width="480" height="360" alt=""><div><span class="kicker">{label}</span><h2>{title}</h2><p>{skill}</p></div></a></li>''' for path, label, title, skill in entries)
     body = f'''
