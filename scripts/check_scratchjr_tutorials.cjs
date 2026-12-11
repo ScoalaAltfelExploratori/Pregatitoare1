@@ -97,6 +97,10 @@ async function observe(page, data, number) {
   const frames = await page.evaluate(()=>{window.tutorialRecording=false;return window.tutorialFrames;});
   const first=frames[0], last=frames.at(-1);
   const moved=(id,axis)=>last[id][axis]-first[id][axis];
+  if(number===0) {
+    assert.equal(moved('p1_taxi',0),6*24);
+    assert.equal(moved('p1_taxi',1),0);
+  }
   if(number===1) {
     assert.equal(moved('p1_autobuz',0),96);
     for (const id of ['p1_ana','p1_dan']) assert.deepEqual(last[id],first[id]);
@@ -163,6 +167,7 @@ async function run(browser, dir, variant) {
     const variants=requested.length ? requested : (process.argv.includes('--extras') ? stages : [null]);
     for (const dir of dirs) {
       for (const variant of variants) {
+        if (dir.startsWith('00-') && variant) continue;
         try { await run(browser,dir,variant); }
         catch (error) { console.error(dir,variant,error); process.exitCode=1; }
       }

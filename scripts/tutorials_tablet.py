@@ -1,4 +1,4 @@
-"""Rebuild the nine static tutorial pages and their optional ScratchJr solutions."""
+"""Build the introductory taxi lesson, the nine tutorials and their ScratchJr solutions."""
 from html import escape
 from pathlib import Path
 import importlib.util
@@ -11,7 +11,7 @@ sj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sj)
 sj.ROOT = OUT
 b, script, repeat = sj.b, sj.script, sj.repeat
-sj.ASSETS.update(Bus=(600,319), School=(395,334), Girl1=(133,318), Boy2=(156,309),
+sj.ASSETS.update(Car=(534,220), Bus=(600,319), School=(395,334), Girl1=(133,318), Boy2=(156,309),
                  Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96), Boat2=(488,425))
 
 
@@ -188,6 +188,35 @@ def folder(i):
     return f'{i+1:02d}-{activities[i]["slug"]}'
 
 
+TAXI_FOLDER = "00-cu-taxiul"
+TAXI_TITLE = "Prima cursă cu taxiul"
+
+
+def build_taxi():
+    pages = [page("City", actor("taxi", "Car", "Taxi", 108, 264, .26, flag(b("forward", 6))))]
+    sj.export(dict(name=f"Lecția 0 - {TAXI_TITLE}", short="Taxi", thumbnail_title="LECTIA 0",
+                   path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages))
+    body = f'''
+<div class="kicker">Lecția 0 · Pe tabletă</div><h1>{TAXI_TITLE}</h1>
+<p class="lead">Azi ești taximetrist. Pasagerul te roagă să-l duci șase pătrățele mai încolo, pe aceeași stradă.</p>
+<div class="work"><div><h2>Pregătește taxiul</h2><ol class="steps">
+<li>Apasă căsuța, apoi <b>+</b> pentru un proiect nou. Atinge peisajul de sus, alege orașul și apasă bifa.</li>
+<li>Apasă <b>+</b> sub personaje. Alege mașina albastră și apasă bifa. Ea va fi taxiul tău. Trage-o în stânga străzii.</li>
+</ol><h2>Pornește la drum</h2><ol class="steps">
+<li>Atinge poza mașinii din stânga. Din grupa galbenă trage jos blocul cu steagul verde.</li>
+<li>Din grupa albastră ia săgeata spre dreapta. Lipește-o de steag, atinge cifra de sub ea și scrie <b>6</b>.</li>
+<li>Pornește grila și arată unde crezi că vei opri. Apasă steagul verde de sus. Ai nimerit locul?</li>
+</ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Taxiul albastru la plecare, în stânga străzii"></figure></div>
+<details class="help"><summary>Arată-mi blocurile</summary>{program_figures(pages, {})}
+<a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
+<section class="challenge"><h2>Oprește la jumătate</h2><p>Al doilea pasager vrea să meargă doar jumătate din drum. Pune taxiul înapoi la plecare. Ce cifră schimbi înainte să pornești?</p>
+<details><summary>Un indiciu</summary><p>Numără trei pătrățele, apoi încă trei. Pentru cursa scurtă, pune <b>3</b> sub săgeată.</p></details></section>
+<p>Apasă căsuța ca să salvezi cursa.</p>
+<nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
+    credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
+    (OUT / TAXI_FOLDER / "index.html").write_text(frame(TAXI_TITLE, "../", body, credit), encoding="utf-8")
+
+
 def program_figures(pages, saved_images, prefix=""):
     examples = []
     for p, scene in enumerate(pages, 1):
@@ -229,7 +258,7 @@ def render_activity(i, a, missions):
         buttons = [('setbkg','Alege decorul'),('personaj','Adaugă personaj'),('grid','Arată grila'),('go','Pornește')]
         controls = '<ul class="controls" aria-label="Butoane în editor">' + ''.join(
             f'<li><img src="buton-{key}.png" alt="">{label}</li>' for key,label in buttons) + '</ul>'
-    previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else '<a href="../index.html">← Toate tutorialele</a>'
+    previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else f'<a href="../{TAXI_FOLDER}/index.html">← {TAXI_TITLE}</a>'
     following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
     body = f'''
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
@@ -252,11 +281,13 @@ def render_activity(i, a, missions):
 
 
 def render_menu():
-    cards = ''.join(f'''<li><a class="card" href="{folder(i)}/index.html"><img loading="lazy" src="{folder(i)}/scena-1.jpg" width="480" height="360" alt=""><div><span class="kicker">Tutorial {i+1}</span><h2>{a["title"]}</h2><p>{a["skill"]}</p></div></a></li>''' for i,a in enumerate(activities))
+    entries = [(TAXI_FOLDER, "Lecția 0", TAXI_TITLE, "Steagul și distanța")]
+    entries.extend((folder(i), f"Tutorial {i+1}", a["title"], a["skill"]) for i, a in enumerate(activities))
+    cards = ''.join(f'''<li><a class="card" href="{path}/index.html"><img loading="lazy" src="{path}/scena-1.jpg" width="480" height="360" alt=""><div><span class="kicker">{label}</span><h2>{title}</h2><p>{skill}</p></div></a></li>''' for path, label, title, skill in entries)
     body = f'''
 <h1 class="visually-hidden">Tutoriale ScratchJr</h1>
 <ol class="cards">{cards}</ol>
-<details class="help schedule"><summary>Pentru profesor · Prima oră pe tablete (60 min)</summary>
+<details class="help schedule"><summary>Pentru profesor · Autobuzul școlar (60 min)</summary>
 <p>Proiectează fișa. Copiii lucrează în ScratchJr pe tablete.</p>
 <ul><li><b>0–10 min.</b> Așezați autobuzul galben, copiii și școala pe grilă.</li>
 <li><b>10–20 min.</b> Porniți autobuzul și verificați dacă oprește în stație.</li>
@@ -271,6 +302,7 @@ def render_menu():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    build_taxi()
     catalog = mission_catalog(sj)
     for i, a in enumerate(activities):
         dest = OUT / folder(i)
