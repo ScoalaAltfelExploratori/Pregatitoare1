@@ -8,6 +8,8 @@ Cursul ScratchJr și jocurile Robo Explorator, în limba română, pentru clasa 
 
 ## Resurse pe tableta elevului
 
+[Tutoriale ScratchJr](scratchjr/Tutorials/index.html) cuprinde nouă activități introductive, fiecare în propriul subfolder. Copiii construiesc cu biblioteca instalată. Profesorul poate proiecta capturile cu blocurile sau deschide soluția editabilă de pe pagina fiecărui tutorial.
+
 [Pagina de descărcări pentru cele zece lecții](scratchjr/resurse/index.html) are un cod QR pentru clasă. În Android, deschide biblioteca SJR o dată cu ScratchJr. Într-un proiect nou, alege un personaj cu **+** sau un decor cu pictograma peisaj. Primele patru lecții folosesc biblioteca instalată. Pentru fiecare lecție există și imaginile în ZIP și puzzle-ul cu cod gata de rulat.
 
 ## Meniul siteului

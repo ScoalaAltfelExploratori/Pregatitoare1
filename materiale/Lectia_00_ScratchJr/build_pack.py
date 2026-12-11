@@ -26,7 +26,7 @@ def encode(cmds,x=113,y=60):
 def export(entry):
     thumb_image=Image.new('RGB',(160,120),'#e6f3e9');draw=ImageDraw.Draw(thumb_image)
     font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',26)
-    draw.text((80,28),'LECTIA 0',font=font,fill='#173e3a',anchor='mt')
+    draw.text((80,28),entry.get('thumbnail_title','LECTIA 0'),font=font,fill='#173e3a',anchor='mt')
     draw.text((80,72),entry['short'],font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18),fill='#173e3a',anchor='mt')
     stream=io.BytesIO();thumb_image.save(stream,format='PNG');png=stream.getvalue();thumb=hashlib.md5(png).hexdigest()+'.png'
     pages={}
