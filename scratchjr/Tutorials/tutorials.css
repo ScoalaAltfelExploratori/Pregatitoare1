@@ -20,6 +20,7 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 .turn{justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding:12px 0}footer{font-size:.88rem;padding-bottom:24px}
 .mission{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0 24px;scroll-margin-top:12px}.mission h3{font-size:1.28rem}.mission h3 span{display:block;color:var(--green);font-size:.83rem;margin-bottom:4px}.mission details{border-top:1px solid var(--line)}.mission .target{margin:12px 0}.workshop h2{margin-top:30px}
 .setup{max-width:480px}
+.bus-steps{padding-left:1.75rem;margin:1rem 0}.bus-steps li{padding:.8rem 0 .8rem .25rem;border-top:1px solid var(--line);break-inside:avoid}.bus-steps li::marker{font-weight:bold;color:var(--green)}.bus-steps h4{margin:0 0 .35rem;font-size:1.12rem}.bus-steps p{max-width:62ch}.step-blocks{display:block;max-width:100%;height:auto}.bus-steps details{margin-top:.4rem;border:0}
 @media(max-width:720px){.work{grid-template-columns:1fr}.scene{max-width:440px}.bar nav{gap:4px 16px}.card div{padding:12px}.check,.challenge,.help{padding:14px}.lead{font-size:1.12rem}}
 @media print{.bar,.skip,.turn{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
 

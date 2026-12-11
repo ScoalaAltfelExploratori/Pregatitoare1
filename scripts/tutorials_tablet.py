@@ -11,7 +11,7 @@ sj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sj)
 sj.ROOT = OUT
 b, script, repeat = sj.b, sj.script, sj.repeat
-sj.ASSETS.update(Car=(534,220), Bus=(600,319), School=(395,334), Girl1=(133,318), Boy2=(156,309),
+sj.ASSETS.update(Car2=(640,415), Bus=(600,319), School=(395,334), Girl1=(133,318), Boy2=(156,309),
                  Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96), Boat2=(488,425))
 
 
@@ -55,11 +55,11 @@ activities = [
          setup="Apasă căsuța, apoi +. Alege cartierul de la butonul cu peisaj. Din + de sub personaje adaugă autobuzul galben, o fată, un băiat și școala. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
          steps=["Pornește grila. Pune autobuzul în stânga, pe stradă. Dacă e prea mare, atinge blocul mov Micșorează.",
                 "Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația. Pune copiii unul lângă altul, cu două rânduri mai sus decât autobuzul. Așază școala la încă șase pătrățele spre dreapta, ca în poză.",
-                "Atinge poza autobuzului din stânga. Din grupa galbenă ia blocul cu steagul verde. Lipește de el săgeata albastră spre dreapta și scrie 4 sub ea.",
+                "Atinge poza autobuzului. Folosește aceleași două blocuri ca la taxi: steagul verde și săgeata spre dreapta. De data asta, scrie 4 sub săgeată.",
                 "Apasă steagul verde de sus. Unde s-a oprit autobuzul?"],
          check="Ana și Dan ar trebui să fie chiar lângă autobuz.",
          puzzle="Șoferul vede de departe stația. Fă-l să meargă întâi două pătrățele și apoi să ajungă lângă copii. Cât mai are de mers?",
-         answer="Mai are două pătrățele. Încearcă Dreapta 2 și încă un Dreapta 2. Pentru pasul următor poți păstra ambele săgeți sau folosi Dreapta 4.",
+         answer="Mai are două pătrățele. Încearcă Dreapta 2 și încă un Dreapta 2. Apoi pune la loc Dreapta 4, ca în pozele pentru urcare.",
          pages=[dict(background="Suburbs.svg", focus="autobuz", sprites=[
              actor("scoala","School","Școala",348,150,.36),
              actor("autobuz","Bus","Autobuzul",108,240,.22,flag(b("forward",4))),
@@ -193,25 +193,25 @@ TAXI_TITLE = "Prima cursă cu taxiul"
 
 
 def build_taxi():
-    pages = [page("City", actor("taxi", "Car", "Taxi", 108, 264, .26, flag(b("forward", 6))))]
+    pages = [page("Winter", actor("taxi", "Car2", "Taxi", 216, 170, .18, flag(b("forward", 6))))]
     sj.export(dict(name=f"Lecția 0 - {TAXI_TITLE}", short="Taxi", thumbnail_title="LECTIA 0",
                    path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages))
     body = f'''
 <div class="kicker">Lecția 0 · Pe tabletă</div><h1>{TAXI_TITLE}</h1>
-<p class="lead">Azi ești taximetrist. Pasagerul te roagă să-l duci șase pătrățele mai încolo, pe aceeași stradă.</p>
+<p class="lead">A nins! Pasagerul vrea să ajungă la cabană. Îl duci cu taxiul roșu?</p>
 <div class="work"><div><h2>Pregătește taxiul</h2><ol class="steps">
-<li>Apasă căsuța, apoi <b>+</b> pentru un proiect nou. Atinge peisajul de sus, alege orașul și apasă bifa.</li>
-<li>Apasă <b>+</b> sub personaje. Alege mașina albastră și apasă bifa. Ea va fi taxiul tău. Trage-o în stânga străzii.</li>
+<li>Apasă căsuța, apoi <b>+</b> pentru un proiect nou. Atinge peisajul de sus, alege iarna cu cabana și apasă bifa.</li>
+<li>Apasă <b>+</b> sub personaje. Alege mașina roșie și apasă bifa. Pornește grila și așază taxiul pe zăpadă, la șase pătrățele în stânga cabanei.</li>
 </ol><h2>Pornește la drum</h2><ol class="steps">
 <li>Atinge poza mașinii din stânga. Din grupa galbenă trage jos blocul cu steagul verde.</li>
 <li>Din grupa albastră ia săgeata spre dreapta. Lipește-o de steag, atinge cifra de sub ea și scrie <b>6</b>.</li>
-<li>Pornește grila și arată unde crezi că vei opri. Apasă steagul verde de sus. Ai nimerit locul?</li>
-</ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Taxiul albastru la plecare, în stânga străzii"></figure></div>
+<li>Arată unde crezi că vei opri. Apasă steagul verde de sus. Ai ajuns la cabană?</li>
+</ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Taxiul roșu pe zăpadă, cu cabana în dreapta"></figure></div>
 <details class="help"><summary>Arată-mi blocurile</summary>{program_figures(pages, {})}
 <a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
 <section class="challenge"><h2>Oprește la jumătate</h2><p>Al doilea pasager vrea să meargă doar jumătate din drum. Pune taxiul înapoi la plecare. Ce cifră schimbi înainte să pornești?</p>
 <details><summary>Un indiciu</summary><p>Numără trei pătrățele, apoi încă trei. Pentru cursa scurtă, pune <b>3</b> sub săgeată.</p></details></section>
-<p>Apasă căsuța ca să salvezi cursa.</p>
+<p>Apasă căsuța ca să salvezi cursa. La autobuz vei folosi aceleași două blocuri ca să oprești în stație.</p>
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     (OUT / TAXI_FOLDER / "index.html").write_text(frame(TAXI_TITLE, "../", body, credit), encoding="utf-8")
@@ -233,6 +233,49 @@ def program_figures(pages, saved_images, prefix=""):
     return "".join(examples)
 
 
+BUS_STEPS = {
+    "atelier": [
+        ("autobuz", 1, 3, "Anunță oprirea", "Alege autobuzul. După Dreapta 4, lipește blocul cu plicul închis (Trimite). Din săgeata de sub plic, alege portocaliu.",
+         "Autobuzul oprește în stație. Copiii încă așteaptă."),
+        ("ana", 1, 2, "Ana vine la ușă", "Alege Ana. Începe cu plicul deschis portocaliu (Primește). Lipește săgeata în jos și scrie 2.",
+         "Ana ajunge lângă autobuz. Dan rămâne pe trotuar."),
+        ("ana", 1, 3, "Ana urcă", "La capătul șirului Anei, pune blocul mov Ascunde.",
+         "Ana se vede până la ușă, apoi dispare în autobuz."),
+        ("dan", 1, 3, "Urcă și Dan", "Alege Dan. Fă-i și lui șirul cu plicul deschis portocaliu, Jos 2 și Ascunde.",
+         "Amândoi vin la ușă. La sfârșit, trotuarul e gol."),
+    ],
+    "puzzle": [
+        ("autobuz", 1, 4, "Condu până la școală", "Alege autobuzul. După plicul portocaliu, lipește încă o săgeată spre dreapta. Scrie 6.",
+         "Autobuzul ajunge la școală. Copiii sunt încă înăuntru."),
+        ("autobuz", 1, 5, "Anunță sosirea", "Lipește încă un plic Trimite după Dreapta 6. Alege albastru pentru sosirea la școală.",
+         "Autobuzul oprește. Nimeni nu coboară încă."),
+        ("ana", 2, 3, "Ana apare la ușă", "Alege Ana. Începe un șir separat cu plicul deschis albastru. Pune Dreapta 6, apoi blocul mov Arată. Cât e ascunsă, Ana străbate același drum ca autobuzul.",
+         "Ana se vede la ușa autobuzului, în fața școlii."),
+        ("ana", 2, 4, "Ana ajunge la intrare", "După Arată, adaugă săgeata în sus și scrie 3.",
+         "Ana iese din autobuz și se oprește la intrarea în școală."),
+        ("dan", 2, 4, "Coboară și Dan", "Alege Dan. Păstrează șirul portocaliu pentru urcare. Fă-i un șir albastru pentru coborâre, ca al Anei.",
+         "La stație urcă doi copii. La școală îi vezi pe amândoi la intrare."),
+    ],
+}
+
+
+def bus_walkthrough(key, pages):
+    sprites = {s["id"]: s for s in pages[0]["sprites"]}
+    items = []
+    for number, (actor_id, strip, count, title, action, result) in enumerate(BUS_STEPS[key], 1):
+        sprite = sprites[actor_id]
+        script = sprite["scripts"][strip - 1]
+        sequence = [script["trigger"], *script["actions"]][:count]
+        label = " → ".join(caption(block) for block in sequence)
+        name = f"pas-{key}-{number}"
+        items.append(f'''<li data-actor="p1_{actor_id}" data-strip="{strip}" data-count="{count}">
+<h4>{escape(title)}</h4><p>{escape(action)}</p>
+<img class="step-blocks" src="{name}.png" loading="lazy" alt="{escape(sprite["name"] + ' · ' + label)}">
+<details><summary>Vezi scena</summary><figure class="scene setup"><img src="{name}.jpg" width="480" height="360" loading="lazy" alt=""><figcaption>{escape(result)}</figcaption></figure></details></li>''')
+    trial = '<p>După fiecare pas, apasă săgeata de revenire de sus, apoi steagul verde. Poți compara ce vezi cu poza de la „Vezi scena”.</p>' if key == "atelier" else ""
+    return trial + '<ol class="bus-steps">' + ''.join(items) + '</ol>'
+
+
 def render_activity(i, a, missions):
     saved_images = {}
     examples = program_figures(a["pages"], saved_images)
@@ -244,9 +287,14 @@ def render_activity(i, a, missions):
         layout = "".join(f'<figure class="scene setup"><img loading="lazy" data-page="{number}" src="{key}-scena-{number}.jpg" width="480" height="360" alt="Pozițiile de pornire pentru {escape(mission.title)}, pagina {number}"><figcaption>Așezarea personajelor · pagina {number}</figcaption></figure>' for number in sorted(new_scenes))
         if key in a.get("results", {}):
             layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
+        instructions = ""
+        hint = f'<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>'
+        if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
+            instructions = bus_walkthrough(key, pages)
+            hint = ""
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
-<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>
+{hint}{instructions}
 <p class="target">{escape(mission.check)}</p>
 <details data-model="{key}"><summary>Arată-mi blocurile</summary>{layout}{blocks}
 <a href="{key}.sjr" download>Descarcă soluția (.sjr)</a></details></article>''')
@@ -260,9 +308,10 @@ def render_activity(i, a, missions):
             f'<li><img src="buton-{key}.png" alt="">{label}</li>' for key,label in buttons) + '</ul>'
     previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else f'<a href="../{TAXI_FOLDER}/index.html">← {TAXI_TITLE}</a>'
     following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
+    jump = '<a href="#atelier">Urcarea</a> · <a href="#puzzle">Coborârea</a>' if a["slug"] == "drive-across-the-city" else '<a href="#atelier">Atelier și puzzle</a>'
     body = f'''
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
-<p class="jump"><a href="#atelier">Atelier și puzzle</a> · <a href="#rezerva-1">Dacă mai ai timp</a></p>
+<p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a></p>
 
 <div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
 <div class="check"><p>{a["check"]}</p></div>

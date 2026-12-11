@@ -1,6 +1,6 @@
 // Import each solution into ScratchJr Desktop Reborn, capture its blocks and run it.
 const { chromium } = require('playwright');
-const { unzipSync, strFromU8 } = require('fflate');
+const { unzipSync, zipSync, strFromU8, strToU8 } = require('fflate');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -125,6 +125,61 @@ async function observe(page, data, number) {
   }
 }
 
+async function openProject(page, file, name) {
+  await page.goto(process.env.SCRATCHJR_HOME || 'https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html');
+  const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.getByText('Open',{exact:true}).click()]);
+  await chooser.setFiles(file);
+  await page.locator('h4').filter({hasText:name}).click();
+  await page.locator('#go.on').waitFor();
+}
+
+async function captureBusSteps(browser, directory) {
+  const archive = unzipSync(fs.readFileSync(path.join(directory,'puzzle.sjr')));
+  const original = JSON.parse(strFromU8(archive['project/data.json']));
+  const draft = structuredClone(original);
+  const scene = draft.json.page1;
+  for (const id of scene.sprites) scene[id].scripts = [];
+  // Where each child should be when this version of the program finishes.
+  const stops = [
+    [204,187,192,1,222,192,1], [204,187,240,1,222,192,1],
+    [204,187,240,0,222,192,1], [204,187,240,0,222,240,0],
+    [348,187,240,0,222,240,0], [348,187,240,0,222,240,0],
+    [348,331,240,1,222,240,0], [348,331,168,1,222,240,0],
+    [348,331,168,1,366,168,1],
+  ];
+  const dom = new JSDOM(fs.readFileSync(path.join(directory,'index.html'),'utf8'));
+  try {
+    const steps = [...dom.window.document.querySelectorAll('.bus-steps li')];
+    assert.equal(steps.length,stops.length);
+    for (const [i, step] of steps.entries()) {
+      const {actor,strip,count} = step.dataset;
+      const idx = Number(strip)-1;
+      const blocks = original.json.page1[actor].scripts[idx].slice(0,Number(count));
+      scene[actor].scripts[idx] = blocks;
+      draft.name = 'Autobuz - pasul '+(i+1);
+      archive['project/data.json'] = strToU8(JSON.stringify(draft));
+      const context = await browser.newContext({viewport:{width:1280,height:800}});
+      try {
+        const page = await context.newPage();
+        await openProject(page, {name:'pas.sjr',mimeType:'application/octet-stream',buffer:Buffer.from(zipSync(archive))},draft.name);
+        await page.locator('.spritethumb').nth(scene.sprites.indexOf(actor)).click();
+        const offset = scene[actor].scripts.slice(0,idx).reduce((n,s)=>n+s.length,0);
+        const stripElements = page.locator(`#${actor}_scripts > div:nth-child(n+${offset+1}):nth-child(-n+${offset+blocks.length})`);
+        assert.equal(await stripElements.count(),blocks.length);
+        await captureStrip(page,stripElements,blocks,directory,step.querySelector('.step-blocks').getAttribute('src'));
+        await startRecording(page,draft.json);
+        await page.locator('#go').click();
+        await page.waitForFunction(()=>window.tutorialFrames.some(f=>f.running) && document.querySelector('#go.on'));
+        const state = await page.evaluate(()=>{window.tutorialRecording=false;return window.tutorialFrames.at(-1);});
+        assert.deepEqual([state.p1_autobuz[0],...state.p1_ana,...state.p1_dan],stops[i],draft.name);
+        await page.locator('#stage').screenshot({path:path.join(directory,step.querySelector('.scene img').getAttribute('src')),quality:92});
+        console.log('OK',draft.name);
+      } finally {await context.close();}
+    }
+    for (const id of scene.sprites) assert.deepEqual(scene[id].scripts,original.json.page1[id].scripts);
+  } finally {dom.window.close();}
+}
+
 async function run(browser, dir, variant) {
   const directory=path.join(root,dir), number=parseInt(dir,10);
   const file=path.join(directory,(variant || 'solutie')+'.sjr');
@@ -133,11 +188,7 @@ async function run(browser, dir, variant) {
   try {
     const page=await context.newPage();
     page.setDefaultTimeout(30000);
-    await page.goto(process.env.SCRATCHJR_HOME || 'https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html');
-    const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.getByText('Open',{exact:true}).click()]);
-    await chooser.setFiles(file);
-    await page.locator('h4').filter({hasText:data.name}).click();
-    await page.locator('#go.on').waitFor();
+    await openProject(page,file,data.name);
     await page.locator('#'+data.json.page1.sprites[0]).waitFor();
     if(!variant && number===1) {
       for (const [file,selector] of Object.entries({setbkg:'#setbkg',personaj:'.addsprite',grid:'#grid',go:'#go'})) {
@@ -160,6 +211,10 @@ async function run(browser, dir, variant) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if(process.argv.includes('--bus-steps')) {
+      await captureBusSteps(browser,path.join(root,'01-drive-across-the-city'));
+      return;
+    }
     const lessonIds=process.argv.slice(2).filter(n=>/^\d\d$/.test(n));
     const dirs=fs.readdirSync(root).filter(n=>/^\d\d-/.test(n) && (!lessonIds.length || lessonIds.includes(n.slice(0,2))));
     const stages=['atelier','puzzle','rezerva-1','rezerva-2'];
