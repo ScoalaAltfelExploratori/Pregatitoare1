@@ -281,3 +281,11 @@ Rezervă · +8–10 min. Pornim separat din M3. Procesăm sticlă, hârtie, doz�
 Verificăm personajul selectat, plicurile de aceeași culoare, numerele și viteza normală. Dacă obiectul se separă de clește, comparăm începutul și deplasările robotului cu ale obiectului. La retur doar robotul urcă. Dacă sticlele se suprapun, a doua rută trebuie să fie 5, nu 7. Dacă lotul pornește simultan, toate mesajele trebuie puse într-un singur fir al Panoului.
 
 Proiectele sunt modele programate: nu recunosc automat materialele. Importul și comportamentul au fost testate în portul web; [raport și limite](verificare/Reciclarea_60min.md). Verifică starterul pe un Lenovo al școlii înainte de oră.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_09.pdf).
+
+[ScratchJr Desktop Reborn](https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html).
+
+Arhiva lecției anterioare · [Prezentare veche](README_50min.md) · [Ghid vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_09_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_09.pdf) · [ZIP vechi](../Lectia_09_ScratchJr.zip).

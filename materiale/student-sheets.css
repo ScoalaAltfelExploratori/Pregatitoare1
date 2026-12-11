@@ -1,0 +1,12 @@
+.sheet-intro { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 2rem; }
+.sheet-intro figure { margin: 0; }
+.sheet-intro img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.sheet-intro figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.sheet-steps { max-width: 790px; }
+.sheet-step { padding: 1.3rem 0; border-top: 1px solid var(--line); }
+.sheet-step p { margin-bottom: .65rem; }
+.sheet-step h2 { margin-bottom: .65rem; }
+.sheet-step .check { color: #15583e; }
+.sheet-step summary { cursor: pointer; width: fit-content; padding: .5rem 0; }
+.sheet-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
+@media (max-width: 720px) { .sheet-intro { grid-template-columns: 1fr; gap: .75rem; } }

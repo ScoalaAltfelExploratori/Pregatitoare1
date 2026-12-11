@@ -1,0 +1,515 @@
+[
+  {
+    "number": 1,
+    "project": "stafeta",
+    "image": "capturi_stafeta/m1-final.jpg",
+    "alt": "Iepurele îi pasează mingea câinelui.",
+    "story": "Iepurele și câinele sunt în aceeași echipă. Iepurele ia startul, dar câinele trebuie să ducă mingea la sosire. Cum îi arăți când să plece?",
+    "setup": "Alege parcul (Park), iepurele (Rabbit), câinele (Dog) și mingea (Ball). Pune câinele la 7 pătrățele în dreapta iepurelui. Așază mingea cu un pătrățel mai sus și unul mai la dreapta decât iepurele. Marchează sosirea la 6 pătrățele după câine.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Prima pasă",
+        "action": "Dă-i iepurelui 4 pași spre dreapta. Dă-i și mingii aceiași 4 pași, apoi încă 2. Apasă steagul.",
+        "check": "Privește ultima parte a pasei. Iepurele stă pe loc când mingea ajunge la câine."
+      },
+      {
+        "key": "m2",
+        "source_page": 4,
+        "title": "Până la sosire",
+        "action": "Pune plicul portocaliu la sfârșitul pasei. La portocaliu, pornește câinele și mingea încă 6 pași. La sosire, mingea trimite albastru. Fă-l pe iepure să sară de bucurie și să scoată un sunet Pop.",
+        "check": "Apasă steagul o singură dată. Câinele pornește abia când primește mingea?"
+      },
+      {
+        "key": "m3",
+        "source_page": 6,
+        "title": "Gardul de pe pistă",
+        "action": "Pune gardul între câine și sosire. Ai trei săgeți pentru a-l ocoli pe sus și a reveni pe linia cursei. Pune același drum și la minge. Lasă deoparte blocurile Așteaptă și Acasă.",
+        "check": "Urmărește mingea la cotitură. Rămâne lângă câine până la sosire?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 8,
+        "title": "Pista ta",
+        "action": "Mută gardul pe pistă. Alege cât de sus să urce câinele ca să treacă. Schimbă și drumul mingii.",
+        "check": "Arată locul pasei și locul în care echipa trece de gard."
+      },
+      {
+        "key": "r1",
+        "source_page": 10,
+        "title": "Alt loc de schimb",
+        "action": "Pornește de la cursa fără gard. Mută câinele cu 2 pătrățele spre iepure. Scurtează prima alergare și găsește noua distanță până la sosire.",
+        "check": "Mingea ajunge din nou la câine, iar sosirea rămâne în același loc."
+      },
+      {
+        "key": "r2",
+        "source_page": 12,
+        "title": "Al treilea alergător",
+        "action": "Pornește de la cursa fără gard. Pune un al treilea alergător la 4 pași după câine. Fă-l pe câine să ducă mingea un pas și să o paseze încă 3. Folosește plicul verde pentru ultima plecare.",
+        "check": "Apasă steagul. Poți vedea ambele pase înainte de săritura iepurelui?"
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "project": "muzeu",
+    "image": "capturi_muzeu/start.jpg",
+    "alt": "Sala de astronomie și paznicul de la intrare.",
+    "story": "Muzeul s-a închis. În sala de astronomie, planetele se învârt pe ascuns. Se aud pașii paznicului! Fă-le să încremenească până când el se întoarce la intrare.",
+    "setup": "Alege sala goală (Empty Room). Pune Pământul (Earth) și planeta cu inele (Planet) sus. Așază paznicul (Father) jos, în stânga.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Trezește Pământul",
+        "action": "Leagă de steag o săgeată de rotire și blocul roșu Repetă mereu. Apasă steagul și ridică degetul.",
+        "check": "Pământul se învârte pe loc cât timp îl privești?"
+      },
+      {
+        "key": "m2",
+        "source_page": 4,
+        "title": "Vine paznicul!",
+        "action": "Fă planeta cu inele să se învârtă în sens opus. Când atingi paznicul, pune-l să trimită roșu. La fiecare exponat leagă de plicul roșu blocul portocaliu Stop.",
+        "check": "Apasă steagul, apoi atinge paznicul. Se opresc amândouă?"
+      },
+      {
+        "key": "m3",
+        "source_page": 6,
+        "title": "Turul de seară",
+        "action": "Dintr-o singură atingere, fă paznicul să trimită roșu, să meargă 12 pași, să aștepte 10 și să revină 12 pași. Alege locul pentru plicul albastru care trezește exponatele.",
+        "check": "Privește planetele când paznicul se întoarce. Trebuie să rămână nemișcate până ajunge la intrare."
+      },
+      {
+        "key": "creatie",
+        "source_page": 8,
+        "title": "Sala ta de astronomie",
+        "action": "Alege cum se învârte fiecare planetă. Schimbă sensul sau mărimea unei rotiri, apoi cheamă paznicul.",
+        "check": "Îi poți arăta unui coleg noul dans după ce paznicul își termină turul?"
+      },
+      {
+        "key": "r1",
+        "source_page": 10,
+        "title": "Planeta somnoroasă",
+        "action": "Lasă Pământul să pornească la plicul albastru. Schimbă pornirea planetei cu inele ca să o poți trezi cu degetul.",
+        "check": "Așteaptă întoarcerea paznicului. Care planetă are nevoie de ajutorul tău?"
+      },
+      {
+        "key": "r2",
+        "source_page": 12,
+        "title": "Inspecție pe rând",
+        "action": "Oprește întâi doar Pământul. Când paznicul trece la celălalt exponat, pornește Pământul și oprește planeta cu inele. Folosește trei culori pentru schimburi.",
+        "check": "Urmărește fiecare exponat. La sfârșitul turului trebuie să se învârtă amândouă."
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "project": "autobuz",
+    "image": "capturi_autobuz/m3_final.jpg",
+    "alt": "Pasagerii autobuzului au ajuns la destinație.",
+    "story": "Ana vrea să ajungă la plajă. Ea vede autobuzul, dar mai are de mers până la ușă. Tu programezi șoferul. Cum te asiguri că nu lași pe nimeni în stație?",
+    "setup": "Pe fundalul Suburbs, alege autobuzul (Bus) și un copil (Child). Așaz-o pe Ana la 10 pași de ușă. La fiecare probă, revino la pagina 1, pune personajele la loc cu săgeata rotundă, apasă steagul și atinge autobuzul pe scenă.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 4,
+        "title": "Ana urcă",
+        "action": "Pune la autobuz blocul cu degetul și un plic portocaliu pentru Ana. La primirea lui, fă-o să meargă cei 10 pași până la ușă. Pune Ascunde după ultimul pas.",
+        "check": "Se vede Ana până în clipa în care ajunge la ușă? Autobuzul o așteaptă."
+      },
+      {
+        "key": "m2",
+        "source_page": 5,
+        "title": "Deschide ușa la plajă",
+        "action": "Adaugă pagina cu plaja (Beach Day). După urcarea Anei, trimite autobuzul spre plajă. Acolo, fă-l să intre și să oprească. Abia apoi arată-o pe Ana lângă ușă și dă-i câțiva pași pe nisip.",
+        "check": "Pornește din stație. Vezi întâi autobuzul oprindu-se și abia apoi pasagera?"
+      },
+      {
+        "key": "m3",
+        "source_page": 7,
+        "title": "Toată lumea la bord",
+        "action": "Adaugă-i pe Dan și Mara la 8 și la 6 pași de ușă. Cheamă toți pasagerii cu același plic. Leagă plecarea după plic, fără să ghicești cât să aștepte autobuzul. La plajă trimite-i în trei locuri diferite.",
+        "check": "Cine ajunge ultimul la ușă? Urmărește acel copil înainte să plece autobuzul."
+      },
+      {
+        "key": "creatie",
+        "source_page": 9,
+        "title": "Unde mergi în excursie?",
+        "action": "Alege altă destinație din bibliotecă. Alege și locul unde vrea să ajungă fiecare pasager după coborâre.",
+        "check": "Începe din stație. Ajung toți trei la locurile pe care le-ai ales?"
+      },
+      {
+        "key": "r1",
+        "source_page": 11,
+        "title": "Mara vine încet",
+        "action": "Dă-i Marei viteza lentă la urcare. Păstrează programul autobuzului și pornește din nou din stație.",
+        "check": "Ajunge Mara la bord chiar dacă ceilalți au urcat deja?"
+      },
+      {
+        "key": "r2",
+        "source_page": 13,
+        "title": "O oprire în parc",
+        "action": "Adaugă parcul între stație și plajă. Las-o pe Ana să coboare în parc. După ce s-a îndepărtat de ușă, du-i pe Dan și pe Mara la plajă.",
+        "check": "Numără pasagerii care coboară. Unul în parc, doi la plajă."
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "project": "spectacol",
+    "image": "capturi_spectacol/m3_dir.jpg",
+    "alt": "Mira, Radu și dirijoarea pe scenă.",
+    "story": "Mira și Radu au un număr de ritm la spectacolul școlii. Dacă bat amândoi deodată, publicul nu mai aude răspunsul. Dă-i fiecăruia un semn de intrare.",
+    "setup": "Alege scena Theatre și personajul Teen cu pantaloni albaștri pentru Mira. Când începe duetul, adaugă-l pe Radu (Teen cu pantaloni gri). Mother va fi dirijoarea.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Bate ritmul Mirei",
+        "action": "Leagă Pop și Sari 1 ca să faci o bătaie. Pune două bătăi și o pauză în rama Repetă. Scrie 3 pe ramă și apasă steagul.",
+        "check": "Bate din palme odată cu Mira. Ai numărat șase bătăi?"
+      },
+      {
+        "key": "m2",
+        "source_page": 4,
+        "title": "Radu răspunde",
+        "action": "Fă-o pe Mira să bată de două ori, apoi să trimită albastru. Când Radu primește plicul, fă-l să răspundă cu trei bătăi.",
+        "check": "Ascultă. Se aude ultima bătaie a Mirei înainte să înceapă Radu?"
+      },
+      {
+        "key": "m3",
+        "source_page": 5,
+        "title": "Două runde la un singur semn",
+        "action": "Atinge dirijoarea ca să îi cheme pe rând pe Mira și pe Radu. Pune cele două plicuri în Repetă 2. Hotărăște unde vine replica „Gata!”.",
+        "check": "Ascultă cu ochii închiși. Auzi 2, 3, 2, 3 și apoi se oprește muzica?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 6,
+        "title": "Ritmul tău",
+        "action": "Bate cu palmele un ritm scurt. Alege pentru artiști alte sărituri, bătăi sau pauze și încearcă ritmul pe scenă.",
+        "check": "Poate un coleg să repete din palme ce a auzit?"
+      },
+      {
+        "key": "r1",
+        "source_page": 7,
+        "title": "Ecoul",
+        "action": "Pune o pauză între bătăile Mirei. Fă-l pe Radu să îi răspundă exact la fel, de două ori la rând cu Mira.",
+        "check": "Ascultă și liniștea dintre bătăi. Se păstrează în ecou?"
+      },
+      {
+        "key": "r2",
+        "source_page": 8,
+        "title": "Publicul cere bis",
+        "action": "După cele două runde, cheamă-l întâi pe Radu, apoi pe Mira pentru un singur bis. Așază cele două plicuri ale bisului în afara ramei.",
+        "check": "Ascultă ordinea. Mira–Radu, Mira–Radu, apoi Radu–Mira. Când apare „Gata!” pe scenă?"
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "project": "curier",
+    "image": "capturi_laborator/m3-transport.jpg",
+    "alt": "Curierul duce piesa pe platformă către bancul lui Mario.",
+    "story": "Mario vrea să încerce roverul. Bateria și camera sunt încă în magazia lui Sonic. Pe robotul curier încape o singură piesă. Ajută-l să le ducă pe amândouă.",
+    "setup": "Deschide laboratorul. Găsește platforma robotului și cele două locuri de lângă Mario. Fulgerul arată unde lași bateria. Cercul arată unde lași camera.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Încarcă bateria",
+        "action": "Fă-l pe Sonic să dea comanda la atingere. Alege bateria și ridic-o 3 pătrățele. Mut-o 2 la dreapta, până deasupra platformei. Lasă robotul pe loc.",
+        "check": "Atinge-l pe Sonic. Se vede bateria așezată pe robot?"
+      },
+      {
+        "key": "m2",
+        "source_page": 4,
+        "title": "Prima livrare",
+        "action": "Dă-i robotului și bateriei același plic albastru și aceiași 8 pași spre dreapta. După drum, coboară bateria la semnul cu fulger. Trimite robotul gol înapoi și lasă-l pe Mario să confirme.",
+        "check": "Uită-te întâi la platformă, apoi la fulger. Bateria călătorește cu robotul și rămâne la banc?"
+      },
+      {
+        "key": "m3",
+        "source_page": 5,
+        "title": "Două piese la banc",
+        "action": "Pornește cu o singură atingere pe Sonic. După ce se întoarce robotul de la prima livrare, cheamă camera cu plicul verde. Pune confirmarea lui Mario după al doilea drum înapoi.",
+        "check": "Numără drumurile cu platforma goală. La al doilea retur, sunt ambele piese la locul lor?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 7,
+        "title": "Culoarul în lucru",
+        "action": "Mută bariera în drum. Alege pe unde o ocolește robotul. Pune același ocol la piesa de pe platformă. Gândește și drumul de întoarcere.",
+        "check": "Privește robotul la dus și la întors. Trece de barieră în ambele sensuri?"
+      },
+      {
+        "key": "r1",
+        "source_page": 9,
+        "title": "Bateria fragilă",
+        "action": "Încarcă bateria la viteză lentă. Când este pe platformă, readu-o la viteza robotului înainte să trimiți albastru.",
+        "check": "Urmărește bateria. Poți vedea încărcarea lentă și drumul până la fulger?"
+      },
+      {
+        "key": "r2",
+        "source_page": 11,
+        "title": "Camera are prioritate",
+        "action": "Mario vrea să regleze întâi camera. Schimbă ordinea plicurilor care cheamă piesele. Păstrează câte o piesă la fiecare drum.",
+        "check": "Care tavă se umple prima? Mario poate începe proba după ce ajung ambele piese."
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "project": "atelier",
+    "image": "capturi_atelier/prezentare-atelier.jpg",
+    "alt": "Robotul, resturile și ușa atelierului.",
+    "story": "Atelierul se deschide în curând. Pe podea sunt trei resturi, ușa e închisă, iar robotul are bateria goală. Cu ce îl ajuți să înceapă?",
+    "setup": "Deschide proiectul cu două scene. În prima găsește încărcătorul și cele trei liniuțe ale bateriei. În a doua caută resturile, butonul verde și ușa.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "La încărcător",
+        "action": "Du robotul până la încărcător. Aprinde cele trei liniuțe una după alta. Lasă-l să plece după ce se aprinde ultima.",
+        "check": "Numără liniuțele când robotul pornește înapoi. Sunt toate trei aprinse?"
+      },
+      {
+        "key": "m2",
+        "source_page": 5,
+        "title": "Strânge resturile",
+        "action": "În atelier, alege câte un rest. Pune Arată la steag și Ascunde la blocul cu două personaje care se ciocnesc. Dă robotului un drum pe la toate trei.",
+        "check": "Mută un rest în afara drumului. Rămâne la vedere? Pune-l la loc pentru misiunea următoare."
+      },
+      {
+        "key": "m3",
+        "source_page": 7,
+        "title": "Deschide ușa",
+        "action": "După curățenie du robotul la butonul verde. Trimite albastru butonului, iar de acolo mov către ușă. Lasă robotul să treacă după ce ușa s-a ridicat.",
+        "check": "Uită-te la marginea ușii. Robotul așteaptă până are loc să intre?"
+      },
+      {
+        "key": "m4",
+        "source_page": 9,
+        "title": "Pregătește tot atelierul",
+        "action": "La capătul programului de încărcare pune blocul roșu Pagina 2. Pornește din prima scenă cu un singur steag.",
+        "check": "Ține mâinile departe de tabletă. Se încarcă robotul, strânge resturile și intră pe ușă?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 13,
+        "title": "Alt drum printre resturi",
+        "action": "Mută cele trei resturi și desenează drumul cu degetul pe ecran. Schimbă săgețile robotului ca să treacă prin toate locurile alese.",
+        "check": "Rămâne podeaua curată când se deschide ușa?"
+      },
+      {
+        "key": "r1",
+        "source_page": 17,
+        "title": "Economisește doi pași",
+        "action": "Întoarce-te la traseul puzzle-ului. La curățenie aveai 16 pași. Scurtează urcarea și coborârea cu câte un pas.",
+        "check": "Cu 14 pași, robotul mai atinge toate cele trei resturi?"
+      },
+      {
+        "key": "r2",
+        "source_page": 21,
+        "title": "Oprirea de urgență",
+        "action": "Fă butonul roșu să trimită roșu. Pune câte un Stop la primirea lui, atât la robot, cât și la ușă.",
+        "check": "Încearcă de două ori. Atinge butonul când merge robotul, apoi, la următoarea probă, când se ridică ușa."
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "project": "fabrica",
+    "image": "capturi_fabrica/prezentare-fabrica.jpg",
+    "alt": "Brațul robotului și piesele roverului pe banc.",
+    "story": "Pe bancul de probe sunt piesele unui rover. O roată sosește mai încet decât cealaltă. Programează fabrica astfel încât roverul să plece abia după ce are ambele roți și un far bun.",
+    "setup": "Găsește corpul roverului, numit șasiu. Arată pe ecran locurile unde se prind roțile și caută farul în lista de personaje.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Așază șasiul",
+        "action": "Fă robotul industrial să trimită plicul care coboară șasiul pe banc. Pune confirmarea după plic.",
+        "check": "Pornește cu steagul. Șasiul ajunge pe banc înainte de confirmare?"
+      },
+      {
+        "key": "m2",
+        "source_page": 5,
+        "title": "Montează ambele roți",
+        "action": "Trimite un singur plic albastru ambelor roți. Dă fiecăreia săgețile de care are nevoie ca să ajungă la locul ei.",
+        "check": "Privește începutul și sfârșitul drumului. Roțile pornesc împreună și ajung fiecare pe altă parte a șasiului."
+      },
+      {
+        "key": "m3",
+        "source_page": 7,
+        "title": "Proba de plecare",
+        "action": "Încetinește roata dreaptă. După montarea ambelor roți, fă farul să clipească de două ori. Ascunde piesele, arată roverul întreg în locul lor și trimite-l 3 pași înainte.",
+        "check": "Pornește o singură dată. Se aprinde farul abia după ce și roata lentă e la locul ei?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 10,
+        "title": "Semnalul farului",
+        "action": "Inventează un semnal scurt de plecare. Alege de câte ori clipește farul și cât stă stins între clipiri. Poți adăuga Pop.",
+        "check": "Privește ultima clipire. Roverul pleacă după ce farul s-a stins?"
+      },
+      {
+        "key": "r1",
+        "source_page": 13,
+        "title": "Roțile vin pe rând",
+        "action": "Păstrează albastru pentru roata stângă. Schimbă plicul roții drepte în mov și trimite-l după cel albastru.",
+        "check": "Care roată stă încă pe loc în timp ce prima se montează?"
+      },
+      {
+        "key": "r2",
+        "source_page": 16,
+        "title": "Două probe pe banc",
+        "action": "Fă roverul să meargă 2 pași înainte, 2 înapoi, apoi să probeze farul. Repetă de două ori. Pune plecarea de 3 pași după ramă.",
+        "check": "Numără două întoarceri la banc și o singură plecare."
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "project": "submarin",
+    "image": "verificare/capturi_submarin/m3-prezentare-transport.jpg",
+    "alt": "Robotul submarin poartă capsula sub clește.",
+    "story": "O capsulă de cercetare a rămas pe fundul apei. Între ea și platformă e o stâncă. Construiește telecomanda cu care să o aduci la suprafață.",
+    "setup": "Deschide proiectul submarinului. Găsește cleștele, capsula și platforma. Urmărește cu degetul un drum care lasă loc și pentru încărcătură.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Cele patru săgeți",
+        "action": "Fă fiecare buton să trimită propriul plic. La robot, dă câte 2 pași pentru stânga și dreapta și câte un pas pentru sus și jos.",
+        "check": "Atinge pe rând fiecare săgeată. Ce săgeată te aduce înapoi după un pas în jos?"
+      },
+      {
+        "key": "m2",
+        "source_page": 5,
+        "title": "Prinde capsula",
+        "action": "Du cleștele la capsulă. La contact, ascunde capsula de pe fund și arată copia de sub clește. Dă copiei aceleași plicuri și săgeți ca robotului.",
+        "check": "Ridică robotul un pas și mișcă-l lateral. Capsula îl urmează în ambele direcții?"
+      },
+      {
+        "key": "m3",
+        "source_page": 7,
+        "title": "Adu capsula la bază",
+        "action": "Ocolește stânca și aliniază cleștele deasupra platformei. Programează butonul de depunere ca să lase capsula acolo. Îndepărtează robotul.",
+        "check": "Privește platforma după plecare. Capsula rămâne pe loc, iar cleștele e gol?"
+      },
+      {
+        "key": "creatie",
+        "source_page": 10,
+        "title": "Un alt loc de scufundare",
+        "action": "Alege un alt loc pentru capsulă sau schimbă mărimea unui pas al telecomenzii. Dacă schimbi pasul, pune aceeași valoare și la copia de sub clește.",
+        "check": "Poți duce capsula la bază fără să lovești stânca?"
+      },
+      {
+        "key": "r1",
+        "source_page": 13,
+        "title": "Încărcătură fragilă",
+        "action": "Când prinzi capsula, fă și robotul, și capsula să treacă la viteză lentă. După depunere, redă-le viteza normală.",
+        "check": "Apasă aceeași săgeată cu și fără încărcătură. Se schimbă viteza, dar distanța rămâne aceeași?"
+      },
+      {
+        "key": "r2",
+        "source_page": 16,
+        "title": "Întoarcerea cu un buton",
+        "action": "Folosește locul de prindere din puzzle. După prindere, ascunde săgețile. Fă butonul de întoarcere să dea de cinci ori Sus, de cinci ori Stânga, apoi comanda de depunere.",
+        "check": "Atinge o singură dată butonul. Capsula ajunge pe platformă?"
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "project": "reciclare",
+    "image": "verificare/capturi_reciclare/m3-prezentare-final.jpg",
+    "alt": "Plasticul, metalul și hârtia în recipientele stației.",
+    "story": "După o serbare în parc, la stația de reciclare ajunge un coș cu ambalaje. Robotul știe să le care. Tu îi spui unde să lase fiecare obiect.",
+    "setup": "Citește semnele de pe cele trei recipiente. Arată-i robotului unde trebuie să ducă o sticlă de plastic, o doză de metal și o foaie de hârtie.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 3,
+        "title": "Prima sticlă",
+        "action": "La steag, fă panoul să cheme robotul și sticla cu același plic. Du-i împreună la plastic. Coboară sticla în recipient și trimite robotul înapoi gol.",
+        "check": "Urmărește sticla când robotul se întoarce. Rămâne în recipient?"
+      },
+      {
+        "key": "m2",
+        "source_page": 4,
+        "title": "Câte un loc pentru fiecare",
+        "action": "Adaugă doza și hârtia. Din panou trimite pe rând roșu pentru sticlă, portocaliu pentru doză și galben pentru hârtie. Alege drumul robotului la fiecare plic.",
+        "check": "La sfârșit vezi câte un obiect în fiecare recipient?"
+      },
+      {
+        "key": "m3",
+        "source_page": 7,
+        "title": "Două sticle la plastic",
+        "action": "Programează lotul în ordinea sticlă, hârtie, doză, sticlă. Găsește două locuri în recipientul de plastic. Du prima sticlă 7 pași la stânga și pe a doua doar 5.",
+        "check": "Dă un singur steag. La sfârșit poți arăta separat fiecare dintre cele patru obiecte?"
+      },
+      {
+        "key": "r1",
+        "source_page": 10,
+        "title": "Fă loc pentru hârtie",
+        "action": "Pornește de la cele patru ambalaje. Fă foaia mare, apoi micșoreaz-o în doi pași înainte să o ridice robotul. Trimite albastru înainte de galben.",
+        "check": "Uită-te la marginea recipientului. Încape hârtia după a doua micșorare?"
+      },
+      {
+        "key": "r2",
+        "source_page": 13,
+        "title": "Golește recipientele",
+        "action": "Pleacă din nou de la lotul cu patru ambalaje. Oprește-l după primele trei. Fă să apară butonul Golire. Când îl atingi, golește recipientele și pornește ultima sticlă.",
+        "check": "Lasă butonul neatins o clipă. A patra sticlă trebuie să aștepte comanda ta."
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "project": "gradinar",
+    "image": "verificare/capturi_gradinar/m3-udare.jpg",
+    "alt": "Robotul udă o plantă lângă ghiveci.",
+    "story": "Instalația de apă din seră s-a oprit. Două plante sunt ofilite. Fiecare are nevoie de două porții de apă, dar în robot încap doar trei. Când îl trimiți la robinet?",
+    "setup": "Găsește stația de apă, cele două ghivece și indicatorul rezervorului. Pune degetul pe cifra 3. De aici pornește robotul.",
+    "steps": [
+      {
+        "key": "m1",
+        "source_page": 4,
+        "title": "Udă planta A",
+        "action": "Du robotul lângă primul ghiveci. Dă plantei două porții, pe rând. La fiecare jet, mută indicatorul cu un loc spre zero. Arată floarea după a doua porție și întoarce robotul la stație.",
+        "check": "Citește indicatorul după udare. Din cele trei porții a rămas una?"
+      },
+      {
+        "key": "m2",
+        "source_page": 6,
+        "title": "Oprește la robinet",
+        "action": "La stație, pornește apa și ține robotul pe loc până se umple rezervorul. Adu indicatorul la 3 când se termină umplerea.",
+        "check": "Urmărește jetul și indicatorul. Se umple rezervorul cât timp robotul este la stație?"
+      },
+      {
+        "key": "m3",
+        "source_page": 9,
+        "title": "Udă toată sera",
+        "action": "Leagă drumurile la un singur steag. Udă planta A, reumple rezervorul, udă planta B și revino. Dă fiecărei plante două porții. Oprește apa înainte de fiecare plecare.",
+        "check": "Privește ambele flori și indicatorul. Au înflorit amândouă? Câtă apă mai ai?"
+      },
+      {
+        "key": "r1",
+        "source_page": 13,
+        "title": "Un rezervor mai mare",
+        "action": "Încearcă un rezervor de patru porții. Pornește indicatorul de la 4. Du robotul direct de la planta A la planta B și apoi acasă.",
+        "check": "Poți uda ambele plante fără oprire la robinet? Ce arată indicatorul la sfârșit?"
+      },
+      {
+        "key": "r2",
+        "source_page": 16,
+        "title": "Udă în două treceri",
+        "action": "Revino la rezervorul de trei porții. Dă câte una în ordinea A, B, A. Mergi la robinet și întoarce-te pentru ultima porție a plantei B.",
+        "check": "Urmărește florile. Fiecare trebuie să se deschidă abia la a doua vizită."
+      }
+    ]
+  }
+]

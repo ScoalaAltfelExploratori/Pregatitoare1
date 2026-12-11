@@ -123,3 +123,9 @@ La parc, Trimite albastru așteaptă ca Ana să termine coborârea. Abia apoi au
 Plan p. 1; pregătire p. 2-3; M1 p. 4; M2 p. 5-6; M3 p. 7-8; creație p. 9-10; R1 p. 11-12; R2 p. 13-15. Fiecare pagină de soluție arată scena și **toate programele fiecărui personaj**. În PDF-ul cursului adaugă 26.
 
 [Raportul probelor în browser](verificare/Autobuzul_60min.md). Proiectele distribuite au fost importate și executate în ScratchJr Desktop Reborn. Proba pe un Lenovo fizic nu este inclusă.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_03.pdf).
+
+Arhiva lecției anterioare · [Ghid online vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_03_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_03.pdf) · [Instrucțiuni vechi](README_50min.md) · [Pachet ZIP vechi](../Lectia_03_ScratchJr.zip).

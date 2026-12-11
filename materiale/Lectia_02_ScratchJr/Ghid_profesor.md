@@ -119,3 +119,9 @@ Fișierele SJR sunt opționale pentru demonstrația profesorului. În [editorul 
 Cele șase exemple, scena fără cod și cele două colecții au fost importate în browser; animațiile și traseele au fost urmărite în timpul rulării. [Raport și limite](verificare/Muzeul_60min.md). Testul în browser nu reprezintă un test pe Android sau pe tableta Lenovo.
 
 Reper pentru identificarea blocurilor: [ghidul oficial ScratchJr](https://www.scratchjr.org/explore/blocks). Povestea și puzzle-urile muzeului sunt construite pentru acest curs.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_02.pdf).
+
+Arhiva lecției anterioare · [ghid online](ghid-profesor-50min.html) · [ghid PDF](Ghid_profesor_Lectia_02_50min.pdf) · [cartonașe](Cartonase_Lectia_02.pdf) · [instrucțiuni](README_50min.md) · [soluții](solutii/lectia_02/README.md) · [pachet ZIP anterior](../Lectia_02_ScratchJr.zip).

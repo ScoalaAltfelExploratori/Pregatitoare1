@@ -298,3 +298,9 @@ Folosim butonul roșu deja inclus în scena 2. La el punem La atingere → Trimi
 PDF: plan p. 1; pregătire p. 2; M1 p. 3-4; M2 p. 5-6; M3 p. 7-8; M4 p. 9-12; creație p. 13-16; R1 p. 17-20; R2 p. 21-25. În PDF-ul cursului adaugă 61. Toate programele sunt incluse, chiar când o parte rămâne neschimbată.
 
 [Raportul testării în browser](verificare/Atelierul_60min.md) · [Varianta anterioară cu bariere](README_inspectie_v2.md).
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_06.pdf).
+
+Arhiva lecției anterioare · [PDF-ul variantei cu bariere](Ghid_profesor_Inspectie_v2.pdf) · [Parcul cu surprize · 50 de minute](README_50min.md) · [Ghid vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_06_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_06.pdf) · [ZIP vechi](../Lectia_06_ScratchJr.zip).

@@ -325,3 +325,11 @@ Planta nu se schimbă: verificăm culoarea plicului și cele două personaje, of
 [PDF cu plan și toate programele](Ghid_profesor_Lectia_10.pdf) · [Lista proiectelor](solutii_gradinar/README.md) · [Raportul testării](verificare/Gradinarul_60min.md) · [Observații după oră](Observatii_dupa_lectie.md).
 
 Testele sunt în ScratchJr Desktop Reborn în browser. Un Lenovo fizic nu a fost folosit; verifică importul starterului și rularea soluției finale pe o tabletă a școlii înaintea orei.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_10.pdf).
+
+[ScratchJr Desktop Reborn](https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html).
+
+Arhiva lecției anterioare · [Lecția veche](arhiva_finala/index.html) · [Ghid vechi](arhiva_finala/ghid-profesor.html) · [PDF vechi](arhiva_finala/Ghid_profesor_Lectia_10.pdf) · [ZIP vechi](../Lectia_10_ScratchJr.zip).

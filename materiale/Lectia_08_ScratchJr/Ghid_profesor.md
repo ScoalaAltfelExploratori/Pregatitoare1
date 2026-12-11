@@ -327,3 +327,11 @@ Fiecare rând este un fir separat. PDF-ul arată aceleași programe în capturi 
 ## Repere și verificare
 
 [Ghidul oficial al blocurilor](https://www.scratchjr.org/explore/blocks): evenimente, mesaje, mișcare, vizibilitate și control. Povestea și puzzle-urile submarinului sunt locale. [Raportul testelor](verificare/Submarinul_60min.md) separă verificarea în browser de proba necesară pe Lenovo. [Resursele originale](resurse_submarin/README.md) sunt incluse în fiecare proiect.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_08.pdf).
+
+[ScratchJr Desktop Reborn](https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html).
+
+Arhiva lecției anterioare · [Prezentare veche](README_50min.md) · [Ghid vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_08_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_08.pdf) · [ZIP vechi](../Lectia_08_ScratchJr.zip).

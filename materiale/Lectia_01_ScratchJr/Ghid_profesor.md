@@ -211,3 +211,11 @@ La final: resetare, cursă completă, resetare și salvare în galerie, apoi red
 [Verificarea ștafetei în browser](capturi_stafeta/rezultate.json) · [Observații după oră](Observatii_dupa_lectie.md). Înregistrările sunt din portul comunitar ScratchJr Desktop Reborn; nu dovedesc testarea pe Lenovo fizic.
 
 [Arhiva lecției de 50 de minute](Ghid_profesor_50min.md).
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_01.pdf).
+
+[Editor comunitar în browser](https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/play/) · [Ce am verificat în browser](verificare/Plan_60min.md).
+
+Arhiva lecției anterioare · [Ghidul anterior online](ghid-profesor-50min.html) · [Ghidul anterior PDF](Ghid_profesor_Lectia_01_50min.pdf) · [Cartonașele anterioare](Cartonase_Lectia_01.pdf) · [Proiectele anterioare](solutii/lectia_01/README.md) · [Instrucțiunile anterioare](README_50min.md) · [Verificările anterioare](verificare/README.md) · [Pachetul anterior ZIP](../Lectia_01_ScratchJr.zip).

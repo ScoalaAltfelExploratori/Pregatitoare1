@@ -222,3 +222,9 @@ Fiecare rând este un fir separat. Acoladele arată interiorul blocului Repetă.
 [Proiectele editabile](solutii_fabrica/README.md) · [PDF, 18 pagini](Ghid_profesor_Lectia_07.pdf) · [Import și instalare](README.md) · [Raportul verificării în browser](verificare/Fabrica_60min.md) · [Resursele](resurse_fabrica/README.md) · [Observații după oră](Observatii_dupa_lectie.md).
 
 [Arhiva de 50 de minute: Povestea cu două finaluri](Ghid_profesor_50min.md).
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_07.pdf).
+
+Arhiva lecției anterioare · [Povestea cu două finaluri](README_50min.md) · [Ghid vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_07_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_07.pdf) · [ZIP vechi](../Lectia_07_ScratchJr.zip).

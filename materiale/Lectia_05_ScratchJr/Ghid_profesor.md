@@ -199,3 +199,11 @@ Pornește din M3 pe traseul drept. Inversează verde și portocaliu în firul ga
 [Probe în browser](verificare/Curierul_60min.md) · [Fișa de observație](Observatii_dupa_lectie.md)
 
 [Autorii costumelor lui Sonic și Mario](resurse_curier/README.md).
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_05.pdf).
+
+[Kenciby-on-fn (Sonic)](https://scratch.mit.edu/projects/604694919/) · [mightyguy11 (Mario)](https://scratch.mit.edu/projects/17082527/).
+
+Arhiva lecției anterioare · [Ghid online vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_05_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_05.pdf) · [Instrucțiuni vechi](README_50min.md) · [Pachet ZIP vechi](../Lectia_05_ScratchJr.zip).

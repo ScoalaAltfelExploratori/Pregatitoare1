@@ -124,3 +124,9 @@ Copilul prezice ordinea, rulează o dată și arată blocul care decide numărul
 PDF-ul are un plan de o pagină, pregătire și capturi reale cu programele fiecărui personaj la toate cele șase etape. Proiectele SJR sunt opționale pentru profesor; elevii construiesc din biblioteca aplicației, fără importuri. Reper pentru pregătire: [ghidul oficial al blocurilor](https://www.scratchjr.org/explore/blocks), categoriile Sunet și Control.
 
 [Raportul probelor în browser](verificare/Spectacolul_60min.md). Testarea urmărește execuția, ordinea, pauzele și oprirea în ScratchJr Desktop Reborn. Confirmă local volumul Pop înainte de oră.
+
+## Materiale pentru oră
+
+[Fișa copilului pe site](index.html) · [Fișa de împărțit copiilor, cu blocurile ilustrate](Fisa_elev_Lectia_04.pdf).
+
+Arhiva lecției anterioare · [Ghid online vechi](ghid-profesor-50min.html) · [PDF vechi](Ghid_profesor_Lectia_04_50min.pdf) · [Cartonașe vechi](Cartonase_Lectia_04.pdf) · [Instrucțiuni vechi](README_50min.md) · [Pachet ZIP vechi](../Lectia_04_ScratchJr.zip).

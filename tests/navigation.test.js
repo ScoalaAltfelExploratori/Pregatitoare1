@@ -31,7 +31,7 @@ test('all ten course entries lead to their own lesson and downloadable materials
     assert.ok([...doc.querySelectorAll('.lesson-pager a')].some(a => a.href === new URL('scratchjr/index.html', site).href));
     assert.equal(cards[i].querySelectorAll('.resources a').length, 3);
     const resources = [...cards[i].querySelectorAll('.resources a')].map(a => a.href);
-    assert.ok(resources.includes(new URL(`${stem}/Ghid_profesor_Lectia_${String(n).padStart(2, '0')}.pdf`, site).href), `lesson ${n}: current individual PDF`);
+    assert.ok(resources.includes(new URL(`${stem}/Fisa_elev_Lectia_${String(n).padStart(2, '0')}.pdf`, site).href), `lesson ${n}: current individual PDF`);
     assert.ok(resources.includes(new URL(`${stem}/ghid-profesor.html`, site).href), `lesson ${n}: teacher guide`);
     lesson.window.close();
   }
