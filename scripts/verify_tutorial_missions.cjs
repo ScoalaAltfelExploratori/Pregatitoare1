@@ -1,0 +1,126 @@
+// Check what a pupil sees when running a mission from its imported project.
+const assert = require('node:assert/strict');
+
+async function perform(page, selector) {
+  await page.evaluate(()=>{window.tutorialFrames.length=0;});
+  await page.locator(selector).click();
+  await page.waitForFunction(()=>window.tutorialFrames.some(f=>f.running) ||
+    (window.tutorialFrames.length>1 && JSON.stringify(window.tutorialFrames[0])!==JSON.stringify(window.tutorialFrames.at(-1))));
+  await page.waitForFunction(()=>document.querySelector('#go.on'));
+  return page.evaluate(()=>window.tutorialFrames.slice());
+}
+
+function lineOrder(frames) {
+  return frames.map(f=>f.text).filter((line,i,lines)=>line && line!==lines[i-1]);
+}
+
+function visits(frames,id,x,y) {
+  const match=frames.map(f=>f[id]?.[0]===x && f[id][1]===y);
+  return match.filter((v,i)=>v && !match[i-1]).length;
+}
+
+function position(frame,id,...expected) {
+  assert.deepEqual(frame[id]?.slice(0,expected.length),expected,id);
+}
+
+async function verifyMission(page, lesson, variant) {
+  const n=['atelier','puzzle','rezerva-1','rezerva-2'].indexOf(variant);
+  const run=await perform(page,'#go'), end=run.at(-1);
+  const tap=id=>perform(page,'#'+id);
+  if(lesson===1) {
+    assert.ok(visits(run,'p1_masina',180,264));
+    assert.ok(visits(run,'p1_masina',252,264));
+    position(end,'p1_masina',n===0?252:108,264);
+    if(n>=2) {
+      const short=await tap('p1_masina');
+      assert.equal(Math.max(...short.map(f=>f.p1_masina[0])),n===2?180:252);
+      position(short.at(-1),'p1_masina',108,264);
+    }
+  }
+  if(lesson===2) {
+    assert.ok(run.some(f=>f.p1_caine[0]>f.p1_iepure[0]));
+    if(n>0) assert.ok(run.some(f=>f.p1_iepure[0]===228 && f.p1_caine[0]<228));
+    position(end,'p1_caine',228,168);position(end,'p1_iepure',228,264);
+    if(n>=2) position((await tap('p1_iepure')).at(-1),'p1_iepure',84,264);
+    if(n===3) {
+      const brake=await tap('p1_caine');
+      assert.ok(visits(brake,'p1_caine',180,168));position(brake.at(-1),'p1_caine',228,168);
+    }
+  }
+  if(lesson===3) {
+    assert.ok(run.some(f=>f.p1_soare[1]===96 && f.p1_soare[2]===0));
+    position(end,'p1_soare',300,n===0?96:48,n===0?0:1);
+    if(n>=2) assert.ok(run.filter(f=>f.p1_soare[1]===72).length>=8);
+    if(n===3) position((await tap('p1_barca')).at(-1),'p1_barca',300,164);
+  }
+  if(lesson===4) {
+    assert.ok(run.some(f=>f.p2_luna?.[1]===144));assert.ok(run.some(f=>f.p2_luna?.[1]===96));
+    if(n>0) {
+      assert.ok(end.p3_fotograf);
+      const line=n===3?'Două poze!':'Am poza!';
+      assert.deepEqual(lineOrder(run),[line]);
+      if(n>=2) {
+        const replay=await tap('p3_fotograf');
+        assert.ok(replay.some(f=>f.p1_soare?.[2]===1));assert.deepEqual(lineOrder(replay),[line]);
+      }
+    }
+  }
+  if(lesson===5) {
+    assert.ok(run.some(f=>f.p1_broasca[2]===0));assert.equal(end.p1_broasca[2],1);
+    position(end,'p1_liliac',n===0?204:108,96);
+    if(n===0) position((await tap('p1_liliac')).at(-1),'p1_liliac',108,96);
+    if(n>=2) {
+      assert.equal((await tap('p1_broasca')).at(-1).p1_broasca[2],0);
+      const safe=await tap('p1_liliac');assert.equal(safe.at(-1).p1_broasca[2],1);
+      if(n===3) assert.ok(safe.some(f=>f.p1_pasare[1]<144));
+    }
+  }
+  if(lesson===6) {
+    if(n===0) assert.equal(visits(run,'p1_minge',240,264),2);
+    else for(const x of [240,264,288]) assert.equal(visits(run,'p1_minge',x,264),1);
+    position(end,'p1_minge',n===0?240:312,216);
+    if(n>=2) {
+      const back=await tap('p1_minge');
+      for(const x of [312,288,264]) assert.ok(visits(back,'p1_minge',x,264));
+      position(back.at(-1),'p1_minge',240,216);
+    }
+  }
+  if(lesson===7) {
+    assert.equal(visits(run,'p1_broasca',264,240),3);
+    position(end,'p1_broasca',216,240);
+    if(n>0) {
+      assert.equal(visits(run,'p1_iepure',360,240),3);position(end,'p1_iepure',408,240);
+      assert.ok(run.every(f=>Math.abs(f.p1_iepure[0]+f.p1_broasca[0]-624)<=4));
+      assert.ok(run.some(f=>f.p1_iepure[1]<235 && f.p1_broasca[1]<235));
+    }
+    if(n>=2) {
+      const solo=await tap('p1_broasca');
+      assert.ok(solo.some(f=>f.p1_broasca[1]<240));
+      const reply=n===2?await tap('p1_iepure'):solo;
+      assert.ok(reply.some(f=>f.p1_iepure[1]<240));
+    }
+  }
+  if(lesson===8) {
+    position(end,'p1_caine',144,228);position(end,'p1_iepure',240,228);
+    assert.deepEqual(lineOrder(run),n===0?['Salut!','Bună!']:['Pasezi?','Prinde!']);
+    if(n>0) {
+      position(end,'p1_minge',144,253);
+      assert.ok(run.some(f=>f.text==='Prinde!' && f.p1_minge[0]===240));
+    }
+    if(n===3) position((await tap('p1_minge')).at(-1),'p1_minge',240,253);
+  }
+  if(lesson===9) {
+    const lines=['Jucăm?','Da!','Hai!','La minge!'];
+    assert.deepEqual(lineOrder(run),lines);
+    if(n>0) {
+      assert.equal(visits(run,'p2_baschet',216,264),2);position(end,'p2_baschet',216,216);
+    }
+    if(n>=2) {
+      const shot=await tap('p2_baschet');assert.ok(visits(shot,'p2_baschet',216,168));
+      position(shot.at(-1),'p2_baschet',216,216);
+    }
+    if(n===3) assert.deepEqual(lineOrder(await tap('p2_antrenor')),lines);
+  }
+}
+
+module.exports={verifyMission};

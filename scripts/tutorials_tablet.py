@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import importlib.util
+from tutorial_missions import build_sequence, mission_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "scratchjr" / "Tutorials"
@@ -10,7 +11,7 @@ sj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sj)
 sj.ROOT = OUT
 b, script, repeat = sj.b, sj.script, sj.repeat
-sj.ASSETS.update(Car=(534,220), Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96))
+sj.ASSETS.update(Car=(534,220), Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96), Boat2=(488,425))
 
 
 def flag(*actions):
@@ -83,7 +84,7 @@ activities = [
          pages=[page("BeachDay",sun())]),
     dict(slug="moonrise-after-sunset",title="După soare răsare luna",short="Luna",skill="Pagina următoare",official="Moonrise after Sunset",
          goal="După apus, privim cerul prin telescop. Schimbă scena și fă luna să urce printre stele.",
-         setup="Redeschide proiectul cu apusul. Dacă pornești de la o pagină goală, fă întâi plaja de zi cu soarele: Steag → Jos 2 → Ascunde.",
+         setup="Redeschide apusul. Pentru povestea de azi, soarele are un singur șir: Steag → Jos 2 → Ascunde. Dacă ai făcut și răsăritul și vrei să-l păstrezi, pornește un proiect nou cu plaja și acest șir scurt.",
          steps=["Atinge + de sub paginile din dreapta. Pe pagina 2 alege decorul Spațiu, cu planeta cu inele. Pune luna în jumătatea de jos, la dreapta planetei.",
                 "Pe pagina 2, pune la lună un steag și patru pași în sus. Apoi atinge miniatura paginii 1 și alege soarele.",
                 "După Ascunde, lipește blocul roșu care arată pagina 2. Pornește cu steagul de pe pagina 1 și lasă povestea să curgă."],
@@ -139,7 +140,7 @@ activities = [
          pages=[greeting()]),
     dict(slug="conversation",title="Vii la joacă?",short="Dialogul",skill="Două culori, trei replici",official="Conversation",
          goal="Fă un dialog în care cățelul întreabă, iepurele răspunde, iar cățelul încheie.",
-         setup="Deschide salutul din parc de la tutorialul 8. Dacă îl construiești de la zero, pune mai întâi cele două personaje și programele din exemplul de mai jos.",
+         setup="Deschide salutul inițial din parc de la tutorialul 8. Dacă ai continuat până la jocul cu mingea, poți păstra acel proiect și deschide un parc nou. Pune cățelul în stânga și iepurele la opt pătrățele în dreapta lui.",
          steps=["Păstrează mersul și plicul portocaliu. În balonul cățelului scrie «Jucăm?». La iepure schimbă replica în «Da!».",
                 "După «Da!», iepurele trimite un plic închis albastru. Cățelul are nevoie de un al doilea șir: plic deschis albastru → Spune «Hai!».",
                 "Înainte de steag, arătați cu degetul cine începe fiecare replică. Apoi jucați scena și citiți baloanele pe rând."],
@@ -155,7 +156,8 @@ LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 LABELS = {"onflag":"Steag verde", "down":"Jos", "up":"Sus", "forward":"Dreapta", "back":"Stânga",
           "hide":"Ascunde", "hop":"Sări", "playsnd":"Pop", "forever":"Repetă mereu", "gotopage":"Mergi la pagina",
           "onmessage":"Primește", "message":"Trimite", "say":"Spune", "setspeed":"Viteză"}
-VALUES = {"Orange":"portocaliu", "Blue":"albastru"}
+LABELS.update(onclick="La atingere", wait="Așteaptă", show="Arată")
+VALUES = {"Orange":"portocaliu", "Blue":"albastru", "Green":"verde"}
 
 
 def caption(cmd):
@@ -186,16 +188,36 @@ def folder(i):
     return f'{i+1:02d}-{activities[i]["slug"]}'
 
 
-def render_activity(i, a):
+def program_figures(pages, saved_images, prefix=""):
     examples = []
-    for p, scene in enumerate(a["pages"], 1):
+    for p, scene in enumerate(pages, 1):
         for sprite in scene["sprites"]:
             strips = []
             for n, s in enumerate(sprite["scripts"], 1):
                 label = " → ".join(caption(c) for c in [s["trigger"], *s["actions"]])
-                strips.append(f'<figure class="strip"><img src="p{p}-{sprite["id"]}-{n}.png" alt=""><figcaption>{escape(label)}</figcaption></figure>')
-            page_number = f' · Pagina {p}' if len(a["pages"]) > 1 else ''
+                filename = f'{prefix}p{p}-{sprite["id"]}-{n}.png'
+                filename = saved_images.setdefault((p,sprite["id"],label),filename)
+                strips.append(f'<figure class="strip" data-sprite="p{p}_{sprite["id"]}" data-strip="{n}"><img loading="lazy" src="{filename}" alt=""><figcaption>{escape(label)}</figcaption></figure>')
+            page_number = f' · Pagina {p}' if len(pages) > 1 else ''
             examples.append(f'<section class="actor"><h3>{sprite["name"]}{page_number}</h3>{"".join(strips)}</section>')
+    return "".join(examples)
+
+
+def render_activity(i, a, missions):
+    saved_images = {}
+    examples = program_figures(a["pages"], saved_images)
+    mission_cards = []
+    for key, label, mission, pages in missions:
+        blocks = program_figures(pages, saved_images, key+"-")
+        new_scenes = {number for number, _ in mission.actors}
+        new_scenes.update(range(len(pages)-len(mission.pages)+1, len(pages)+1))
+        layout = "".join(f'<figure class="scene setup"><img loading="lazy" data-page="{number}" src="{key}-scena-{number}.jpg" width="480" height="360" alt="Pozițiile de pornire pentru {escape(mission.title)}, pagina {number}"><figcaption>Așezarea personajelor · pagina {number}</figcaption></figure>' for number in sorted(new_scenes))
+        mission_cards.append(f'''<article class="mission" id="{key}">
+<h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
+<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>
+<p class="target"><strong>La probă.</strong> {escape(mission.check)}</p>
+<details data-model="{key}"><summary>Vezi blocurile și proiectul</summary>{layout}{blocks}
+<a href="{key}.sjr" download>Descarcă soluția · {escape(mission.title)} (.sjr)</a></details></article>''')
     images = ''.join(f'<figure class="scene"><img src="scena-{p}.jpg" width="480" height="360" alt="Scena de pornire pentru {escape(a["title"])}{f", pagina {p}" if len(a["pages"]) > 1 else ""}">'+
                      (f'<figcaption>Pagina {p}</figcaption>' if len(a["pages"]) > 1 else '')+'</figure>' for p in range(1,len(a["pages"])+1))
     steps = ''.join(f'<li>{escape(step)}</li>' for step in a["steps"])
@@ -208,13 +230,20 @@ def render_activity(i, a):
     following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
     body = f'''
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
+<p class="jump"><a href="#atelier">Mergi la atelier și puzzle</a> · <a href="#rezerva-1">Cele două rezerve</a></p>
+<details class="help schedule"><summary>Pentru profesor · Cum împărțim ora</summary>
+<p><b>0–20 min.</b> Pregătiți scena și construiți exemplul de bază. <b>20–28 min.</b> Încercați prima provocare.
+<b>28–40 min.</b> Lucrați la „{missions[0][2].title}”. <b>40–55 min.</b> Rezolvați „{missions[1][2].title}”.
+<b>55–60 min.</b> Un copil arată blocul decisiv. Salvați și regăsiți proiectul în galerie. Rezervele sunt pentru cei care termină mai repede sau pentru întâlnirea următoare.</p></details>
 <div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<h2>Construiește și încearcă</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
 <div class="check"><strong>Ce ar trebui să vezi</strong><p>{a["check"]}</p></div>
-<details class="help"><summary>Arată blocurile, personaj cu personaj</summary>{"".join(examples)}
+<details class="help"><summary>Arată blocurile, personaj cu personaj</summary>{examples}
 <a href="solutie.sjr" download>Descarcă exemplul pentru ScratchJr (.sjr)</a></details>
-<section class="challenge"><h2>Mai departe</h2><p>{a["puzzle"]}</p><details><summary>Un indiciu și soluția</summary><p>{a["answer"]}</p></details></section>
+<section class="challenge"><h2>Prima provocare</h2><p>{a["puzzle"]}</p><details><summary>Un indiciu și soluția</summary><p>{a["answer"]}</p></details></section>
+<section class="workshop"><h2>Continuă pe aceeași tabletă</h2><p>Lucrează în același proiect. După fiecare misiune, fă proba înainte să adaugi următoarele blocuri.</p>
+{"".join(mission_cards[:2])}<h2>Dacă mai ai timp</h2><p>Continuă din puzzle-ul greu. Joacă cele două rezerve în ordine.</p>{"".join(mission_cards[2:])}</section>
 <p>{a["bridge"]}</p><nav class="turn" aria-label="Parcurs">{previous}{following}</nav>'''
-    credit = f'Adaptare în română după <a href="{SOURCE}/{a["slug"]}">{escape(a["official"])}</a>, DevTech Research Group, Boston College. Am adaptat pașii și am adăugat provocarea. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
+    credit = f'Adaptare în română după <a href="{SOURCE}/{a["slug"]}">{escape(a["official"])}</a>, DevTech Research Group, Boston College. Atelierul, puzzle-ul și rezervele au fost create pentru acest curs. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     return frame(a["title"], "../", body, credit)
 
 
@@ -222,14 +251,15 @@ def render_menu():
     cards = ''.join(f'''<li><a class="card" href="{folder(i)}/index.html"><img loading="lazy" src="{folder(i)}/scena-1.jpg" width="480" height="360" alt=""><div><span class="kicker">Tutorial {i+1}</span><h2>{a["title"]}</h2><p>{a["skill"]}</p></div></a></li>''' for i,a in enumerate(activities))
     body = f'''
 <div class="kicker">Primii pași pe tabletă</div><h1>Tutoriale ScratchJr</h1>
-<p class="lead">Construiește direct în aplicație, cu personajele și decorurile ei. În fiecare tutorial încerci un program scurt, apoi îl schimbi ca să rezolvi o nouă misiune.</p>
+<p class="lead">Lucrează o oră în același proiect. După primele blocuri și prima provocare, fiecare tutorial are un atelier, un puzzle greu și două misiuni de rezervă. Toate folosesc personaje și decoruri din ScratchJr.</p>
 <a class="start" href="{folder(0)}/index.html">Începe cu mașina →</a>
 <details class="help schedule"><summary>Pentru profesor · Prima oră pe tablete (60 min)</summary>
 <p>Ținta primei ore este ca fiecare copil să poată alege un personaj, lipi două blocuri, schimba o cifră și regăsi proiectul în galerie. Proiectează fișa. Copiii țin ScratchJr deschis pe tabletă.</p>
 <ul><li><b>0–10 min.</b> Arată căsuța, proiectul nou și bifa. Fiecare copil deschide orașul și adaugă mașina.</li>
-<li><b>10–25 min.</b> Construiește pe proiector un bloc pe rând. Copiii pornesc mașina și arată unde s-a oprit.</li>
-<li><b>25–40 min.</b> Opriți la jumătate. Un copil prezice distanța, altul arată cifra care trebuie schimbată. Apoi încearcă fiecare pe tableta sa.</li>
-<li><b>40–55 min.</b> Propune două stații la alegere, de exemplu la 4 și la 7 pătrățele. Cei care reușesc independent pot începe cursa cu doi alergători.</li>
+<li><b>10–20 min.</b> Construiește pe proiector un bloc pe rând. Copiii pornesc mașina și arată unde s-a oprit.</li>
+<li><b>20–28 min.</b> Opriți la jumătate. Un copil prezice distanța, altul arată cifra care trebuie schimbată.</li>
+<li><b>28–40 min.</b> Construiți două stații cu o pauză pentru pasager.</li>
+<li><b>40–55 min.</b> Aduceți mașina în garaj. Copiii care termină mai repede pot adăuga o cursă la atingere, apoi linia expres.</li>
 <li><b>55–60 min.</b> Apăsați căsuța pentru salvare, regăsiți proiectul după miniatură și reporniți-l.</li></ul>
 <p>Dacă un bloc rămâne singur, apropie-l de capătul celuilalt până se îmbină. Dacă se mișcă alt personaj, atinge miniatura celui dorit în stânga. După o probă, săgeata de resetare de sus readuce personajele la locurile de plecare.</p></details>
 <ol class="cards">{cards}</ol><p>După dialog, continuă cu <a href="../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă</a>.</p>'''
@@ -238,10 +268,15 @@ def render_menu():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    catalog = mission_catalog(sj)
     for i, a in enumerate(activities):
         dest = OUT / folder(i)
         dest.mkdir(exist_ok=True)
         sj.export(dict(name=f'Tutorial {i+1} - {a["title"]}', short=a["short"], thumbnail_title=f'TUTORIAL {i+1}',
                        path=folder(i)+'/solutie.sjr', pages=a["pages"]))
-        (dest / "index.html").write_text(render_activity(i,a),encoding="utf-8")
+        missions = list(build_sequence(a["pages"], catalog[a["slug"]]))
+        for key, label, mission, pages in missions:
+            sj.export(dict(name=f'Tutorial {i+1} - {mission.title}', short=label, thumbnail_title=f'TUTORIAL {i+1}',
+                           path=f'{folder(i)}/{key}.sjr', pages=pages))
+        (dest / "index.html").write_text(render_activity(i,a,missions),encoding="utf-8")
     (OUT / "index.html").write_text(render_menu(),encoding="utf-8")

@@ -37,8 +37,8 @@ def export(entry):
             w,h=s['size'];x,y=s['position'];scale=s.get('scale',.5);shown=s.get('shown',True)
             programs=[]
             for i,sc in enumerate(s['scripts']):
-                row=20+95*i;trigger=sc['trigger']
-                programs.append([[trigger['block'],trigger['value'],40,row]]+encode(sc['actions'],y=row))
+                left,row=sc.get('position',(40,20+95*i));trigger=sc['trigger']
+                programs.append([[trigger['block'],trigger['value'],left,row]]+encode(sc['actions'],x=left+73,y=row))
             page[prefix+s['id']]={'shown':shown,'type':'sprite','md5':s['asset'],'id':prefix+s['id'],'flip':False,'name':s['name'],
                 'angle':0,'scale':scale,'speed':2,'defaultScale':scale,'sounds':['pop.mp3'],'xcoor':x,'ycoor':y,
                 'cx':w/2,'cy':h/2,'w':w,'h':h,'homex':x,'homey':y,'homescale':scale,'homeshown':shown,'homeflip':False,'scripts':programs}
