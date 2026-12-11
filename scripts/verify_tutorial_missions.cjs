@@ -42,30 +42,34 @@ async function verifyMission(page, lesson, variant) {
   const run=await perform(page,'#go'), end=run.at(-1);
   const tap=id=>perform(page,'#'+id);
   if(lesson===0) {
+    position(run[0],'p1_taxi',60,194);
+    const twoPassengers=variant==='puzzle' || Boolean(variant?.startsWith('rezerva-'));
+    assert.equal(Boolean(run[0].p1_luca),twoPassengers);
+    if(twoPassengers) position(run[0],'p1_luca',401,146,1);
     let frames=run;
     if(!variant || variant==='jumatate') {
-      position(end,'p1_taxi',288,194);
-      position(end,'p1_mara',275,146,1);
+      position(end,'p1_taxi',180,194);
+      position(end,'p1_mara',157,146,1);
       const boarding=await tap('p1_mara');
-      position(boarding.at(-1),'p1_taxi',288,194);
-      position(boarding.at(-1),'p1_mara',275,194,0);
+      position(boarding.at(-1),'p1_taxi',180,194);
+      position(boarding.at(-1),'p1_mara',157,194,0);
       if(!variant) return;
       frames=[...run,...boarding,...await tap('p1_taxi')];
     }
-    verifyRide(frames,'p1_mara',288,360,275);
-    if(variant==='puzzle' || variant.startsWith('rezerva-')) {
+    verifyRide(frames,'p1_mara',180,372,157);
+    if(twoPassengers) {
       if(variant.startsWith('rezerva-')) {
-        position(end,'p1_luca',379,146,1);
-        position(end,'p1_taxi',360,194);
+        position(end,'p1_luca',401,146,1);
+        position(end,'p1_taxi',372,194);
         frames=[...run,...await tap('p1_luca')];
       }
-      verifyRide(frames,'p1_luca',360,288,379);
-      const maraOff=frames.findIndex(f=>f.p1_mara[0]===347 && f.p1_mara[1]===122 && f.p1_mara[2]===1);
+      verifyRide(frames,'p1_luca',372,180,401);
+      const maraOff=frames.findIndex(f=>f.p1_mara[0]===349 && f.p1_mara[1]===122 && f.p1_mara[2]===1);
       assert.ok(maraOff>=0 && maraOff<frames.findIndex(f=>f.p1_luca[2]===0));
-      position(frames.at(-1),'p1_mara',347,122,1);
+      position(frames.at(-1),'p1_mara',349,122,1);
     }
     const emptyReturn=['retur','puzzle','rezerva-1','rezerva-2'].includes(variant);
-    position(frames.at(-1),'p1_taxi',emptyReturn?216:360,194);
+    position(frames.at(-1),'p1_taxi',emptyReturn?60:372,194);
   }
   if(lesson===1) {
     position(end,'p1_autobuz',[204,348,108,108][n],240);

@@ -193,48 +193,49 @@ TAXI_TITLE = "Prima cursă cu taxiul"
 
 
 def build_taxi():
-    right, left = b("forward", 3), b("back", 3)
+    to_tree, to_cabin = b("forward", 5), b("forward", 8)
+    back_to_tree, back_to_start = b("back", 8), b("back", 5)
     board = [b("down", 2), b("hide")]
     def arrive(move):
         return [move, b("show"), b("up", 3)]
     def send(color):
         return b("message", color)
     def winter(taxi, mara, luca=None):
-        cast = [actor("taxi", "Car2", "Taxi", 216, 194, .18, *taxi),
-                actor("mara", "Girl1", "Mara", 275, 146, .18, *mara)]
+        cast = [actor("taxi", "Car2", "Taxi", 60, 194, .18, *taxi),
+                actor("mara", "Girl1", "Mara", 157, 146, .18, *mara)]
         if luca is not None:
-            cast.append(actor("luca", "Boy2", "Luca", 379, 146, .18, *luca))
+            cast.append(actor("luca", "Boy2", "Luca", 401, 146, .18, *luca))
         return page("Winter", *cast)
 
     # The first stop is manual. Later the taxi signals each stop in sequence.
     tap_board = script("onclick", *board)
-    pickup = flag(right)
+    pickup = flag(to_tree)
     first = winter([pickup], [tap_board])
     pages = [first]
     sj.export(dict(name=f"Lecția 0 - {TAXI_TITLE}", short="Taxi", thumbnail_title="LECTIA 0",
                    path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages))
-    mara_exit = receive("Blue", *arrive(right))
+    mara_exit = receive("Blue", *arrive(to_cabin))
     mara_auto = [receive("Orange", *board), mara_exit]
-    outward = [right, send("Orange"), right, send("Blue")]
-    bring_luca = [left, send("Green"), left]
-    luca_exit = receive("Green", *arrive(left))
+    outward = [to_tree, send("Orange"), to_cabin, send("Blue")]
+    bring_luca = [back_to_tree, send("Green"), back_to_start]
+    luca_exit = receive("Green", *arrive(back_to_tree))
     calls = [script("onclick", *board, b("wait", 5), send("Yellow")), luca_exit]
     routes = [
         ("jumatate", "2. Mara coboară la cabană",
-         "La taxi, începe un șir nou cu degetul galben: Dreapta 3, apoi Trimite albastru. La Mara, începe cu plicul deschis albastru. Pune Dreapta 3 cât e ascunsă, apoi Arată și Sus 3.",
+         "La taxi, începe un șir nou cu degetul galben: Dreapta 8, apoi Trimite albastru. La Mara, începe cu plicul deschis albastru. Pune Dreapta 8 cât e ascunsă, apoi Arată și Sus 3.",
          "Apasă steagul. Când taxiul oprește la copac, atinge-o pe Mara ca să urce. Atinge apoi taxiul. Unde o vezi coborând?",
-         winter([pickup, script("onclick", right, send("Blue"))], [tap_board, mara_exit])),
+         winter([pickup, script("onclick", to_cabin, send("Blue"))], [tap_board, mara_exit])),
         ("atelier", "3. O singură pornire",
-         "Fă toată cursa de la steag. La taxi, după primele trei pătrățele trimite portocaliu. Mută aici și drumul la cabană cu plicul albastru. La Mara, înlocuiește degetul galben de la urcare cu plicul deschis portocaliu.",
+         "Fă toată cursa de la steag. La taxi, după primele cinci pătrățele trimite portocaliu. Mută aici și drumul la cabană cu plicul albastru. La Mara, înlocuiește degetul galben de la urcare cu plicul deschis portocaliu.",
          "Ține mâinile departe de scenă după ce apeși steagul. Mara așteaptă la copac, urcă și reapare la ușa cabanei?",
          winter([flag(*outward)], mara_auto)),
         ("retur", "4. Taxiul se întoarce gol",
-         "Mara rămâne la cabană. La capătul șirului taxiului pune ceasul portocaliu pe 10, pentru o secundă. Adaugă o singură săgeată care aduce taxiul înapoi la plecare.",
-         "Sunt trei pătrățele de la cabană la copac. Câte mai sunt de la copac la plecare? Verifică dacă Mara rămâne la cabană când pleacă taxiul.",
-         winter([flag(*outward, b("wait", 10), b("back", 6))], mara_auto)),
+         "Mara rămâne la cabană. La capătul șirului taxiului pune ceasul portocaliu pe 10, pentru o secundă. Pune două săgeți spre stânga: una până la copac și alta până la locul de plecare.",
+         "Sunt opt pătrățele de la cabană la copac. Câte mai sunt de la copac la plecare? Verifică dacă Mara rămâne la cabană când pleacă taxiul.",
+         winter([flag(*outward, b("wait", 10), back_to_tree, back_to_start)], mara_auto)),
         ("puzzle", "5. Puzzle greu · Schimb de pasageri",
-         "Fratele Marei, Luca, iese din cabană. El vrea să meargă la copac. Adaugă un băiat în dreapta ușii, la două rânduri deasupra drumului. După ce coboară Mara, taxiul îl ia pe Luca, îl lasă la copac și se întoarce gol la plecare.",
-         "Folosește galben pentru urcarea lui Luca și verde pentru coborâre. Împarte drumul de întoarcere în două. La final, poți arăta unde a rămas fiecare copil?",
+         "Fratele Marei, Luca, iese din cabană. El vrea să meargă la copac. Abia acum adaugă băiatul. Pune-l în dreapta ușii cabanei, la două rânduri deasupra drumului. Mara pornește tot de la copac. După ce coboară Mara, taxiul îl ia pe Luca, îl lasă la copac și se întoarce gol la plecare.",
+         "La cabană trimite galben pentru urcarea lui Luca. Între cele două săgeți spre stânga trimite verde: acolo vrea să coboare. La final, poți arăta unde a rămas fiecare copil?",
          winter([flag(*outward, send("Yellow"), *bring_luca)], mara_auto,
                 [receive("Yellow", *board), luca_exit])),
         ("rezerva-1", "Rezerva 1 · Luca pleacă la comandă",
@@ -258,34 +259,38 @@ def build_taxi():
         if key in ("jumatate", "puzzle"):
             caption = "Mara a coborât la cabană." if key == "jumatate" else "Mara e la cabană, Luca e la copac, iar taxiul e gol."
             photo = f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" width="480" height="360" alt="" data-result><figcaption>{caption}</figcaption></figure>'
+        if key == "puzzle":
+            examples = '<figure class="scene setup"><img loading="lazy" src="puzzle-statii.jpg" data-page="1" width="480" height="360" alt="Mara la copac și Luca în dreapta cabanei, înainte de pornire"><figcaption>Aici îi așezi înainte de prima cursă cu doi pasageri.</figcaption></figure>' + examples
         cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p><p class="target">{escape(check)}</p>
 {photo}<details data-model="{key}"><summary>Arată-mi blocurile</summary>{examples}<a href="{key}.sjr" download>Descarcă exemplul (.sjr)</a></details></article>''')
     body = f'''
 <div class="kicker">Lecția 0 · Pe tabletă · 60 de minute</div><h1>{TAXI_TITLE}</h1>
-<p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu.</p>
+<p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu. În primele patru exerciții o duci doar pe Mara.</p>
 <div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
-<li>Pornește grila. Pune taxiul la șase pătrățele în stânga cabanei. La jumătatea drumului, așaz-o pe Mara lângă copac, cu două rânduri mai sus decât taxiul. Dacă un personaj e prea mare, folosește blocul mov Micșorează.</li>
+<li>Pornește grila. Așază taxiul la marginea stângă, cu toate roțile pe scenă. De la mijlocul mașinii numără cinci pătrățele spre dreapta. Acolo e prima oprire. Pune-o pe Mara lângă copac, puțin în stânga opririi și cu două rânduri mai sus. Cabana e încă opt pătrățele mai departe. Dacă un personaj e prea mare, folosește blocul mov Micșorează.</li>
 </ol><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
-<li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>3</b>.</li>
+<li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>5</b>.</li>
 <li>Alege-o pe Mara. Leagă degetul galben de <b>Jos 2</b>, apoi de blocul mov <b>Ascunde</b>.</li>
 <li>Apasă steagul. Așteaptă să oprească taxiul, apoi atinge-o pe Mara pe scenă. O vezi cum ajunge la portieră și dispare în mașină?</li>
 </ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Mara așteaptă lângă copac, între taxiul roșu și cabană."></figure></div>
 <figure class="scene setup"><img loading="lazy" src="mara-in-taxi.jpg" width="480" height="360" alt=""><figcaption>Mara a urcat. La pasul următor o duci la cabană.</figcaption></figure>
 <details class="help"><summary>Arată-mi blocurile</summary>{program_figures(pages, {})}
 <a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
-<section class="workshop"><h2>Mai departe pe același drum</h2>
+<section class="workshop"><h2>Cursa Marei</h2>
 <p>Păstrează blocurile de la cursa dinainte. Înainte de fiecare probă, apasă săgeata de revenire de sus ca să readuci taxiul și pasagerii la locurile de plecare.</p>
-{''.join(cards[:4])}
+{''.join(cards[:3])}
+<h2>Al doilea pasager</h2>{cards[3]}
 <h2>Dacă mai ai timp</h2>{''.join(cards[4:])}</section>
 <p>Apasă căsuța ca să salvezi cursa. La autobuz vei folosi aceleași două blocuri ca să oprești în stație.</p>
 <details class="help schedule" id="plan"><summary>Pentru profesor · Planul orei</summary>
+<p>Toate resursele sunt în galeria ScratchJr: decorul de iarnă cu cabana, mașina roșie cu șofer, fata cu fustă mov, băiatul cu bluză galbenă și sunetul Pop. Băiatul intră în proiect la exercițiul 5.</p>
 <ul><li><b>0–8 min.</b> Așezați taxiul și fata pe grilă. Un copil arată stația, altul arată destinația.</li>
 <li><b>8–16 min.</b> Programați oprirea la copac. Atingeți fata doar după sosirea taxiului și urmăriți urcarea.</li>
 <li><b>16–26 min.</b> Construiți cursa la atingere și șirul albastru al Marei. Verificați locul unde reapare fata.</li>
 <li><b>26–36 min.</b> Înlocuiți atingerea cu plicul portocaliu. Încercați o cursă completă de la steag.</li>
 <li><b>36–43 min.</b> Calculați returul gol. Fata trebuie să rămână la destinație.</li>
-<li><b>43–55 min.</b> Adăugați băiatul la cabană. Construiți schimbul de pasageri. Folosiți rezervele cu cei care termină mai repede.</li>
+<li><b>43–55 min.</b> După ce fiecare copil a dus-o pe Mara și a întors taxiul gol, adăugați băiatul la cabană. Construiți schimbul de pasageri. Folosiți rezervele cu cei care termină mai repede.</li>
 <li><b>55–60 min.</b> Un copil urmărește taxiul, altul povestește unde coboară fiecare pasager. Salvați și regăsiți proiectul în galerie.</li></ul></details>
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
