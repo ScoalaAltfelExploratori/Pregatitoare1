@@ -176,16 +176,28 @@ async function captureBusSteps(browser, directory) {
   } finally {dom.window.close();}
 }
 
-async function run(browser, dir, variant) {
+async function run(browser, dir, variant, gridOnly=false) {
   const directory=path.join(root,dir), number=parseInt(dir,10);
   const file=path.join(directory,(variant || 'solutie')+'.sjr');
   const data=JSON.parse(strFromU8(unzipSync(fs.readFileSync(file))['project/data.json']));
-  const context=await browser.newContext({viewport:{width:1280,height:800}});
+  const context=await browser.newContext({viewport:{width:1280,height:gridOnly ? 1000 : 800},deviceScaleFactor:gridOnly ? 2 : 1});
   try {
     const page=await context.newPage();
     page.setDefaultTimeout(30000);
     await openProject(page,file,data.name);
     await page.locator('#'+data.json.page1.sprites[0]).waitFor();
+    if(gridOnly) {
+      const selected=variant ? 'p1_luca' : 'p1_taxi';
+      await page.locator('.spritethumb').nth(data.json.page1.sprites.indexOf(selected)).click();
+      await page.locator('#grid').click();
+      const gridFile=variant ? 'grila-luca.png' : 'grila-pornire.png';
+      // Leave space for the editor's numbered axes above the floating block palette.
+      await page.addStyleTag({content:'#stageframe { top: -24px; }'});
+      const {x,y,width,height}=await page.locator('#stage').boundingBox();
+      const cell=width/20;
+      await page.screenshot({path:path.join(directory,gridFile),clip:{x:x-cell-6,y:y-2,width:width+cell+10,height:height+cell+8}});
+      return;
+    }
     if(!variant && number===1) {
       for (const [file,selector] of Object.entries({setbkg:'#setbkg',personaj:'.addsprite',grid:'#grid',go:'#go'})) {
         await page.locator(selector).screenshot({path:path.join(directory,`buton-${file}.png`)});
@@ -208,6 +220,10 @@ async function run(browser, dir, variant) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if(process.argv.includes('--taxi-grids')) {
+      for (const variant of [null,'puzzle']) await run(browser,'00-cu-taxiul',variant,true);
+      return;
+    }
     if(process.argv.includes('--bus-steps')) {
       await captureBusSteps(browser,path.join(root,'01-drive-across-the-city'));
       return;

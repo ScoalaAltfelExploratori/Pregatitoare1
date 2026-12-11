@@ -192,6 +192,10 @@ TAXI_FOLDER = "00-cu-taxiul"
 TAXI_TITLE = "Prima cursă cu taxiul"
 
 
+def taxi_grid(file, description, caption):
+    return f'''<figure class="scene setup"><a href="{file}" aria-label="Mărește captura: {description}"><img src="{file}" width="1240" height="946" alt="{description}"></a><figcaption>{caption}</figcaption></figure>'''
+
+
 def build_taxi():
     to_tree, to_cabin = b("forward", 5), b("forward", 8)
     back_to_tree, back_to_start = b("back", 8), b("back", 5)
@@ -259,17 +263,21 @@ def build_taxi():
         if key in ("jumatate", "puzzle"):
             caption = "Mara a coborât la cabană." if key == "jumatate" else "Mara e la cabană, Luca e la copac, iar taxiul e gol."
             photo = f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" width="480" height="360" alt="" data-result><figcaption>{caption}</figcaption></figure>'
+        grid = ""
         if key == "puzzle":
+            grid = taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9",
+                            "Pune-l pe Luca la coloana 17, rândul 9. Mara rămâne la coloana 7, pe același rând.")
             examples = '<figure class="scene setup"><img loading="lazy" src="puzzle-statii.jpg" data-page="1" width="480" height="360" alt="Mara la copac și Luca în dreapta cabanei, înainte de pornire"><figcaption>Aici îi așezi înainte de prima cursă cu doi pasageri.</figcaption></figure>' + examples
-        cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p><p class="target">{escape(check)}</p>
+        cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p>{grid}<p class="target">{escape(check)}</p>
 {photo}<details data-model="{key}"><summary>Arată-mi blocurile</summary>{examples}<a href="{key}.sjr" download>Descarcă exemplul (.sjr)</a></details></article>''')
     body = f'''
 <div class="kicker">Lecția 0 · Pe tabletă · 60 de minute</div><h1>{TAXI_TITLE}</h1>
 <p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu. În primele patru exerciții o duci doar pe Mara.</p>
 <div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
-<li>Pornește grila. Așază taxiul la marginea stângă, cu toate roțile pe scenă. De la mijlocul mașinii numără cinci pătrățele spre dreapta. Acolo e prima oprire. Pune-o pe Mara lângă copac, puțin în stânga opririi și cu două rânduri mai sus. Cabana e încă opt pătrățele mai departe. Dacă un personaj e prea mare, folosește blocul mov Micșorează.</li>
-</ol><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
+<li>Pornește grila. Citește coloana jos și rândul în stânga. Potrivește mijlocul fiecărui personaj în pătrățelul din poză. Dacă un personaj e prea mare, folosește blocul mov Micșorează.</li>
+</ol></div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă", "Taxi: coloana 3, rândul 7. Mara: coloana 7, rândul 9. Atinge poza ca s-o mărești.")}</div>
+<div class="work"><div><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
 <li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>5</b>.</li>
 <li>Alege-o pe Mara. Leagă degetul galben de <b>Jos 2</b>, apoi de blocul mov <b>Ascunde</b>.</li>
 <li>Apasă steagul. Așteaptă să oprească taxiul, apoi atinge-o pe Mara pe scenă. O vezi cum ajunge la portieră și dispare în mașină?</li>
