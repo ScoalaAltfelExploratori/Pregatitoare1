@@ -54,8 +54,11 @@ def mission_catalog(sj):
     def pop(): return b("playsnd", "pop.mp3")
     def new_page(background, actor): return dict(background=background+".svg", sprites=[actor])
 
-    stops = [forward(3), wait(10), forward(3)]
-    bus_route = flag(*stops, wait(10), back(6))
+    pickup = [forward(4), send("Orange")]
+    to_school = [*pickup, forward(6), send("Blue")]
+    board = hears("Orange", down(2), b("hide"))
+    get_off = hears("Blue", forward(6), b("show"), up(3))
+    enter_school = hears("Yellow", up(1), b("hide"))
     race_dog = flag(speed(2), forward(3), speed(0), forward(3), hop(1))
     race_rabbit = flag(speed(1), forward(6), hop(1))
     sunset = [speed(0), down(2), wait(10), pop(), b("hide")]
@@ -74,19 +77,21 @@ def mission_catalog(sj):
     gym_ball = sj.actor("baschet","Basketball",216,216,flag(repeat(2,*dribble)),scale=.7,name="Minge de baschet")
     return {
         "drive-across-the-city": [
-            Mission("Două stații pe aceeași stradă", "Pasagerul te așteaptă la trei pătrățele de garaj. Stai o secundă să urce, apoi du-l încă trei pătrățele, până la capăt.",
-                    "Pune ceasul portocaliu între cele două săgeți. Scrie 10 pe ceas pentru o secundă de așteptare.",
-                    "Arată prima stație cât timp mașina așteaptă acolo. După pauză mai merge trei pătrățele?", {"masina":[flag(*stops)]}),
-            Mission("Înapoi la garaj", "Pasagerul a ajuns. Lasă-i o secundă să coboare. Acum du mașina înapoi la garaj cu o singură săgeată.",
-                    "La dus ai mers trei pătrățele și încă trei. Numără-le cu degetul, de la capăt până la garaj.",
-                    "Mașina a oprit la ambele stații? Uită-te dacă s-a întors exact de unde a plecat.", {"masina":[bus_route]}),
-            Mission("Cursa la cerere", "Mai ai un pasager la garaj. De data asta vrea doar până la prima stație. Atinge mașina ca să-l duci, așteaptă o secundă și vino înapoi.",
-                    "Lasă șirul cu steagul la locul lui. Începe altul cu degetul galben.",
-                    "Când mașina ajunge iar la garaj, atinge-o încă o dată. Face același drum scurt?", {"masina":[bus_route,tap(forward(3), wait(10), back(3))]}),
-            Mission("Linia expres", "Acum pasagerul se grăbește. La atingere, du-l direct la capăt. Dă un semnal cu Pop, așteaptă să coboare și întoarce-te.",
-                    "Schimbă drumul care începe cu degetul. Câte pătrățele sunt până la capăt? Dar înapoi?",
-                    "Încearcă ambele curse. De la steag oprești la jumătate. La atingere treci pe acolo fără oprire.",
-                    {"masina":[bus_route,tap(forward(6), pop(), wait(10), back(6))]})],
+            Mission("Ușile se deschid", "Când autobuzul oprește lângă copii, trimite un plic portocaliu. Ana și Dan se apropie și urcă.",
+                    "La autobuz, pune plicul închis după săgeată. La fiecare copil, leagă plicul deschis de aceeași culoare de Jos 2 și Ascunde.",
+                    "Apasă steagul. Copiii așteaptă pe trotuar până vine autobuzul? Îi vezi mergând spre el înainte să dispară?",
+                    {"autobuz":[flag(*pickup)], "ana":[board], "dan":[board]}),
+            Mission("Unde coborâm?", "Du autobuzul încă șase pătrățele, până la școală. Fă-i pe Ana și Dan să coboare acolo și să urce pe trotuar.",
+                    "La sosire trimite plicul albastru. În șirul albastru al fiecărui copil pune Dreapta 6 cât e ascuns în autobuz, apoi Arată și Sus 3 până la intrare.",
+                    "Uită-te întâi la stație, apoi la școală. Copiii apar din nou lângă autobuz abia când acesta oprește la școală?",
+                    {"autobuz":[flag(*to_school)], "ana":[board,get_off], "dan":[board,get_off]}),
+            Mission("Înapoi la garaj", "Copiii au coborât. Fă autobuzul să se întoarcă gol la locul de plecare cu o singură săgeată.",
+                    "Câte pătrățele a mers în total? Pune săgeata spre stânga după plicul albastru.",
+                    "Autobuzul a ajuns la garaj? Ana și Dan trebuie să rămână la școală.", {"autobuz":[flag(*to_school,back(10))]}),
+            Mission("Sună de intrare", "Când copiii sunt în curtea școlii, atinge clădirea. Fă să sune soneria și cheamă-i pe amândoi înăuntru.",
+                    "La școală leagă degetul galben de sunetul Pop și de un plic galben. La fiecare copil, pornește un șir nou pentru plicul galben.",
+                    "După cursă, copiii așteaptă în curte. La atingerea școlii auzi soneria și îi vezi intrând.",
+                    {"scoala":[tap(pop(),send("Yellow"))], "ana":[board,get_off,enter_school], "dan":[board,get_off,enter_school]})],
         "run-a-race": [
             Mission("Săritura de la sosire", "Mai dă o dată startul. De data asta cățelul aleargă repede și iepurele încet. Fiecare să sară de bucurie când ajunge.",
                     "La fiecare alergător lipește săritura după cei șase pași. Cine crezi că va sări primul?",

@@ -11,7 +11,8 @@ sj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sj)
 sj.ROOT = OUT
 b, script, repeat = sj.b, sj.script, sj.repeat
-sj.ASSETS.update(Car=(534,220), Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96), Boat2=(488,425))
+sj.ASSETS.update(Bus=(600,319), School=(395,334), Girl1=(133,318), Boy2=(156,309),
+                 Sun=(176,176), Moon=(204,204), Bat=(174,85), Frog=(195,166), Basketball=(96,96), Boat2=(488,425))
 
 
 def flag(*actions):
@@ -48,16 +49,22 @@ def greeting(conversation=False):
 
 
 activities = [
-    dict(slug="drive-across-the-city", title="Cu mașina prin oraș", short="Mașina",
-         goal="Unde se va opri mașina după șase pătrățele?", skill="Steagul și distanța", official="Drive Across the City",
-         setup="Apasă pe căsuță, apoi pe +. Atinge desenul cu peisaj de sus, alege orașul și apasă bifa. Cu + din stânga adaugi mașina. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
-         steps=["Așază mașina în stânga străzii. Dacă ocupă prea mult loc, trage jos blocul mov Micșorează și atinge-l de câteva ori. Pornește grila. De la mijlocul mașinii, numără șase pătrățele spre dreapta.",
-                "Atinge poza mașinii din stânga. Trage jos steagul din grupa galbenă. Din grupa albastră ia săgeata spre dreapta și lipește-o de steag.",
-                "Atinge cifra de sub săgeată și scrie 6. Acum apasă steagul verde de sus."],
-         check="A oprit acolo unde ai arătat?",
-         puzzle="Pe drum te așteaptă un pasager. Stă chiar la jumătate. Ce cifră pui sub săgeată ca să oprești lângă el?",
-         answer="Numără până la trei. Câte pătrățele mai rămân până la șase? Pune 3 sub săgeată și încearcă.",
-         pages=[page("City",actor("masina","Car","Mașină",108,264,.26,flag(b("forward",6))))]),
+    dict(slug="drive-across-the-city", title="Cu autobuzul galben la școală", short="Autobuzul",
+         goal="Ana și Dan așteaptă pe trotuar. Tu conduci autobuzul școlar. Unde oprești ca să-i iei?",
+         skill="Oprirea în stație și urcarea copiilor", official="Drive Across the City",
+         setup="Apasă căsuța, apoi +. Alege cartierul de la butonul cu peisaj. Din + de sub personaje adaugă autobuzul galben, o fată, un băiat și școala. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
+         steps=["Pornește grila. Pune autobuzul în stânga, pe stradă. Dacă e prea mare, atinge blocul mov Micșorează.",
+                "Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația. Pune copiii unul lângă altul, cu două rânduri mai sus decât autobuzul. Așază școala la încă șase pătrățele spre dreapta, ca în poză.",
+                "Atinge poza autobuzului din stânga. Din grupa galbenă ia blocul cu steagul verde. Lipește de el săgeata albastră spre dreapta și scrie 4 sub ea.",
+                "Apasă steagul verde de sus. Unde s-a oprit autobuzul?"],
+         check="Ana și Dan ar trebui să fie chiar lângă autobuz.",
+         puzzle="Șoferul vede de departe stația. Fă-l să meargă întâi două pătrățele și apoi să ajungă lângă copii. Cât mai are de mers?",
+         answer="Mai are două pătrățele. Încearcă Dreapta 2 și încă un Dreapta 2. Pentru pasul următor poți păstra ambele săgeți sau folosi Dreapta 4.",
+         pages=[dict(background="Suburbs.svg", focus="autobuz", sprites=[
+             actor("scoala","School","Școala",348,150,.36),
+             actor("autobuz","Bus","Autobuzul",108,240,.22,flag(b("forward",4))),
+             actor("ana","Girl1","Ana",187,192,.20), actor("dan","Boy2","Dan",222,192,.20)])],
+         results={"puzzle":"Ana și Dan au coborât în fața școlii."}),
     dict(slug="run-a-race",title="Cine ajunge primul?",short="Cursa",skill="Viteza",official="Run a Race",
          goal="Cursa are șase pătrățele. Cum îl faci pe iepure să ajungă primul?",
          setup="Într-un proiect nou, alege parcul. Pornește grila și aliniază cățelul și iepurele la start, în stânga.",
@@ -148,7 +155,7 @@ LABELS = {"onflag":"Steag verde", "down":"Jos", "up":"Sus", "forward":"Dreapta",
           "hide":"Ascunde", "hop":"Sări", "playsnd":"Pop", "forever":"Repetă mereu", "gotopage":"Mergi la pagina",
           "onmessage":"Primește", "message":"Trimite", "say":"Spune", "setspeed":"Viteză"}
 LABELS.update(onclick="La atingere", wait="Așteaptă", show="Arată")
-VALUES = {"Orange":"portocaliu", "Blue":"albastru", "Green":"verde"}
+VALUES = {"Orange":"portocaliu", "Blue":"albastru", "Green":"verde", "Yellow":"galben"}
 
 
 def caption(cmd):
@@ -192,7 +199,8 @@ def program_figures(pages, saved_images, prefix=""):
                 filename = saved_images.setdefault((p,sprite["id"],label),filename)
                 strips.append(f'<figure class="strip" data-sprite="p{p}_{sprite["id"]}" data-strip="{n}"><img loading="lazy" src="{filename}" alt=""><figcaption>{escape(label)}</figcaption></figure>')
             page_number = f' · Pagina {p}' if len(pages) > 1 else ''
-            examples.append(f'<section class="actor"><h3>{sprite["name"]}{page_number}</h3>{"".join(strips)}</section>')
+            if strips:
+                examples.append(f'<section class="actor"><h3>{sprite["name"]}{page_number}</h3>{"".join(strips)}</section>')
     return "".join(examples)
 
 
@@ -205,6 +213,8 @@ def render_activity(i, a, missions):
         new_scenes = {number for number, _ in mission.actors}
         new_scenes.update(range(len(pages)-len(mission.pages)+1, len(pages)+1))
         layout = "".join(f'<figure class="scene setup"><img loading="lazy" data-page="{number}" src="{key}-scena-{number}.jpg" width="480" height="360" alt="Pozițiile de pornire pentru {escape(mission.title)}, pagina {number}"><figcaption>Așezarea personajelor · pagina {number}</figcaption></figure>' for number in sorted(new_scenes))
+        if key in a.get("results", {}):
+            layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
 <details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>
@@ -248,11 +258,11 @@ def render_menu():
 <ol class="cards">{cards}</ol>
 <details class="help schedule"><summary>Pentru profesor · Prima oră pe tablete (60 min)</summary>
 <p>Proiectează fișa. Copiii lucrează în ScratchJr pe tablete.</p>
-<ul><li><b>0–10 min.</b> Arată căsuța, proiectul nou și bifa. Fiecare copil deschide orașul și adaugă mașina.</li>
-<li><b>10–20 min.</b> Construiește pe proiector un bloc pe rând. Copiii pornesc mașina și arată unde s-a oprit.</li>
-<li><b>20–28 min.</b> Întreabă unde ar opri mașina la jumătatea drumului. Un copil poate arăta locul pe grilă, iar altul poate încerca cifra pe tabletă.</li>
-<li><b>28–40 min.</b> Construiți două stații cu o pauză pentru pasager.</li>
-<li><b>40–55 min.</b> Aduceți mașina în garaj. Copiii care termină mai repede pot adăuga o cursă la atingere, apoi linia expres.</li>
+<ul><li><b>0–10 min.</b> Așezați autobuzul galben, copiii și școala pe grilă.</li>
+<li><b>10–20 min.</b> Porniți autobuzul și verificați dacă oprește în stație.</li>
+<li><b>20–28 min.</b> Împărțiți drumul până la stație în două mișcări.</li>
+<li><b>28–40 min.</b> Programați urcarea Anei și a lui Dan.</li>
+<li><b>40–55 min.</b> Duceți copiii la școală și programați coborârea. Rezervele adaugă drumul înapoi și soneria.</li>
 <li><b>55–60 min.</b> Apăsați căsuța pentru salvare, regăsiți proiectul după miniatură și reporniți-l.</li></ul>
 <p>Dacă un bloc rămâne singur, apropie-l de capătul celuilalt până se îmbină. Dacă se mișcă alt personaj, atinge miniatura celui dorit în stânga. După o probă, săgeata de resetare de sus readuce personajele la locurile de plecare.</p></details>
 <p><a href="../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a></p>'''

@@ -28,13 +28,24 @@ async function verifyMission(page, lesson, variant) {
   const run=await perform(page,'#go'), end=run.at(-1);
   const tap=id=>perform(page,'#'+id);
   if(lesson===1) {
-    assert.ok(visits(run,'p1_masina',180,264));
-    assert.ok(visits(run,'p1_masina',252,264));
-    position(end,'p1_masina',n===0?252:108,264);
-    if(n>=2) {
-      const short=await tap('p1_masina');
-      assert.equal(Math.max(...short.map(f=>f.p1_masina[0])),n===2?180:252);
-      position(short.at(-1),'p1_masina',108,264);
+    position(end,'p1_autobuz',[204,348,108,108][n],240);
+    for(const [id,x] of [['p1_ana',187],['p1_dan',222]]) {
+      const boarding=run.findIndex(f=>f[id][2]===0);
+      assert.ok(boarding>0);
+      position(run[boarding],'p1_autobuz',204,240);
+      position(run[boarding],id,x,240,0);
+      if(n===0) position(end,id,x,240,0);
+      else {
+        const alighting=run.slice(boarding).find(f=>f[id][2]>0);
+        position(alighting,'p1_autobuz',348,240);
+        position(end,id,x+144,168,1);
+      }
+    }
+    if(n===3) {
+      const bell=await tap('p1_scoala');
+      position(bell.at(-1),'p1_ana',331,144,0);
+      position(bell.at(-1),'p1_dan',366,144,0);
+      position(bell.at(-1),'p1_autobuz',108,240);
     }
   }
   if(lesson===2) {

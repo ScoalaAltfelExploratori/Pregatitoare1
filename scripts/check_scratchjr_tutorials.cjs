@@ -97,7 +97,10 @@ async function observe(page, data, number) {
   const frames = await page.evaluate(()=>{window.tutorialRecording=false;return window.tutorialFrames;});
   const first=frames[0], last=frames.at(-1);
   const moved=(id,axis)=>last[id][axis]-first[id][axis];
-  if(number===1) assert.equal(moved('p1_masina',0),144);
+  if(number===1) {
+    assert.equal(moved('p1_autobuz',0),96);
+    for (const id of ['p1_ana','p1_dan']) assert.deepEqual(last[id],first[id]);
+  }
   if(number===2) {
     assert.ok(frames.some(f=>f.p1_iepure[0]-first.p1_iepure[0]===144 && f.p1_caine[0]-first.p1_caine[0]<144));
     assert.equal(moved('p1_caine',0),144);
@@ -138,11 +141,13 @@ async function run(browser, dir, variant) {
       }
     }
     const sheet = variant && new JSDOM(fs.readFileSync(path.join(directory,'index.html'),'utf8'));
+    const resultFile = sheet && sheet.window.document.querySelector(`[data-model="${variant}"] img[data-result]`)?.getAttribute('src');
     try { await capture(page,data.json,directory,variant,sheet && sheet.window.document); }
     finally { if(sheet) sheet.window.close(); }
     if(variant) {
       await startRecording(page,data.json);
       await verifyMission(page,number,variant);
+      if(resultFile) await page.locator('#stage').screenshot({path:path.join(directory,resultFile),quality:92});
     } else await observe(page,data.json,number);
     console.log('OK',dir,variant || '');
   } finally {await context.close();}
