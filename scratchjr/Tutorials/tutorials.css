@@ -25,3 +25,38 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 @media print{.bar,.skip,.turn{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
 
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media print {
+  @page { size:A4; margin:13mm 15mm 16mm }
+  body { background:white; font:12pt/1.35 Arial,sans-serif }
+  main,footer { max-width:none; padding:0 }
+  h1 { font-size:26pt; margin-bottom:5pt }
+  h2 { font-size:17pt } h3,.mission h3 { font-size:15pt }
+  h4,.bus-steps h4 { font-size:13pt }
+  h1,h2,h3,h4,summary,.mission p:has(+ .sizes) { break-after:avoid }
+  .lead { font-size:13pt; margin:4pt 0 10pt }
+  .skip,.turn,.bar,.jump,.schedule,a[download],.workshop>h2 { display:none }
+  .work { display:block }
+  .work h2 { margin-top:8pt }
+  .sizes { margin:4pt 0 7pt; padding:0; list-style:none; break-inside:avoid }
+  .sizes li { display:inline-block; padding:0 12pt 0 0; margin:0 0 3pt; font-size:11.5pt }
+  .sizes img { width:32pt; height:auto }
+  .scene,.setup { max-width:74mm; margin:5pt 0 }
+  .scene:has(img[src^="grila-"]) { max-width:100mm }
+  .scene figcaption,.strip figcaption { font-size:10pt }
+  .steps,.bus-steps { margin:5pt 0 }
+  .steps li { margin-bottom:5pt }
+  .check,.help,.challenge,.mission { padding:0; border:0; border-radius:0; margin:8pt 0; background:white }
+  .mission { border-top:1pt solid var(--line); padding-top:9pt; margin-top:12pt }
+  .mission-intro { break-inside:avoid }
+  .mission details { border:none }
+  .mission .target { margin:5pt 0 }
+  summary { display:block; font-size:11pt; min-height:0 }
+  details[open]>summary { margin:4pt 0 }
+  .strip { margin:3pt 0 6pt }
+  .strip img,.step-blocks { max-width:100%; max-height:40pt; width:auto }
+  .actor { padding:5pt 0; break-inside:auto }
+  .actor h3 { font-size:12pt; margin:0 }
+  .bus-steps li { padding:5pt 0 } .bus-steps .scene { max-width:54mm }
+  footer { margin-top:8pt; font-size:9pt }
+}

@@ -3,7 +3,7 @@ from html import escape
 from math import isclose
 
 
-def size_list(sprites, names=None, pictures="../../blocuri-marime"):
+def size_entries(sprites, names=None):
     groups = {}
     for sprite in sprites:
         # Stock gallery sprites start at 0.5. One block unit changes that by 0.05.
@@ -13,15 +13,21 @@ def size_list(sprites, names=None, pictures="../../blocuri-marime"):
             raise ValueError(f'{sprite["name"]}: gallery block cannot produce {scale}')
         label = (names or {}).get(sprite["id"], sprite["name"])
         groups.setdefault(steps, []).append(label)
-    items = []
     for steps, labels in groups.items():
         block = "Micșorează" if steps > 0 else "Mărește"
         instruction = f"{block} {abs(steps)}" if steps else "0 micșorări"
-        image = ""
+        filename = None
         if steps:
             file = "shrink" if steps > 0 else "grow"
-            image = f' <img src="{pictures}/{file}-{abs(steps)}.png" width="56" alt="" style="vertical-align:middle">'
-        items.append(f"<li>{escape(', '.join(labels))} — <b>{instruction}</b>{image}</li>")
+            filename = f"{file}-{abs(steps)}.png"
+        yield ", ".join(labels), instruction, filename
+
+
+def size_list(sprites, names=None, pictures="../../blocuri-marime"):
+    items = []
+    for label, instruction, filename in size_entries(sprites, names):
+        image = f' <img src="{pictures}/{filename}" width="56" alt="" style="vertical-align:middle">' if filename else ""
+        items.append(f"<li>{escape(label)} — <b>{instruction}</b>{image}</li>")
     return '<ul class="sizes">' + "".join(items) + "</ul>" if items else ""
 
 

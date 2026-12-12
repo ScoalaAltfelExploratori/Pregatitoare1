@@ -16,7 +16,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 from student_block_captures import block_examples
-from gallery_sizes import HOW_TO_SIZE, size_list
+from gallery_sizes import HOW_TO_SIZE, size_entries, size_list
 
 ROOT = Path(__file__).resolve().parent
 FONTS = Path("C:/Windows/Fonts")
@@ -65,30 +65,48 @@ def task_label(key, puzzle):
     return "Pasul " + key[1:]
 
 
+READY_SIZES = "Robotul și piesele au deja mărimea de lucru în scena de pornire, în biblioteca pentru tabletă și în imaginile PNG pentru browser."
+
+
+def new_characters(lesson):
+    n = lesson["number"]
+    if n > 4:
+        return {}
+    manifest = json.loads((ROOT / f"Lectia_{n:02}_ScratchJr" / (lesson["project"] + ".json")).read_bytes())
+    projects = {p["key"]: p["pages"] for p in manifest["projects"]}
+    seen = set()
+    sizes = {}
+    for step in lesson["steps"]:
+        key = step["key"]
+        sizes[key] = []
+        for number, scene in enumerate(projects[key], 1):
+            added = [actor for actor in scene["sprites"] if (number, actor["id"]) not in seen]
+            seen.update((number, actor["id"]) for actor in added)
+            if added:
+                sizes[key].append((number if len(projects[key]) > 1 else None, added))
+    return sizes
+
+
+def actor_names(n):
+    return {"a": "Iepurele A", "b": "Câinele B", "c": "Iepurele C"} if n == 1 else {}
+
+
 def html_page(lesson, title, filename, puzzle, examples):
     n = lesson["number"]
     num = f"{n:02}"
     models = "solutii_" + lesson["project"]
     sizes = {}
-    if n <= 4:
-        manifest = json.loads((ROOT / f"Lectia_{num}_ScratchJr" / (lesson["project"] + ".json")).read_bytes())
-        projects = {p["key"]: p["pages"] for p in manifest["projects"]}
-        seen = set()
-        names = {"a": "Iepurele A", "b": "Câinele B", "c": "Iepurele C"} if n == 1 else {}
-        for step in lesson["steps"]:
-            key = step["key"]
-            parts = []
-            for number, scene in enumerate(projects[key], 1):
-                added = [actor for actor in scene["sprites"] if (number, actor["id"]) not in seen]
-                seen.update((number, actor["id"]) for actor in added)
-                if added:
-                    if len(projects[key]) > 1:
-                        parts.append(f"<p>Pagina {number}, pentru personajele adăugate din galerie</p>")
-                    parts.append(size_list(added, names, "../../scratchjr/blocuri-marime"))
-            sizes[key] = "".join(parts)
+    for key, scenes in new_characters(lesson).items():
+        parts = []
+        for number, added in scenes:
+            if number:
+                parts.append(f"<p>Pagina {number}, pentru personajele adăugate din galerie</p>")
+            parts.append(size_list(added, actor_names(n), "../../scratchjr/blocuri-marime"))
+        sizes[key] = "".join(parts)
+    if sizes:
         sizing = f"<p>{HOW_TO_SIZE}</p>" + sizes.pop("m1") + "<p>În scena de pornire descărcată, personajele sunt deja la mărimea potrivită.</p>"
     else:
-        sizing = "<p><b>La pregătire: 0 micșorări.</b> Robotul și piesele au deja mărimea de lucru în scena de pornire, în biblioteca pentru tabletă și în imaginile PNG pentru browser.</p>"
+        sizing = f"<p><b>La pregătire: 0 micșorări.</b> {READY_SIZES}</p>"
     tasks = []
     for step in lesson["steps"]:
         key = step["key"]
@@ -124,36 +142,68 @@ def paragraph(c, text, x, top, width, size=13, bold=False, color=INK):
     return top + height
 
 
+def front_sections(lesson):
+    base = [s for s in lesson["steps"] if s["key"].startswith("m")]
+    extra = [s for s in lesson["steps"] if not s["key"].startswith("m")]
+    return [base[:1], base[1:], extra] if lesson["number"] == 3 else [base, extra]
+
+
 def front_pages(folder, lesson, title, puzzle):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=A4, invariant=True)
     margin = 36
     width = W - margin * 2
-    for page in [1, 2]:
+    sizes = new_characters(lesson)
+    def draw_sizes(top, key):
+        for scene, added in sizes.get(key, []):
+            if scene:
+                top = paragraph(c, f"Pagina {scene} din ScratchJr", margin, top, width, 11, True, GREEN) + 2
+            entries = list(size_entries(added, actor_names(lesson["number"])))
+            column = width / len(entries)
+            bottom = top
+            for i, (name, instruction, image) in enumerate(entries):
+                x = margin + i * column
+                if image:
+                    c.drawImage(str(ROOT.parent / "scratchjr/blocuri-marime" / image),
+                                x, H-top-38, 38, 38, preserveAspectRatio=True, mask="auto")
+                label = paragraph(c, name, x+43, top+2, column-48, 12, True)
+                bottom = max(bottom, paragraph(c, instruction, x+43, label, column-48, 11))
+            top = max(bottom, top+38) + 5
+        return top
+    sections = front_sections(lesson)
+    for page, steps in enumerate(sections, 1):
         y = paragraph(c, f'ScratchJr   /   Lecția {lesson["number"]}', margin, 28, width, 11, True, GREEN) + 10
         if page == 1:
             y = paragraph(c, title, margin, y, width, 23, True) + 13
             path = folder / lesson["image"]
             with Image.open(path) as im:
                 iw, ih = im.size
-            scale = min(175 / iw, 112 / ih)
+            scale = min(155 / iw, 83 / ih)
             c.drawImage(str(path), W-margin-iw*scale, H-y-ih*scale, iw*scale, ih*scale)
             y = max(y + ih*scale, paragraph(c, lesson["story"], margin, y, width-189, 14)) + 12
             y = paragraph(c, "Pregătește scena", margin, y, width, 16, True, GREEN) + 3
-            y = paragraph(c, lesson["setup"], margin, y, width) + 13
-        else:
+            y = paragraph(c, lesson["setup"], margin, y, width) + 5
+            if sizes:
+                y = paragraph(c, HOW_TO_SIZE, margin, y, width, 12) + 4
+                y = draw_sizes(y, "m1")
+                y = paragraph(c, "În scena de pornire descărcată, personajele sunt deja la mărimea potrivită.", margin, y, width, 11) + 8
+            else:
+                y = paragraph(c, "La pregătire: 0 micșorări. " + READY_SIZES, margin, y, width, 12) + 8
+        elif page == len(sections):
             heading = "Continuă povestea" if any(s["key"] == "creatie" for s in lesson["steps"]) else "Mai ai timp?"
             y = paragraph(c, heading, margin, y, width, 24, True) + 12
-        for step in lesson["steps"]:
+        else:
+            y = paragraph(c, "De la stație la plajă", margin, y, width, 24, True) + 12
+        for step in steps:
             key = step["key"]
-            if key.startswith("m") != (page == 1):
-                continue
             label = task_label(key, puzzle)
             y = paragraph(c, f'{label} · {step["title"]}', margin, y, width, 16, True) + 3
             y = paragraph(c, step["action"], margin, y, width) + 3
+            if key != "m1":
+                y = draw_sizes(y, key)
             y = paragraph(c, step["check"], margin, y, width, 13, False, GREEN) + 4
             y = paragraph(c, f'Vezi blocurile la pagina {step["page"]}.', margin, y, width, 10, True, GREEN) + 14
-        if page == 2:
+        if page == len(sections):
             y = paragraph(c, "Întoarce-te în galerie cu butonul în formă de casă ca să-ți păstrezi proiectul.", margin, y+5, width)
         assert y < H-32, (title, page, y)
         paragraph(c, str(page), W-48, H-27, 24, 9)
@@ -202,15 +252,17 @@ def build_pdf(folder, n, lesson, title, puzzle, first, filename):
     steps = lesson["steps"]
     with pdf.open(folder / f"Ghid_profesor_Lectia_{n:02}.pdf") as source, front_pages(folder, lesson, title, puzzle) as dest:
         last = len(source) - (1 if n in (9,10) else 0)
+        front_count = len(dest)
         dest.insert_pdf(source, from_page=first-1, to_page=last-1)
-        for i in range(2, len(dest)):
+        for i in range(front_count, len(dest)):
             clean_reference(dest[i], i+1, n)
-        for step in steps:
-            sheet = dest[0 if step["key"].startswith("m") else 1]
-            matches = sheet.search_for(f'Vezi blocurile la pagina {step["page"]}.')
-            assert len(matches) == 1, step["title"]
-            sheet.insert_link({"kind": pdf.LINK_GOTO, "from": matches[0], "page": step["page"]-1})
-        dest.set_toc([[1, title, 1], [1, "Alte provocări", 2],
+        for index, section in enumerate(front_sections(lesson)):
+            sheet = dest[index]
+            for step in section:
+                matches = sheet.search_for(f'Vezi blocurile la pagina {step["page"]}.')
+                assert len(matches) == 1, step["title"]
+                sheet.insert_link({"kind": pdf.LINK_GOTO, "from": matches[0], "page": step["page"]-1})
+        dest.set_toc([[1, title, 1], [1, "Alte provocări", front_count],
                       *[[1, s["title"], s["page"]] for s in steps]])
         dest.set_metadata({"title": title + " · Fișa ta ScratchJr", "author": "Școala altfel"})
         dest.subset_fonts()
@@ -231,7 +283,7 @@ def build(web_only=False):
         steps = lesson["steps"]
         first = steps[0]["source_page"]
         for step in steps:
-            step["page"] = 3 + step["source_page"] - first
+            step["page"] = len(front_sections(lesson)) + 1 + step["source_page"] - first
         title = plan["title"]
         if not web_only:
             build_pdf(folder, n, lesson, title, puzzle, first, filename)

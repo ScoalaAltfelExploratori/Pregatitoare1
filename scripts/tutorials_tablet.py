@@ -277,6 +277,7 @@ def build_taxi():
     body = f'''
 <div class="kicker">Lecția 0 · Pe tabletă · 60 de minute</div><h1>{TAXI_TITLE}</h1>
 <p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu. În primele patru exerciții o duci doar pe Mara.</p>
+<p class="jump"><a href="Fisa_tutorial_00.pdf">Fișa pentru tabletă · PDF</a></p>
 <div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
 <li>{HOW_TO_SIZE}{size_list(first["sprites"])}</li>
@@ -406,7 +407,7 @@ def render_activity(i, a, missions):
     jump = '<a href="#atelier">Urcarea</a> · <a href="#puzzle">Coborârea</a>' if a["slug"] == "drive-across-the-city" else '<a href="#atelier">Atelier și puzzle</a>'
     body = f'''
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
-<p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a></p>
+<p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa pentru tabletă · PDF</a></p>
 
 <div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p>{size_list([actor for scene in a["pages"] for actor in scene["sprites"]])}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
 <div class="check"><p>{a["check"]}</p></div>
