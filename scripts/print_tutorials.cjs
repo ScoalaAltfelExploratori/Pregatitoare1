@@ -20,10 +20,9 @@ async function build() {
           intro.className = 'mission-intro';
           const heading = mission.querySelector('h3');
           const action = heading.nextElementSibling;
-          const sizes = action.nextElementSibling;
           heading.before(intro);
           intro.append(heading, action);
-          if (sizes?.matches('.sizes')) intro.append(sizes);
+          while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
         document.querySelectorAll('a[href]:not(footer a)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';

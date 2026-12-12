@@ -337,6 +337,32 @@ async function run(browser, dir, variant, gridOnly=false) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if(process.argv.includes('--check-positions')) {
+      for (const [dir,file] of [['00-cu-taxiul','puzzle.sjr'],['01-drive-across-the-city','solutie.sjr']]) {
+        const folder = path.join(root,dir);
+        const sheet = new JSDOM(fs.readFileSync(path.join(folder,'index.html'),'utf8'));
+        const project = JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(folder,file)))['project/data.json']));
+        const page = await browser.newPage({viewport:{width:1280,height:800}});
+        try {
+          await openProject(page,path.join(folder,file),project.name);
+          const scene = project.json.page1;
+          for (const [i,id] of scene.sprites.entries()) {
+            const name = scene[id].name;
+            const entry = [...sheet.window.document.querySelectorAll('.sizes li')].find(li=>li.firstChild.textContent===name+' — ');
+            const expected = entry.querySelector('.grid-position').textContent;
+            await page.locator('.spritethumb').nth(i).click({position:{x:24,y:24}});
+            await page.locator('#grid').click();
+            await page.waitForFunction(value => {
+              const label = id => document.querySelector(id).textContent.trim();
+              return 'coloana '+label('#xcursor')+', rândul '+label('#ycursor') === value;
+            },expected,{timeout:5000});
+            console.log(name,expected);
+            await page.locator('#grid').click();
+          }
+        } finally {sheet.window.close(); await page.close();}
+      }
+      return;
+    }
     if(process.argv.includes('--course-scenes')) {
       await captureCourseScenes(browser);
       return;

@@ -29,6 +29,9 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
           seen.add(id);
           const entry = entries.find(li => li.textContent.split(' — ')[0].split(', ').includes(sprite.name));
           assert.ok(entry, stage + ': ' + sprite.name);
+          const col = Math.round((sprite.homex + 12) / 24);
+          const row = 15 - Math.round((sprite.homey - 12) / 24);
+          assert.equal(entry.querySelector('.grid-position').textContent, `coloana ${col}, rândul ${row}`);
           const steps = Math.round((0.5 - sprite.scale) * 20);
           assert.equal((10 - steps) / 20, sprite.scale);
           const instruction = steps === 0 ? '0 micșorări' :
@@ -41,6 +44,43 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
           }
         }
       }
+    }
+    dom.window.close();
+  });
+}
+
+const materials = path.resolve(root, '../../materiale');
+const lessons = JSON.parse(fs.readFileSync(path.join(materials, 'fise_elev.json'), 'utf8'));
+for (const lesson of lessons) {
+  test('course lesson ' + lesson.number + ' gives the saved grid cell for new and repositioned sprites', () => {
+    const dir = path.join(materials, 'Lectia_' + String(lesson.number).padStart(2, '0') + '_ScratchJr');
+    const dom = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
+    const previous = new Map();
+    for (const step of lesson.steps) {
+      const file = path.join(dir, 'solutii_' + lesson.project, step.key + '.sjr');
+      const data = JSON.parse(strFromU8(unzipSync(fs.readFileSync(file))['project/data.json'])).json;
+      const scope = step.key === 'm1' ? '.sheet-steps > .sizes' : '#' + step.key + ' .sizes';
+      const entries = [...dom.window.document.querySelectorAll(scope + ' li')].map(li => [
+        li.firstChild.textContent.replace(/ — $/, ''), li.querySelector('.grid-position').textContent
+      ]);
+      const expected = [];
+      for (const [index,pid] of data.pages.entries()) {
+        const scene = data[pid];
+        for (const id of scene.sprites) {
+          const sprite = scene[id];
+          if (sprite.type !== 'sprite') continue;
+          const page = lesson.number === 6 && ['m2','m3'].includes(step.key) ? 2 : index+1;
+          const key = [page, scene.md5, id.replace(/^p\d+_/, '')].join('/');
+          const col = Math.round((sprite.homex+12)/24);
+          const row = 15-Math.round((sprite.homey-12)/24);
+          const position = `coloana ${col}, rândul ${row}`;
+          if (previous.get(key) === position) continue;
+          previous.set(key,position);
+          const names = lesson.number === 1 ? {A:'Iepurele A',B:'Câinele B',C:'Iepurele C'} : {};
+          expected.push([names[sprite.name] || sprite.name,position]);
+        }
+      }
+      assert.deepEqual(entries.sort(),expected.sort(),step.key);
     }
     dom.window.close();
   });

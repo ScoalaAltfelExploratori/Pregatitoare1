@@ -7,7 +7,7 @@ from tutorial_missions import build_sequence, mission_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "materiale"))
-from gallery_sizes import HOW_TO_SIZE, size_list
+from gallery_sizes import GRID_GUIDE, HOW_TO_SIZE, size_list
 
 OUT = ROOT / "scratchjr" / "Tutorials"
 spec = importlib.util.spec_from_file_location("scratchjr_export", ROOT / "materiale/Lectia_00_ScratchJr/build_pack.py")
@@ -57,8 +57,7 @@ activities = [
          goal="Ana și Dan așteaptă pe trotuar. Tu conduci autobuzul școlar. Unde oprești ca să-i iei?",
          skill="Oprirea în stație și urcarea copiilor", official="Drive Across the City",
          setup="Apasă căsuța, apoi +. Alege cartierul de la butonul cu peisaj. Din + de sub personaje adaugă autobuzul galben, o fată, un băiat și școala. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
-         steps=["Pornește grila. Pune autobuzul în stânga, pe stradă.",
-                "Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația. Pune copiii unul lângă altul, cu două rânduri mai sus decât autobuzul. Așază școala la încă șase pătrățele spre dreapta, ca în poză.",
+         steps=["Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația, între Ana și Dan.",
                 "Atinge poza autobuzului. Folosește aceleași două blocuri ca la taxi: steagul verde și săgeata spre dreapta. De data asta, scrie 4 sub săgeată.",
                 "Apasă steagul verde de sus. Unde s-a oprit autobuzul?"],
          check="Ana și Dan ar trebui să fie chiar lângă autobuz.",
@@ -280,8 +279,8 @@ def build_taxi():
 <p class="jump"><a href="Fisa_tutorial_00.pdf">Fișa pentru tabletă · PDF</a></p>
 <div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
-<li>{HOW_TO_SIZE}{size_list(first["sprites"])}</li>
-<li>Pornește grila. Citește coloana jos și rândul în stânga. Potrivește mijlocul fiecărui personaj în pătrățelul din poză.</li>
+<li>{HOW_TO_SIZE}</li>
+<li>{GRID_GUIDE}{size_list(first["sprites"])}</li>
 </ol></div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă", "Taxi: coloana 3, rândul 7. Mara: coloana 7, rândul 9. Atinge poza ca s-o mărești.")}</div>
 <div class="work"><div><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
 <li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>5</b>.</li>
@@ -370,6 +369,11 @@ def bus_walkthrough(key, pages):
     return trial + '<ol class="bus-steps">' + ''.join(items) + '</ol>'
 
 
+def scene_sizes(number, sprites, count):
+    heading = f"<h4>Pagina {number} din ScratchJr</h4>" if count > 1 else ""
+    return heading + size_list(sprites)
+
+
 def render_activity(i, a, missions):
     saved_images = {}
     examples = program_figures(a["pages"], saved_images)
@@ -382,15 +386,19 @@ def render_activity(i, a, missions):
         if key in a.get("results", {}):
             layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
         instructions = ""
-        added = [actor for _, actor in mission.actors]
-        added.extend(actor for scene in mission.pages for actor in scene["sprites"])
+        added_by_page = {}
+        for number, actor in mission.actors:
+            added_by_page.setdefault(number, []).append(actor)
+        for number in range(len(pages)-len(mission.pages)+1, len(pages)+1):
+            added_by_page[number] = pages[number-1]["sprites"]
+        added = "".join(scene_sizes(number, actors, len(pages)) for number, actors in added_by_page.items())
         hint = f'<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>'
         if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
             instructions = bus_walkthrough(key, pages)
             hint = ""
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
-{size_list(added)}{hint}{instructions}
+{added}{hint}{instructions}
 <p class="target">{escape(mission.check)}</p>
 <details data-model="{key}"><summary>Arată-mi blocurile</summary>{layout}{blocks}
 <a href="{key}.sjr" download>Descarcă soluția (.sjr)</a></details></article>''')
@@ -409,7 +417,7 @@ def render_activity(i, a, missions):
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
 <p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa pentru tabletă · PDF</a></p>
 
-<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p>{size_list([actor for scene in a["pages"] for actor in scene["sprites"]])}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
+<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"])) for number, scene in enumerate(a["pages"], 1))}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
 <div class="check"><p>{a["check"]}</p></div>
 <details class="help"><summary>Arată-mi blocurile</summary>{examples}
 <a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
