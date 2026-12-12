@@ -26,15 +26,15 @@ def page(title, first=4, second=6, obstacle=False, complete=True, third=False):
         ball[0]['actions'].append(b('message', 'Orange'))
         ball.append(s('onmessage', *deepcopy(path), *([b('forward',3)] if third else []), b('message', 'Green' if third else 'Blue'), color='Orange'))
         dog = [s('onmessage', *deepcopy(path), color='Orange')]
-    actors = [n.actor('a', 'Rabbit', 96, 264, *a, scale=.28, name='A'),
+    actors = [n.actor('a', 'Rabbit', 96, 264, *a, scale=.30, name='A'),
               n.actor('b', 'Dog', bx, 264, *dog, scale=.25, name='B')]
     if third:
         actors.append(n.actor('c', 'Rabbit', bx+(second+3)*24, 264,
-                      s('onmessage', b('forward', 2), color='Green'), scale=.28, name='C'))
+                      s('onmessage', b('forward', 2), color='Green'), scale=.30, name='C'))
         ball.append(s('onmessage', b('forward', 2), b('message', 'Blue'), color='Green'))
     if obstacle:
-        actors.append(n.actor('gard', 'Fence', 336, 264, scale=.27, name='Gard'))
-    actors.append(n.actor('minge', 'Ball', 120, 240, *ball, scale=.22, name='Minge'))
+        actors.append(n.actor('gard', 'Fence', 336, 264, scale=.25, name='Gard'))
+    actors.append(n.actor('minge', 'Ball', 120, 240, *ball, scale=.30, name='Minge'))
     return {'background':'Park.svg', 'focus':'a', 'sprites':actors,
             'texts':[n.label(title,240,25,22),n.label('START',96,318,16),n.label('SOSIRE',408,318,16)]}
 
@@ -53,7 +53,7 @@ def make_pages():
     return dict(m1=m1,m2=m2,m3=m3,creatie=own,r1=r1,r2=r2)
 
 def export(key, pages, title):
-    record=n.export({'name':title,'short':'Ștafeta','path':key+'.sjr','pages':pages})
+    record=n.export({'name':title,'short':'Ștafeta','path':key+'.sjr','pages':pages}, gallery_defaults=True)
     path=n.ROOT/record['path']
     with zipfile.ZipFile(path) as z: entries={x:z.read(x) for x in z.namelist()}
     data=json.loads(entries['project/data.json'])

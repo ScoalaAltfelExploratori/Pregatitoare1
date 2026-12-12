@@ -24,7 +24,7 @@ Sunt machete dintr-o poveste; rotația în planul ecranului este o animație, nu
 ## Pregătirea scenei - 0-8 minute
 
 1. Un proiect nou. Alege **Empty Room** (camera cu fereastră și covor), **Earth** (Pământul), **Planet** (planeta cu inele) și **Father** (adultul cu tricou verde). Elimină pisica inițială dacă nu o folosești.
-2. Redenumește personajele Pământ, Planetă și Paznic. Micșorează-le aproximativ ca în captura de la pagina 2: Pământul are lățimea a 3-4 pătrățele, planeta 4-5, paznicul înălțimea a 4-5. Mărimea exactă nu schimbă soluția.
+2. Redenumește personajele Pământ, Planetă și Paznic. Din galerie, folosește Micșorează 2 pentru Pământ, 4 pentru planeta cu inele și 5 pentru paznic.
 3. Activează grila. Repere: Pământ (7, 9), Planetă (15, 9), Paznic (3, 4): primul număr este cel evidențiat jos, al doilea în stânga. Poziționează prin tragere înainte să programezi.
 4. Paznicul merge pe linia de jos. Până sub planetă sunt **12 spații**; până sub Pământ, **4**. Aceste distanțe, nu precizia la pixel, contează. Toți au viteza normală.
 5. Titlul și INTRARE sunt texte opționale, adăugate cu unealta ABC. Nu se programează și nu sunt butoane.

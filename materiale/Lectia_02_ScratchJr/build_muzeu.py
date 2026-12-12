@@ -55,14 +55,14 @@ def make_pages():
                      s('onmessage', b('forward', 8), b('wait', 10), b('back', 12),
                        b('message', 'Green'), color='Blue')]
         pages[key] = {'background': 'EmptyRoom.svg', 'focus': 'earth',
-            'sprites': [n.actor('earth', 'Earth', 144, 144, *earth, scale=.38, name='Pământ'),
-                        n.actor('planet', 'Planet', 336, 144, *planet, scale=.28, name='Planetă'),
+            'sprites': [n.actor('earth', 'Earth', 144, 144, *earth, scale=.40, name='Pământ'),
+                        n.actor('planet', 'Planet', 336, 144, *planet, scale=.30, name='Planetă'),
                         n.actor('guard', 'Father', 48, 264, *guard, scale=.25, name='Paznic')],
             'texts': [n.label(title, 240, 25, 20), n.label('INTRARE', 58, 334, 13)]}
     return pages
 
 def export(key, pages, title):
-    record = n.export({'name': title, 'short': 'Muzeul', 'path': key+'.sjr', 'pages': pages})
+    record = n.export({'name': title, 'short': 'Muzeul', 'path': key+'.sjr', 'pages': pages}, gallery_defaults=True)
     path = n.ROOT / record['path']
     with zipfile.ZipFile(path) as z:
         entries = {name: z.read(name) for name in z.namelist()}

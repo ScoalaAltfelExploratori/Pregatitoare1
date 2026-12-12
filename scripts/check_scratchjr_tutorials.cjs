@@ -41,6 +41,7 @@ async function capture(page, data, directory, variant, sheet) {
     await page.locator('#'+scene.sprites[0]).waitFor();
     const sceneFile = variant ? sheet.querySelector(`[data-model="${variant}"] img[data-page="${index+1}"]`)?.getAttribute('src') : `scena-${index+1}.jpg`;
     if(sceneFile) await page.locator('#stage').screenshot({path:path.join(directory,sceneFile),quality:92});
+    if(process.argv.includes('--scenes-only')) continue;
     for (const [i, id] of scene.sprites.entries()) {
       await page.locator('.spritethumb').nth(i).click();
       const all = page.locator('#'+id+'_scripts > div');
@@ -123,10 +124,92 @@ async function observe(page, data, number) {
 
 async function openProject(page, file, name) {
   await page.goto(process.env.SCRATCHJR_HOME || 'https://richiesamlie.github.io/ScratchJr-Desktop-Reborn/app/home.html');
-  const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.getByText('Open',{exact:true}).click()]);
-  await chooser.setFiles(file);
+  const input=page.locator('#open-project-file-input');
+  await page.locator('#openproject').click();
+  try { await input.waitFor({state:'attached',timeout:1500}); }
+  catch { await page.locator('#openproject').click(); }
+  await input.setInputFiles(file);
   await page.locator('h4').filter({hasText:name}).click();
   await page.locator('#go.on').waitFor();
+}
+
+// Exercise the loose block a child would tap, starting at the stock gallery size.
+async function checkGallerySizes(browser) {
+  const examples = new Map();
+  const archives = [];
+  for (const dir of fs.readdirSync(root).filter(name=>/^\d\d-/.test(name))) {
+    const folder = path.join(root,dir);
+    for (const file of fs.readdirSync(folder).filter(name=>name.endsWith('.sjr'))) archives.push(path.join(folder,file));
+  }
+  for (const [i,slug] of ['stafeta','muzeu','autobuz','spectacol'].entries()) {
+    const folder = path.join(root,'../../materiale',`Lectia_0${i+1}_ScratchJr`, 'solutii_'+slug);
+    for (const file of fs.readdirSync(folder).filter(name=>name.endsWith('.sjr'))) archives.push(path.join(folder,file));
+  }
+  for (const file of archives) {
+    const project = JSON.parse(strFromU8(unzipSync(fs.readFileSync(file))['project/data.json'])).json;
+    for (const pid of project.pages) for (const id of project[pid].sprites) {
+      const sprite = project[pid][id];
+      if (sprite.type==='sprite') examples.set(sprite.md5+' '+sprite.scale,sprite);
+    }
+  }
+  const pictureDir = path.resolve(root,'../blocuri-marime');
+  fs.mkdirSync(pictureDir,{recursive:true});
+  const galleryPage=await browser.newPage({viewport:{width:1280,height:800}});
+  try {
+    const taxi=path.join(root,'00-cu-taxiul/solutie.sjr');
+    const title=JSON.parse(strFromU8(unzipSync(fs.readFileSync(taxi))['project/data.json'])).name;
+    await openProject(galleryPage,taxi,title);
+    await galleryPage.locator('.addsprite').click({position:{x:30,y:20}});
+    for (const asset of new Set([...examples.values()].map(s=>s.md5))) {
+      const thumb=galleryPage.locator(`#libframe .assetbox[id="${asset}"]`);
+      assert.equal(await thumb.evaluate(el=>el.scale),0.5,asset);
+    }
+  } finally {await galleryPage.close();}
+  const pictures = new Set();
+  for (const [key, sprite] of examples) {
+    const steps = Math.round((0.5-sprite.scale)*20);
+    if (!steps) {assert.equal(sprite.scale,0.5); continue;}
+    const cmd = steps>0 ? 'shrink':'grow';
+    const number = Math.abs(steps);
+    const archive = unzipSync(fs.readFileSync(path.join(root,'00-cu-taxiul/solutie.sjr')));
+    const data = JSON.parse(strFromU8(archive['project/data.json']));
+    const scene=data.json.page1;
+    for (const id of scene.sprites) delete scene[id];
+    scene.sprites=['sample']; scene.layers=['sample']; scene.lastSprite='sample';
+    const strip=[[cmd,number,50,45]];
+    scene.sample={...sprite,id:'sample',shown:true,homeshown:true,scale:0.5,homescale:0.5,defaultScale:0.5,
+      xcoor:240,homex:240,ycoor:180,homey:180,scripts:[strip]};
+    data.name='Probă '+key;
+    archive['project/data.json']=strToU8(JSON.stringify(data));
+    const context=await browser.newContext({viewport:{width:1280,height:800}});
+    try {
+      const page=await context.newPage();
+      await openProject(page,{name:'proba.sjr',mimeType:'application/octet-stream',buffer:Buffer.from(zipSync(archive))},data.name);
+      const block=page.locator('#sample_scripts > div').first();
+      const file=cmd+'-'+number+'.png';
+      if (!pictures.has(file)) {
+        await captureStrip(page,block,strip,pictureDir,file);
+        pictures.add(file);
+      }
+      const scale=()=>page.locator('#sample').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a);
+      assert.equal(await scale(),0.5,key);
+      await block.click({position:{x:22,y:20}});
+      await page.waitForFunction(target=>Math.abs(new DOMMatrix(getComputedStyle(document.getElementById('sample')).transform).a-target)<0.00001,sprite.scale,{timeout:5000});
+      await page.waitForFunction(()=>document.querySelector('#go.on'));
+      const box=await block.boundingBox();
+      const palette=await page.locator('#palette').boundingBox();
+      await page.mouse.move(box.x+22,box.y+20); await page.mouse.down();
+      await page.mouse.move(palette.x+palette.width/2,palette.y+palette.height/2,{steps:15});
+      await page.mouse.up();
+      await block.waitFor({state:'hidden',timeout:3000});
+      await page.locator('#flip').click();
+      await page.locator('h4').filter({hasText:data.name}).click();
+      await page.locator('#go.on').waitFor();
+      assert.equal(await page.locator('#sample_scripts .numfield').count(),0,key);
+      assert.equal(await scale(),sprite.scale,key);
+      console.log('OK',key,cmd,number);
+    } finally {await context.close();}
+  }
 }
 
 async function captureBusSteps(browser, directory) {
@@ -162,7 +245,7 @@ async function captureBusSteps(browser, directory) {
         const offset = scene[actor].scripts.slice(0,idx).reduce((n,s)=>n+s.length,0);
         const stripElements = page.locator(`#${actor}_scripts > div:nth-child(n+${offset+1}):nth-child(-n+${offset+blocks.length})`);
         assert.equal(await stripElements.count(),blocks.length);
-        await captureStrip(page,stripElements,blocks,directory,step.querySelector('.step-blocks').getAttribute('src'));
+        if(!process.argv.includes('--scenes-only')) await captureStrip(page,stripElements,blocks,directory,step.querySelector('.step-blocks').getAttribute('src'));
         await startRecording(page,draft.json);
         await page.locator('#go').click();
         await page.waitForFunction(()=>window.tutorialFrames.some(f=>f.running) && document.querySelector('#go.on'));
@@ -174,6 +257,40 @@ async function captureBusSteps(browser, directory) {
     }
     for (const id of scene.sprites) assert.deepEqual(scene[id].scripts,original.json.page1[id].scripts);
   } finally {dom.window.close();}
+}
+
+async function captureCourseScenes(browser) {
+  const lessons = [
+    ['stafeta','m1','m1-final.jpg'], ['muzeu','start','start.jpg'],
+    ['autobuz','m3','m3_final.jpg'], ['spectacol','m3','m3_dir.jpg']
+  ];
+  for (const [index,[slug,key,photo]] of lessons.entries()) {
+    const folder=path.resolve(root,'../../materiale',`Lectia_0${index+1}_ScratchJr`);
+    const file=path.join(folder,'solutii_'+slug,key+'.sjr');
+    const data=JSON.parse(strFromU8(unzipSync(fs.readFileSync(file))['project/data.json']));
+    const context=await browser.newContext({viewport:{width:1280,height:800}});
+    try {
+      const page=await context.newPage();
+      await openProject(page,file,data.name);
+      await page.locator('#backdrop.in').waitFor({state:'hidden'});
+      if (index===0) {
+        await page.locator('#go').click();
+        await page.locator('#go.off').waitFor();
+        await page.locator('#go.on').waitFor();
+      } else if (index===2) {
+        await page.locator('#p1_bus').click();
+        await page.locator('#p2_bus:visible').waitFor();
+        await page.waitForFunction(()=>getComputedStyle(document.getElementById('p2_mara')).opacity==='1' && document.querySelector('#go.on'));
+      } else if (index===3) {
+        const scene=data.json.page1;
+        await page.locator('.spritethumb').nth(scene.sprites.indexOf('p1_dir')).click();
+      }
+      const destination=path.join(folder,'capturi_'+slug,photo);
+      if (index===0) await page.locator('#stage').screenshot({path:destination,quality:92});
+      else await page.screenshot({path:destination,quality:92});
+      console.log('OK',photo);
+    } finally {await context.close();}
+  }
 }
 
 async function run(browser, dir, variant, gridOnly=false) {
@@ -198,7 +315,7 @@ async function run(browser, dir, variant, gridOnly=false) {
       await page.screenshot({path:path.join(directory,gridFile),clip:{x:x-cell-6,y:y-2,width:width+cell+10,height:height+cell+8}});
       return;
     }
-    if(!variant && number===1) {
+    if(!variant && number===1 && !process.argv.includes('--scenes-only')) {
       for (const [file,selector] of Object.entries({setbkg:'#setbkg',personaj:'.addsprite',grid:'#grid',go:'#go'})) {
         await page.locator(selector).screenshot({path:path.join(directory,`buton-${file}.png`)});
       }
@@ -220,6 +337,14 @@ async function run(browser, dir, variant, gridOnly=false) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if(process.argv.includes('--course-scenes')) {
+      await captureCourseScenes(browser);
+      return;
+    }
+    if(process.argv.includes('--gallery-sizes')) {
+      await checkGallerySizes(browser);
+      return;
+    }
     if(process.argv.includes('--taxi-grids')) {
       for (const variant of [null,'puzzle']) await run(browser,'00-cu-taxiul',variant,true);
       return;
@@ -235,7 +360,7 @@ async function run(browser, dir, variant, gridOnly=false) {
     const requested=taxiStages.filter(key=>process.argv.includes(key));
     for (const dir of dirs) {
       const available=dir.startsWith('00-') ? taxiStages : stages;
-      const variants=requested.length ? requested.filter(key=>available.includes(key)) : (process.argv.includes('--extras') ? available : [null]);
+      const variants=requested.length ? requested.filter(key=>available.includes(key)) : (process.argv.includes('--all-stages') ? [null,...available] : process.argv.includes('--extras') ? available : [null]);
       for (const variant of variants) {
         try { await run(browser,dir,variant); }
         catch (error) { console.error(dir,variant,error); process.exitCode=1; }

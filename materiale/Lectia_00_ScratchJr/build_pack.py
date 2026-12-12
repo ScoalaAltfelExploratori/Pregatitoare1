@@ -23,7 +23,7 @@ def encode(cmds,x=113,y=60):
         else:result.append([c['block'],c['value'],x,y]);x+=65
     return result
 
-def export(entry):
+def export(entry, *, gallery_defaults=False):
     thumb_image=Image.new('RGB',(160,120),'#e6f3e9');draw=ImageDraw.Draw(thumb_image)
     font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',26)
     draw.text((80,28),entry.get('thumbnail_title','LECTIA 0'),font=font,fill='#173e3a',anchor='mt')
@@ -40,7 +40,7 @@ def export(entry):
                 left,row=sc.get('position',(40,20+95*i));trigger=sc['trigger']
                 programs.append([[trigger['block'],trigger['value'],left,row]]+encode(sc['actions'],x=left+73,y=row))
             page[prefix+s['id']]={'shown':shown,'type':'sprite','md5':s['asset'],'id':prefix+s['id'],'flip':False,'name':s['name'],
-                'angle':0,'scale':scale,'speed':2,'defaultScale':scale,'sounds':['pop.mp3'],'xcoor':x,'ycoor':y,
+                'angle':0,'scale':scale,'speed':2,'defaultScale':.5 if gallery_defaults else scale,'sounds':['pop.mp3'],'xcoor':x,'ycoor':y,
                 'cx':w/2,'cy':h/2,'w':w,'h':h,'homex':x,'homey':y,'homescale':scale,'homeshown':shown,'homeflip':False,'scripts':programs}
         for i,t in enumerate(spec.get('texts',[])):
             key=prefix+'Text'+str(i+1);x,y=t['position'];size=t['size']

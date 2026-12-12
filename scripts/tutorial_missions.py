@@ -120,7 +120,7 @@ def mission_catalog(sj):
             Mission("Barca din fotografie", "Ce-ar fi să prinzi și o barcă în poză? Pune-o pe apă, cu patru pătrățele în stânga soarelui. Fă-o să plece când o atingi.",
                     "Barca are de mers patru pași spre dreapta. Pornește apusul și alege când atingi barca.",
                     "Uită-te la apă când auzi Pop. Ai prins barca sub soare? Mai încearcă o dată dacă a plecat prea târziu.",
-                    {}, actors=((1,sj.actor("barca","Boat2",204,164,tap(forward(4)),scale=.18,name="Barcă")),))],
+                    {}, actors=((1,sj.actor("barca","Boat2",204,164,tap(forward(4)),scale=.20,name="Barcă")),))],
         "moonrise-after-sunset": [
             Mission("Două etape prin telescop", "Privește luna prin telescop. După două pătrățele fă-i o poză cu Pop. Ține luna pe loc o secundă, apoi las-o să mai urce două pătrățele.",
                     "Lucrează pe pagina 2. Pune sunetul și ceasul între cele două urcări.",
@@ -128,7 +128,7 @@ def mission_catalog(sj):
             Mission("Albumul clasei", "Hai să ducem poza în clasă. Adaugă o a treia pagină cu sala de clasă și un cățel. Când luna a ajuns sus, treci în clasă. Cățelul spune «Am poza!».",
                     "Fă întâi pagina cu +. Apoi întoarce-te la lună. În grupa roșie ai acum și poza paginii 3.",
                     "Pornește de pe plajă și lasă tableta pe masă. Ajungi în clasă după ce ai văzut luna urcând?",
-                    {"luna":[flag(*moon_photo,b("gotopage",3))]}, pages=(new_page("Classroom",sj.actor("fotograf","Dog",240,240,flag(say("Am poza!")),scale=.38,name="Fotograf")),)),
+                    {"luna":[flag(*moon_photo,b("gotopage",3))]}, pages=(new_page("Classroom",sj.actor("fotograf","Dog",240,240,flag(say("Am poza!")),scale=.40,name="Fotograf")),)),
             Mission("Mai arată-ne o dată!", "Cățelul arată poza. Un coleg cere să mai vadă o dată apusul. Fă povestea să reînceapă când atinge cățelul.",
                     "Pe pagina 3, adaugă la cățel un șir cu degetul galben și blocul roșu care arată plaja.",
                     "Povestea te așteaptă în clasă. Atinge cățelul. Te întorci la album după încă un apus?",
@@ -151,7 +151,7 @@ def mission_catalog(sj):
             Mission("Încă un animal ascultă", "Pune și o pasăre pe o creangă. Când primește vestea de la liliac, pasărea sare și face Pop. Broscuța iese și ea.",
                     "Ce culoare așteaptă broscuța? Pune la pasăre un plic deschis de aceeași culoare.",
                     "Atinge broscuța, apoi liliacul. Vezi broscuța ieșind și pasărea sărind? Amândouă au primit același plic.",
-                    {},actors=((1,sj.actor("pasare","Bird",342,144,hears("Orange",hop(1),pop()),scale=.33,name="Pasăre")),))],
+                    {},actors=((1,sj.actor("pasare","Bird",342,144,hears("Orange",hop(1),pop()),scale=.35,name="Pasăre")),))],
         "dribble-a-basketball": [
             Mission("Fluierul de final", "Fă două driblinguri lente. Antrenorul dă semnalul cu Pop o singură dată, când mingea a urcat a doua oară.",
                     "Încearcă să arăți cu degetul unde se termină Repetă. De care parte pui sunetul ca să se audă doar la sfârșit?",
@@ -192,7 +192,7 @@ def mission_catalog(sj):
             Mission("Prima pasă", "Pune mingea pe iarbă, cu două pătrățele în stânga iepurelui. Cățelul se apropie și întreabă «Pasezi?». Iepurele vine la minge, spune «Prinde!» și îi dă pasa.",
                     "Păstrează portocaliul pentru invitație. După «Prinde!», trimite albastru. Mingea așteaptă acest plic și are de mers patru pași spre stânga.",
                     "Unde e mingea cât timp cățelul cere pasa? După «Prinde!» trebuie să ajungă la lăbuțele lui.",
-                    {"caine":[invite], "iepure":[pass_ball]}, actors=((1,sj.actor("minge","Ball",240,253,hears("Blue",back(4)),scale=.32,name="Minge")),)),
+                    {"caine":[invite], "iepure":[pass_ball]}, actors=((1,sj.actor("minge","Ball",240,253,hears("Blue",back(4)),scale=.30,name="Minge")),)),
             Mission("Se aude prinderea", "Cum le dăm de știre și celor din ultima bancă că a ajuns mingea? Pune un Pop chiar când o prinde cățelul.",
                     "Alege mingea din stânga. Pune Pop după cei patru pași ai pasei.",
                     "Ascultă. Se aude mingea la plecare sau când ajunge la cățel?", {"minge":[hears("Blue",back(4),pop())]}),
@@ -218,5 +218,5 @@ def mission_catalog(sj):
             Mission("Încă o partidă", "Mai jucăm o dată? Pune un cățel pe marginea sălii. Când îl atingi, du-ne înapoi în parc, unde cei doi prieteni se invită la joacă.",
                     "Lucrează la cățelul de pe pagina 2. După degetul galben pune blocul roșu cu poza parcului.",
                     "În sală, încearcă pe rând mingea și cățelul. Pe care îl atingi ca să înceapă din nou conversația din parc?",
-                    {}, actors=((2,sj.actor("antrenor","Dog",360,252,tap(b("gotopage",1)),scale=.32,name="Cățelul din sală")),))]
+                    {}, actors=((2,sj.actor("antrenor","Dog",360,252,tap(b("gotopage",1)),scale=.30,name="Cățelul din sală")),))]
     }

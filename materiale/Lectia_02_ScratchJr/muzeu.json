@@ -7,7 +7,7 @@
       "key": "m1",
       "file": "m1.sjr",
       "name": "L02 Muzeul - 1. Exponatul prinde viață",
-      "sha256": "83774618b0bcf72420d013726d77c65270a9800f9c9591f78c4779eaa156905d",
+      "sha256": "6c9457dfbd0aca09bcc599c8fd750402bfe1486d93fb340c741e1ff8100f42df",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -25,7 +25,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -58,7 +58,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -106,7 +106,7 @@
       "key": "m2",
       "file": "m2.sjr",
       "name": "L02 Muzeul - 2. Încremenim la semnal",
-      "sha256": "2bc7aae2cd1a8b3af78df6f16c4c6f768a9d544eabb806915b4fcf276e0aabc5",
+      "sha256": "1cfe2bdb3d6bf06491be1de6dd3f2bd55b4d8452e724c9f24d11a1941336236d",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -124,7 +124,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -169,7 +169,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -259,7 +259,7 @@
       "key": "m3",
       "file": "m3.sjr",
       "name": "L02 Muzeul - 3. Inspecția completă",
-      "sha256": "32f20e7e11e431f68b908145347e38889275aab1194c1af2f06ec1f04578c3af",
+      "sha256": "7d4c0712f1f815a841b120c3edcf95cbd3d24d810a20bf53fbc3a71c778794c0",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -277,7 +277,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -338,7 +338,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -464,7 +464,7 @@
       "key": "creatie",
       "file": "creatie.sjr",
       "name": "L02 Muzeul - 4. Muzeul meu",
-      "sha256": "02643a2f2ee0845f039aa339c34e6daff2d5625ad732960c278053b1536e8480",
+      "sha256": "ee5071165faef786378b9a0e221911680390839610efbc8e758718c27d31fbc4",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -482,7 +482,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -551,7 +551,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -685,7 +685,7 @@
       "key": "r1",
       "file": "r1.sjr",
       "name": "L02 Muzeul - R1. Exponatul somnoros",
-      "sha256": "2e7ebeecbff8273e34918e099572f21bc5ea5d986040724190df0f049a35d419",
+      "sha256": "7a5b6d0788ff74d81b96ed010a1e435ab8419c5cb75978b2510efcf52cc561b1",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -703,7 +703,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -764,7 +764,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -894,7 +894,7 @@
       "key": "r2",
       "file": "r2.sjr",
       "name": "L02 Muzeul - R2. Inspecție pe rând",
-      "sha256": "09fe40624b823acbf08ff8aab805988c7c9e013761822817bf3224a4918ac2a9",
+      "sha256": "dfab4d19a057758a3b2cb8603b7f26ecc9f54396206d0786085b10ea7394c234",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -912,7 +912,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -973,7 +973,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1123,7 +1123,7 @@
       "key": "start",
       "file": "start.sjr",
       "name": "L02 Muzeul - de la zero",
-      "sha256": "46b1e1b1e0e7da54da707080a73a6886f293cdfa9ed62a5c338a1438d335e65b",
+      "sha256": "bb3938e829b62ce3989155edb3d70ecfb314c9eb3f7901958422c50e00f8a0fe",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -1141,7 +1141,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": []
             },
@@ -1157,7 +1157,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -1205,7 +1205,7 @@
       "key": "lectia_2",
       "file": "lectia_2.sjr",
       "name": "L02 Muzeul - cele 4 etape",
-      "sha256": "ffce3427686e47f0f32ae566d8f113b62043a044ee2b8d9d4f7576d0585f71bd",
+      "sha256": "5843d202ea5a200b298ea5d0375facc82175c41b0eac145e383dbf825f2b8533",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -1223,7 +1223,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -1256,7 +1256,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -1314,7 +1314,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -1359,7 +1359,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1459,7 +1459,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -1520,7 +1520,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1656,7 +1656,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -1725,7 +1725,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1859,7 +1859,7 @@
       "key": "rezerve",
       "file": "rezerve.sjr",
       "name": "L02 Muzeul - cele 2 rezerve",
-      "sha256": "9add21085e76a9c620f4e9affbe34fad6864c8e623d8bafdabcd3d483b9e1f02",
+      "sha256": "e50ac5be839ea4c515bf666fcdb8f05f508299d7cc45069dce76d8ccdfe73405",
       "pages": [
         {
           "background": "EmptyRoom.svg",
@@ -1877,7 +1877,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -1938,7 +1938,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -2078,7 +2078,7 @@
                 144,
                 144
               ],
-              "scale": 0.38,
+              "scale": 0.4,
               "shown": true,
               "scripts": [
                 {
@@ -2139,7 +2139,7 @@
                 336,
                 144
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {

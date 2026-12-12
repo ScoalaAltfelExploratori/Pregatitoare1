@@ -2,9 +2,13 @@
 from html import escape
 from pathlib import Path
 import importlib.util
+import sys
 from tutorial_missions import build_sequence, mission_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "materiale"))
+from gallery_sizes import HOW_TO_SIZE, size_list
+
 OUT = ROOT / "scratchjr" / "Tutorials"
 spec = importlib.util.spec_from_file_location("scratchjr_export", ROOT / "materiale/Lectia_00_ScratchJr/build_pack.py")
 sj = importlib.util.module_from_spec(spec)
@@ -35,7 +39,7 @@ def sun(night=False):
     actions = [b("down",2), b("hide")]
     if night:
         actions.append(b("gotopage",2))
-    return actor("soare","Sun","Soare",300,48,.32,flag(*actions))
+    return actor("soare","Sun","Soare",300,48,.30,flag(*actions))
 
 
 def greeting(conversation=False):
@@ -44,8 +48,8 @@ def greeting(conversation=False):
     if conversation:
         reply.append(b("message","Blue"))
         dog.append(receive("Blue",b("say","Hai!")))
-    return page("Park",actor("caine","Dog","Cățel",96,228,.32,*dog),
-                actor("iepure","Rabbit","Iepure",288,228,.36,receive("Orange",*reply)))
+    return page("Park",actor("caine","Dog","Cățel",96,228,.30,*dog),
+                actor("iepure","Rabbit","Iepure",288,228,.35,receive("Orange",*reply)))
 
 
 activities = [
@@ -53,7 +57,7 @@ activities = [
          goal="Ana și Dan așteaptă pe trotuar. Tu conduci autobuzul școlar. Unde oprești ca să-i iei?",
          skill="Oprirea în stație și urcarea copiilor", official="Drive Across the City",
          setup="Apasă căsuța, apoi +. Alege cartierul de la butonul cu peisaj. Din + de sub personaje adaugă autobuzul galben, o fată, un băiat și școala. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
-         steps=["Pornește grila. Pune autobuzul în stânga, pe stradă. Dacă e prea mare, atinge blocul mov Micșorează.",
+         steps=["Pornește grila. Pune autobuzul în stânga, pe stradă.",
                 "Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația. Pune copiii unul lângă altul, cu două rânduri mai sus decât autobuzul. Așază școala la încă șase pătrățele spre dreapta, ca în poză.",
                 "Atinge poza autobuzului. Folosește aceleași două blocuri ca la taxi: steagul verde și săgeata spre dreapta. De data asta, scrie 4 sub săgeată.",
                 "Apasă steagul verde de sus. Unde s-a oprit autobuzul?"],
@@ -61,8 +65,8 @@ activities = [
          puzzle="Șoferul vede de departe stația. Fă-l să meargă întâi două pătrățele și apoi să ajungă lângă copii. Cât mai are de mers?",
          answer="Mai are două pătrățele. Încearcă Dreapta 2 și încă un Dreapta 2. Apoi pune la loc Dreapta 4, ca în pozele pentru urcare.",
          pages=[dict(background="Suburbs.svg", focus="autobuz", sprites=[
-             actor("scoala","School","Școala",348,150,.36),
-             actor("autobuz","Bus","Autobuzul",108,240,.22,flag(b("forward",4))),
+             actor("scoala","School","Școala",348,150,.35),
+             actor("autobuz","Bus","Autobuzul",108,240,.20,flag(b("forward",4))),
              actor("ana","Girl1","Ana",187,192,.20), actor("dan","Boy2","Dan",222,192,.20)])],
          results={"puzzle":"Ana și Dan au coborât în fața școlii."}),
     dict(slug="run-a-race",title="Cine ajunge primul?",short="Cursa",skill="Viteza",official="Run a Race",
@@ -74,8 +78,8 @@ activities = [
          check="Iepurele a ajuns primul. Lasă și cățelul să termine. Sunt iar unul sub altul?",
          puzzle="Cățelul cere revanșa. Cum îl faci să câștige pe aceeași pistă?",
          answer="Dă-i cățelului viteza mare și iepurelui viteza mică. Lasă cifra 6 la amândoi.",
-         pages=[page("Park",actor("caine","Dog","Cățel",84,168,.32,flag(b("setspeed",0),b("forward",6))),
-                     actor("iepure","Rabbit","Iepure",84,264,.34,flag(b("setspeed",2),b("forward",6))))]),
+         pages=[page("Park",actor("caine","Dog","Cățel",84,168,.30,flag(b("setspeed",0),b("forward",6))),
+                     actor("iepure","Rabbit","Iepure",84,264,.35,flag(b("setspeed",2),b("forward",6))))]),
     dict(slug="sunset",title="Soarele apune",short="Apusul",skill="Ascunde",official="Sunset",
          goal="Fă soarele să dispară acolo unde marea întâlnește cerul.",
          setup="Alege plaja de zi și adaugă soarele. Așază mijlocul lui la două pătrățele deasupra mării.",
@@ -105,8 +109,8 @@ activities = [
          check="Ce a văzut colegul tău? Ce a făcut broscuța chiar înainte să dispară?",
          puzzle="Liliacul a ieșit din copac. Cum îl chemi înapoi cu o atingere?",
          answer="Începe încă un șir la liliac. Pune degetul galben și patru pași spre stânga. După zbor, atinge liliacul de pe scenă.",
-         pages=[page("Woods",actor("liliac","Bat","Liliac",108,96,.48,flag(b("forward",4))),
-                     actor("broasca","Frog","Broscuță",264,258,.37,flag(b("hop",2),b("hide"))))]),
+         pages=[page("Woods",actor("liliac","Bat","Liliac",108,96,.50,flag(b("forward",4))),
+                     actor("broasca","Frog","Broscuță",264,258,.35,flag(b("hop",2),b("hide"))))]),
     dict(slug="dribble-a-basketball",title="Trei driblinguri",short="Baschet",skill="Repetă de un număr de ori",official="Dribble a Basketball",
          goal="Lasă mingea să atingă podeaua de trei ori, apoi prinde-o la înălțimea de unde a pornit.",
          setup="Alege sala de sport și mingea de baschet. Lasă două pătrățele sub minge până la locul unde vrei să lovească podeaua.",
@@ -126,7 +130,7 @@ activities = [
          check="La fiecare Pop, broscuța pornește iar din mijlocul scenei. Ai reușit să o oprești acolo?",
          puzzle="Cum faci broscuța să se oprească singură după trei ture?",
          answer="Scoate blocul roșu de la capăt. Pune Repetă 3 după steag, ca la baschet. Așază în el sunetul și ambele săgeți.",
-         pages=[page("Theatre",actor("broasca","Frog","Broscuță",216,240,.42,flag(b("playsnd","pop.mp3"),b("forward",2),b("back",2),b("forever"))))]),
+         pages=[page("Theatre",actor("broasca","Frog","Broscuță",216,240,.40,flag(b("playsnd","pop.mp3"),b("forward",2),b("back",2),b("forever"))))]),
     dict(slug="meet-and-greet",title="Ne întâlnim în parc",short="Salutul",skill="Un mesaj între personaje",official="Meet and Greet",
          goal="Cățelul îl vede pe iepure în parc. Se apropie și spune «Salut!». Cum află iepurele că e rândul lui să vorbească?",
          setup="Alege parcul. Pune cățelul în stânga. De la el numără opt pătrățele spre dreapta și așază acolo iepurele, la aceeași înălțime.",
@@ -205,10 +209,10 @@ def build_taxi():
     def send(color):
         return b("message", color)
     def winter(taxi, mara, luca=None):
-        cast = [actor("taxi", "Car2", "Taxi", 60, 194, .18, *taxi),
-                actor("mara", "Girl1", "Mara", 157, 146, .18, *mara)]
+        cast = [actor("taxi", "Car2", "Taxi", 60, 194, .20, *taxi),
+                actor("mara", "Girl1", "Mara", 157, 146, .20, *mara)]
         if luca is not None:
-            cast.append(actor("luca", "Boy2", "Luca", 401, 146, .18, *luca))
+            cast.append(actor("luca", "Boy2", "Luca", 401, 146, .20, *luca))
         return page("Winter", *cast)
 
     # The first stop is manual. Later the taxi signals each stop in sequence.
@@ -217,7 +221,7 @@ def build_taxi():
     first = winter([pickup], [tap_board])
     pages = [first]
     sj.export(dict(name=f"Lecția 0 - {TAXI_TITLE}", short="Taxi", thumbnail_title="LECTIA 0",
-                   path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages))
+                   path=f"{TAXI_FOLDER}/solutie.sjr", pages=pages), gallery_defaults=True)
     mara_exit = receive("Blue", *arrive(to_cabin))
     mara_auto = [receive("Orange", *board), mara_exit]
     outward = [to_tree, send("Orange"), to_cabin, send("Blue")]
@@ -257,7 +261,7 @@ def build_taxi():
     for key, title, action, check, scene in routes:
         model = [scene]
         sj.export(dict(name="Taxi - " + title.split(" · ")[-1], short="Taxi", thumbnail_title="LECTIA 0",
-                       path=f"{TAXI_FOLDER}/{key}.sjr", pages=model))
+                       path=f"{TAXI_FOLDER}/{key}.sjr", pages=model), gallery_defaults=True)
         examples = program_figures(model, saved_images, key+"-")
         photo = ""
         if key in ("jumatate", "puzzle"):
@@ -265,7 +269,7 @@ def build_taxi():
             photo = f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" width="480" height="360" alt="" data-result><figcaption>{caption}</figcaption></figure>'
         grid = ""
         if key == "puzzle":
-            grid = taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9",
+            grid = size_list(scene["sprites"][-1:]) + taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9",
                             "Pune-l pe Luca la coloana 17, rândul 9. Mara rămâne la coloana 7, pe același rând.")
             examples = '<figure class="scene setup"><img loading="lazy" src="puzzle-statii.jpg" data-page="1" width="480" height="360" alt="Mara la copac și Luca în dreapta cabanei, înainte de pornire"><figcaption>Aici îi așezi înainte de prima cursă cu doi pasageri.</figcaption></figure>' + examples
         cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p>{grid}<p class="target">{escape(check)}</p>
@@ -275,7 +279,8 @@ def build_taxi():
 <p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu. În primele patru exerciții o duci doar pe Mara.</p>
 <div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
 <li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
-<li>Pornește grila. Citește coloana jos și rândul în stânga. Potrivește mijlocul fiecărui personaj în pătrățelul din poză. Dacă un personaj e prea mare, folosește blocul mov Micșorează.</li>
+<li>{HOW_TO_SIZE}{size_list(first["sprites"])}</li>
+<li>Pornește grila. Citește coloana jos și rândul în stânga. Potrivește mijlocul fiecărui personaj în pătrățelul din poză.</li>
 </ol></div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă", "Taxi: coloana 3, rândul 7. Mara: coloana 7, rândul 9. Atinge poza ca s-o mărești.")}</div>
 <div class="work"><div><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
 <li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>5</b>.</li>
@@ -376,13 +381,15 @@ def render_activity(i, a, missions):
         if key in a.get("results", {}):
             layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
         instructions = ""
+        added = [actor for _, actor in mission.actors]
+        added.extend(actor for scene in mission.pages for actor in scene["sprites"])
         hint = f'<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>'
         if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
             instructions = bus_walkthrough(key, pages)
             hint = ""
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
-{hint}{instructions}
+{size_list(added)}{hint}{instructions}
 <p class="target">{escape(mission.check)}</p>
 <details data-model="{key}"><summary>Arată-mi blocurile</summary>{layout}{blocks}
 <a href="{key}.sjr" download>Descarcă soluția (.sjr)</a></details></article>''')
@@ -401,7 +408,7 @@ def render_activity(i, a, missions):
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
 <p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a></p>
 
-<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
+<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p>{size_list([actor for scene in a["pages"] for actor in scene["sprites"]])}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
 <div class="check"><p>{a["check"]}</p></div>
 <details class="help"><summary>Arată-mi blocurile</summary>{examples}
 <a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
@@ -445,10 +452,10 @@ if __name__ == "__main__":
         dest = OUT / folder(i)
         dest.mkdir(exist_ok=True)
         sj.export(dict(name=f'Tutorial {i+1} - {a["title"]}', short=a["short"], thumbnail_title=f'TUTORIAL {i+1}',
-                       path=folder(i)+'/solutie.sjr', pages=a["pages"]))
+                       path=folder(i)+'/solutie.sjr', pages=a["pages"]), gallery_defaults=True)
         missions = list(build_sequence(a["pages"], catalog[a["slug"]]))
         for key, label, mission, pages in missions:
             sj.export(dict(name=f'Tutorial {i+1} - {mission.title}', short=label, thumbnail_title=f'TUTORIAL {i+1}',
-                           path=f'{folder(i)}/{key}.sjr', pages=pages))
+                           path=f'{folder(i)}/{key}.sjr', pages=pages), gallery_defaults=True)
         (dest / "index.html").write_text(render_activity(i,a,missions),encoding="utf-8")
     (OUT / "index.html").write_text(render_menu(),encoding="utf-8")

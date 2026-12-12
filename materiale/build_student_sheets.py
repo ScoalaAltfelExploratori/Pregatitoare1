@@ -16,6 +16,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 from student_block_captures import block_examples
+from gallery_sizes import HOW_TO_SIZE, size_list
 
 ROOT = Path(__file__).resolve().parent
 FONTS = Path("C:/Windows/Fonts")
@@ -68,12 +69,32 @@ def html_page(lesson, title, filename, puzzle, examples):
     n = lesson["number"]
     num = f"{n:02}"
     models = "solutii_" + lesson["project"]
+    sizes = {}
+    if n <= 4:
+        manifest = json.loads((ROOT / f"Lectia_{num}_ScratchJr" / (lesson["project"] + ".json")).read_bytes())
+        projects = {p["key"]: p["pages"] for p in manifest["projects"]}
+        seen = set()
+        names = {"a": "Iepurele A", "b": "Câinele B", "c": "Iepurele C"} if n == 1 else {}
+        for step in lesson["steps"]:
+            key = step["key"]
+            parts = []
+            for number, scene in enumerate(projects[key], 1):
+                added = [actor for actor in scene["sprites"] if (number, actor["id"]) not in seen]
+                seen.update((number, actor["id"]) for actor in added)
+                if added:
+                    if len(projects[key]) > 1:
+                        parts.append(f"<p>Pagina {number}, pentru personajele adăugate din galerie</p>")
+                    parts.append(size_list(added, names, "../../scratchjr/blocuri-marime"))
+            sizes[key] = "".join(parts)
+        sizing = f"<p>{HOW_TO_SIZE}</p>" + sizes.pop("m1") + "<p>În scena de pornire descărcată, personajele sunt deja la mărimea potrivită.</p>"
+    else:
+        sizing = "<p><b>La pregătire: 0 micșorări.</b> Robotul și piesele au deja mărimea de lucru în scena de pornire, în biblioteca pentru tabletă și în imaginile PNG pentru browser.</p>"
     tasks = []
     for step in lesson["steps"]:
         key = step["key"]
         tasks.append(f'''<article class="sheet-step" id="{key}">
 <p class="eyebrow">{task_label(key, puzzle)}</p><h2>{escape(step["title"])}</h2>
-<p>{escape(step["action"])}</p><p class="check">{escape(step["check"])}</p>
+<p>{escape(step["action"])}</p>{sizes.get(key, "")}<p class="check">{escape(step["check"])}</p>
 <details><summary>Arată-mi blocurile</summary>
 <div class="block-examples">{examples[key]}</div>
 <p class="sheet-links"><a href="{filename}#page={step["page"]}">Fișa PDF · p. {step["page"]}</a><a href="{models}/{key}.sjr" download>Exemplul · SJR</a></p></details></article>''')
@@ -86,7 +107,7 @@ def html_page(lesson, title, filename, puzzle, examples):
 <body><a class="skip-link" href="#continut">Sari la fișă</a><div class="site-navigation"><nav aria-label="Secțiunile siteului"><a class="site-home" href="../../index.html">Școala altfel</a><a href="../../scratchjr/index.html">ScratchJr · 10 lecții</a><a href="../../robo/index.html">Robo · exerciții</a></nav></div>
 <main id="continut"><header class="hero sheet-intro"><div><p class="eyebrow">ScratchJr · Lecția {n}</p><h1>{escape(title)}</h1><p class="intro">{escape(lesson["story"])}</p><a class="action" href="{filename}">Fișa cu blocuri · PDF</a></div>
 <figure><img src="{lesson["image"]}" alt="{escape(lesson["alt"])}"></figure></header>
-<section class="sheet-steps"><h2>Pregătește scena</h2><p>{escape(lesson["setup"])}</p><p class="sheet-links"><a href="{models}/start.sjr" download>Scena de pornire · SJR</a><a href="../../scratchjr/resurse/index.html#lectia-{num}">Imagini pentru tabletă</a>{png}</p>
+<section class="sheet-steps"><h2>Pregătește scena</h2><p>{escape(lesson["setup"])}</p>{sizing}<p class="sheet-links"><a href="{models}/start.sjr" download>Scena de pornire · SJR</a><a href="../../scratchjr/resurse/index.html#lectia-{num}">Imagini pentru tabletă</a>{png}</p>
 {''.join(tasks)}
 <p>Apasă căsuța ca să salvezi proiectul.</p></section>
 <nav class="lesson-pager" aria-label="Navigare între lecții">{prev}<a href="../../scratchjr/index.html">Toate cele 10 lecții</a>{nxt}</nav>

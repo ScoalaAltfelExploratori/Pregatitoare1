@@ -19,7 +19,7 @@ def departure(key):
     kids = KIDS[:1] if key in ('m1','m2') else KIDS
     go = [b('message','Orange')]
     if key != 'm1': go += [b('forward',4),b('gotopage',2)]
-    sprites = [n.actor('bus','Bus',348,264,s('onflag',b('home')),s('onclick',*go),scale=.28,name='Autobuz')]
+    sprites = [n.actor('bus','Bus',348,264,s('onflag',b('home')),s('onclick',*go),scale=.30,name='Autobuz')]
     for ident,asset,name,x,steps in kids:
         actions = ([b('setspeed',0)] if key=='r1' and ident=='mara' else [])
         actions += [b('forward',steps),b('hide')]
@@ -32,7 +32,7 @@ def arrival(kids,background='BeachDay.svg',next_page=None,leaving=None,creative=
     leaving = set(leaving or [k[0] for k in kids])
     actions = [b('home'),b('message','Orange'),b('forward',4),b('message','Blue')]
     if next_page: actions += [b('forward',8),b('gotopage',next_page)]
-    sprites = [n.actor('bus','Bus',84,264,s('onflag',*actions),scale=.28,name='Autobuz')]
+    sprites = [n.actor('bus','Bus',84,264,s('onflag',*actions),scale=.30,name='Autobuz')]
     for i,(ident,asset,name,_,_) in enumerate(kids):
         programs = [s('onmessage',b('hide'),b('home'),color='Orange')]
         if ident in leaving:
@@ -63,7 +63,7 @@ def make_projects():
 
 def export(key,pages):
     title='L03 Autobuzul - '+TITLES.get(key,'de la zero')+' · 60 min'
-    record=n.export({'name':title,'short':'Autobuzul','path':key+'.sjr','pages':pages})
+    record=n.export({'name':title,'short':'Autobuzul','path':key+'.sjr','pages':pages}, gallery_defaults=True)
     path=n.ROOT/record['path']
     with zipfile.ZipFile(path) as z:entries={name:z.read(name) for name in z.namelist()}
     data=json.loads(entries['project/data.json'])

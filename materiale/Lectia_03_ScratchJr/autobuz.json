@@ -7,7 +7,7 @@
       "key": "m1",
       "file": "m1.sjr",
       "name": "L03 Autobuzul - 1. Primul pasager · 60 min",
-      "sha256": "68f6ce3a1d42811404eb2cb94c42788c383528a91c6ddb788a887f6109aa84bb",
+      "sha256": "a96a55ad03086e5e8987de171957173bf346f99967e9c8ab636e9a2f33d30b1c",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -25,7 +25,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -122,7 +122,7 @@
       "key": "m2",
       "file": "m2.sjr",
       "name": "L03 Autobuzul - 2. Prima cursă · 60 min",
-      "sha256": "10a7211bf17773392e260805c8396a1d09e18526c30173344796505a4f200d6b",
+      "sha256": "185add700f7bad1e9126c3fff25c55f04d2ecba0610a70f9c5e5ea44fa1f8323",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -140,7 +140,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -255,7 +255,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -356,7 +356,7 @@
       "key": "m3",
       "file": "m3.sjr",
       "name": "L03 Autobuzul - 3. Nimeni nu rămâne în urmă · 60 min",
-      "sha256": "56b1ac30059821319258436152e584fb2e785c86dfd5a764b79e27c540b5e737",
+      "sha256": "d0ff288d7ae44010c3ed98d185c5f7027e6b8ba6fd22a0f8f54d5afb505dceb1",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -374,7 +374,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -587,7 +587,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -790,7 +790,7 @@
       "key": "creatie",
       "file": "creatie.sjr",
       "name": "L03 Autobuzul - 4. Excursia mea · 60 min",
-      "sha256": "65d839aceaeab1b5adf18f42a0652020acffba6ee6b14b8d4932c3e033016847",
+      "sha256": "e17c2acb68a6c4cf5df20dba895759b1faea75d6576589128c61063b98cbc033",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -808,7 +808,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1021,7 +1021,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1236,7 +1236,7 @@
       "key": "r1",
       "file": "r1.sjr",
       "name": "L03 Autobuzul - R1. Pasagerul mai lent · 60 min",
-      "sha256": "9e5f97cc475794e80ba05ba3ed6ee4c1c3e9e40abd99db5453f2bd466b7ce615",
+      "sha256": "ee6792fdc18fb43d9ef5501b25636cf54453c86711cbe25067289baa8ce89d6c",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -1254,7 +1254,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1471,7 +1471,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1674,7 +1674,7 @@
       "key": "r2",
       "file": "r2.sjr",
       "name": "L03 Autobuzul - R2. Două opriri · 60 min",
-      "sha256": "a90844c6eaeb081bc6d2f321dc29d2c3b5cfb82e22ca53f3981672c68956c870",
+      "sha256": "cb8097639f77284263e266ef970eeb3fc642077b7c348bd868aaac22e76a84a8",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -1692,7 +1692,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1905,7 +1905,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -2090,7 +2090,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -2240,7 +2240,7 @@
       "key": "start",
       "file": "start.sjr",
       "name": "L03 Autobuzul - de la zero · 60 min",
-      "sha256": "ff7027f3fd2b67e96280f1c8b9158d5a4c54962d544420bb268d5e84b73c1e17",
+      "sha256": "a13294e5a03c3597ba24a2922d047faada4da0165757927db4b34f71b4819d70",
       "pages": [
         {
           "background": "Suburbs.svg",
@@ -2258,7 +2258,7 @@
                 348,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -2307,7 +2307,7 @@
                 84,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },

@@ -7,7 +7,7 @@
       "key": "m1",
       "file": "m1.sjr",
       "name": "L01 Ștafeta - 1. Prima predare",
-      "sha256": "121522c35586edd7345a675d2bebbcd18b0d322fbcdb977097680b5b947c9742",
+      "sha256": "4cd9c65192f3b823eccbb253d3b04d13a615d70c4ea50945dcc7b4baf501eab5",
       "pages": [
         {
           "background": "Park.svg",
@@ -25,7 +25,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -70,7 +70,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -128,7 +128,7 @@
       "key": "m2",
       "file": "m2.sjr",
       "name": "L01 Ștafeta - 2. Cursa completă",
-      "sha256": "b5183c98d8bf17b841a041930a1fce02ed2e61594198cf658e7d74087d399d5e",
+      "sha256": "570020ebf834060b778fbc815f433d399cff8a01d845a84b7a7cb1bc67581a7d",
       "pages": [
         {
           "background": "Park.svg",
@@ -146,7 +146,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -220,7 +220,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -298,7 +298,7 @@
       "key": "m3",
       "file": "m3.sjr",
       "name": "L01 Ștafeta - 3. Ocolim gardul",
-      "sha256": "a0fc8acf34842bebe36fe042f1317a6f41b7afc23f71063db2d8b00cc8158d89",
+      "sha256": "be573eb879ad2448cdd37eebdd77ecac06ad249cae3b4826f2d612bb6db0ef0d",
       "pages": [
         {
           "background": "Park.svg",
@@ -316,7 +316,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -398,7 +398,7 @@
                 336,
                 264
               ],
-              "scale": 0.27,
+              "scale": 0.25,
               "shown": true,
               "scripts": []
             },
@@ -414,7 +414,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -500,7 +500,7 @@
       "key": "creatie",
       "file": "creatie.sjr",
       "name": "L01 Ștafeta - 4. Traseul echipei",
-      "sha256": "6dd3619780dbbb360cf6052fb4d61eb999ef3f1a3302dffe3641bfd655d8f71d",
+      "sha256": "6ba8132fcd06563d5cd6dc4710395f4a0aeee2f361bfdc87cfd9d7b70b446774",
       "pages": [
         {
           "background": "Park.svg",
@@ -518,7 +518,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -600,7 +600,7 @@
                 336,
                 264
               ],
-              "scale": 0.27,
+              "scale": 0.25,
               "shown": true,
               "scripts": []
             },
@@ -616,7 +616,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -702,7 +702,7 @@
       "key": "r1",
       "file": "r1.sjr",
       "name": "L01 Ștafeta - R1. Alt loc de schimb",
-      "sha256": "00619145de96105ac4c162cb7aa0643cdc904d4329cd05938160279b61c0f976",
+      "sha256": "32b6e074564bc5c97c36f25e1d28a112057973baf4034076e6a5f38bab554471",
       "pages": [
         {
           "background": "Park.svg",
@@ -720,7 +720,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -794,7 +794,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -872,7 +872,7 @@
       "key": "r2",
       "file": "r2.sjr",
       "name": "L01 Ștafeta - R2. Trei alergători",
-      "sha256": "4d8fb714405f1ba007690b352cd661e2b4a0b85ab43f4f83bd10227964539fc4",
+      "sha256": "45f0454afbccf6e7af4fd99e163d871b545a7159705d0a9128ca34b0cd2230bf",
       "pages": [
         {
           "background": "Park.svg",
@@ -890,7 +890,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -964,7 +964,7 @@
                 360,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -993,7 +993,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -1091,7 +1091,7 @@
       "key": "start",
       "file": "start.sjr",
       "name": "L01 Ștafeta - de la zero",
-      "sha256": "263a5905db8092c8c8c4897483f6e415240c308cea015308f922873ffc67364e",
+      "sha256": "5b0db74b70f02d53aeb78debfa6fe45184d8738fd5058eaa65b0d26a8c5d3aba",
       "pages": [
         {
           "background": "Park.svg",
@@ -1109,7 +1109,7 @@
                 96,
                 264
               ],
-              "scale": 0.28,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -1141,7 +1141,7 @@
                 120,
                 240
               ],
-              "scale": 0.22,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             }

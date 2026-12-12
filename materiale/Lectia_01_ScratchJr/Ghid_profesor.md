@@ -23,7 +23,7 @@
 
 Proiect nou: Park, Rabbit (A), Dog (B), Ball (Minge). Fence apare în M3. Toate sunt în biblioteca instalată. Copiii construiesc scena; starterul și soluțiile SJR sunt opționale pentru profesor.
 
-Cu grila: A (5, 4), B (12, 4), Minge (6, 5), sosirea la coloana 18. Mai important decât precizia la pixel: B este la 7 pași de A; mingea cu 1 la dreapta și 1 în sus față de A. Sosirea este la 6 pași de B. Micșorează alergătorii la 2-3 pătrățele și mingea la aproximativ unul. Viteză normală pentru toți. START și SOSIRE sunt texte opționale.
+Cu grila: A (5, 4), B (12, 4), Minge (6, 5), sosirea la coloana 18. Mai important decât precizia la pixel: B este la 7 pași de A; mingea cu 1 la dreapta și 1 în sus față de A. Sosirea este la 6 pași de B. Din galerie, folosește Micșorează 4 pentru iepure și minge, Micșorează 5 pentru câine. La puzzle, gardul primește 5, iar al treilea alergător din rezerva 2 primește 4. Viteză normală pentru toți. START și SOSIRE sunt texte opționale.
 
 Înaintea fiecărei probe: Stop dacă rulează, Reset Characters (săgeata rotundă de sus), apoi Steagul de sus. Mingea nu se atașează automat: ea și alergătorul au mișcări identice. Gardul este o țintă vizuală de ocolire, fără oprire automată la contact.
 

@@ -35,9 +35,9 @@ def make_projects():
             bb=[s('onmessage',*deepcopy(motif),color='Blue')]
         if key=='creatie':
             bb=[s('onmessage',r(2,*beat(),b('wait',5)),color='Blue')]
-        sprites=[n.actor('a','TeenGirl1',144,216,*a,scale=.32,name='Mira - A')]
-        if key!='m1':sprites.append(n.actor('b','TeenBoy1',336,216,*bb,scale=.29,name='Radu - B'))
-        if c:sprites.append(n.actor('dir','Mother',240,276,*c,scale=.24,name='Dirijoare'))
+        sprites=[n.actor('a','TeenGirl1',144,216,*a,scale=.30,name='Mira - A')]
+        if key!='m1':sprites.append(n.actor('b','TeenBoy1',336,216,*bb,scale=.30,name='Radu - B'))
+        if c:sprites.append(n.actor('dir','Mother',240,276,*c,scale=.25,name='Dirijoare'))
         projects[key]=[{'background':'Theatre.svg','focus':'a' if key in ('m1','m2') else 'dir','sprites':sprites,
                         'texts':[n.label('Repetiția pentru spectacol',240,24,20)]}]
     projects['start']=deepcopy(projects['m3'])
@@ -46,7 +46,7 @@ def make_projects():
 
 def export(key,pages):
     title='L04 Repetiția - '+TITLES.get(key,'de la zero')+' · 60 min'
-    record=n.export({'name':title,'short':'Repetiția','path':key+'.sjr','pages':pages})
+    record=n.export({'name':title,'short':'Repetiția','path':key+'.sjr','pages':pages}, gallery_defaults=True)
     path=n.ROOT/record['path']
     with zipfile.ZipFile(path) as z:entries={name:z.read(name) for name in z.namelist()}
     data=json.loads(entries['project/data.json'])

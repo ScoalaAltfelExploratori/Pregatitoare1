@@ -7,7 +7,7 @@
       "key": "m1",
       "file": "m1.sjr",
       "name": "L04 Repetiția - 1. Ritmul primului artist · 60 min",
-      "sha256": "5d9a9404d4cbd7820fc51935da9a849a1d3e5fc389581db104dd6ad70dcca88f",
+      "sha256": "bad193de944961bbab3831785c0ffbd2be1bb1c7339635d864867fb1404a4459",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -25,7 +25,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -82,7 +82,7 @@
       "key": "m2",
       "file": "m2.sjr",
       "name": "L04 Repetiția - 2. Răspunsul colegului · 60 min",
-      "sha256": "3eb02f78fcaa18d8976655a303116b0c0b1f769c0d4320ec78e2264ab1ffd07b",
+      "sha256": "9161b26e64070073e45303423ef0f9e8fc8643c3916242371ed31eff8d507d35",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -100,7 +100,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -142,7 +142,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -187,7 +187,7 @@
       "key": "m3",
       "file": "m3.sjr",
       "name": "L04 Repetiția - 3. Două runde, un singur start · 60 min",
-      "sha256": "eda1c2b87d00e5659da03c36c0d171e5aceeb23fa413b0e1236246cd6ae082b4",
+      "sha256": "06968066c931f60876d96ce78123ca04e181760cdc3b6736bf7353154ddb917d",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -205,7 +205,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -243,7 +243,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -281,7 +281,7 @@
                 240,
                 276
               ],
-              "scale": 0.24,
+              "scale": 0.25,
               "shown": true,
               "scripts": [
                 {
@@ -330,7 +330,7 @@
       "key": "creatie",
       "file": "creatie.sjr",
       "name": "L04 Repetiția - 4. Spectacolul meu · 60 min",
-      "sha256": "3b01467d88b337ae67e9df894c25d08666b46e99fc99ff2da137417d891bfa11",
+      "sha256": "cbdf707fc749969b3555820d4f1346cda8c454f5a8ff93db64fb36e285aefbf7",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -348,7 +348,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -386,7 +386,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -428,7 +428,7 @@
                 240,
                 276
               ],
-              "scale": 0.24,
+              "scale": 0.25,
               "shown": true,
               "scripts": [
                 {
@@ -477,7 +477,7 @@
       "key": "r1",
       "file": "r1.sjr",
       "name": "L04 Repetiția - R1. Ecoul fidel · 60 min",
-      "sha256": "0e42cb6628744faf420c8ba6913b4cec17166dcf1d004f3b2885da58136a091d",
+      "sha256": "4fec728e7ba178ced368eb8ed5b1a5b3b51cd7a2dda697ee5749b365c803695b",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -495,7 +495,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -540,7 +540,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -585,7 +585,7 @@
                 240,
                 276
               ],
-              "scale": 0.24,
+              "scale": 0.25,
               "shown": true,
               "scripts": [
                 {
@@ -634,7 +634,7 @@
       "key": "r2",
       "file": "r2.sjr",
       "name": "L04 Repetiția - R2. Bis în ordine inversă · 60 min",
-      "sha256": "a54d6c969bf16531799c091a1f804a7b8bcd2493fd0c29f4e3dbb59f07ec1ae3",
+      "sha256": "1cbb4e94c01f7c2df8d140222b17c45da49caae70f4177076cb8d66de8c016eb",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -652,7 +652,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -690,7 +690,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": [
                 {
@@ -728,7 +728,7 @@
                 240,
                 276
               ],
-              "scale": 0.24,
+              "scale": 0.25,
               "shown": true,
               "scripts": [
                 {
@@ -785,7 +785,7 @@
       "key": "start",
       "file": "start.sjr",
       "name": "L04 Repetiția - de la zero · 60 min",
-      "sha256": "43ab613d29cb8f6a0784f0be025790e11011c98ff56f6280d7f06288948e33f6",
+      "sha256": "158cbe9e3586046ce2cfb611ed26923427d166c75d06be05fb9e19199d64f378",
       "pages": [
         {
           "background": "Theatre.svg",
@@ -803,7 +803,7 @@
                 144,
                 216
               ],
-              "scale": 0.32,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -819,7 +819,7 @@
                 336,
                 216
               ],
-              "scale": 0.29,
+              "scale": 0.3,
               "shown": true,
               "scripts": []
             },
@@ -835,7 +835,7 @@
                 240,
                 276
               ],
-              "scale": 0.24,
+              "scale": 0.25,
               "shown": true,
               "scripts": []
             }
