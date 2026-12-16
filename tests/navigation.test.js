@@ -29,10 +29,10 @@ test('all ten course entries lead to their own lesson and downloadable materials
     assert.equal(doc.querySelector('.lesson-pager [rel=prev]')?.getAttribute('href'), n > 1 ? `../Lectia_${String(n-1).padStart(2, '0')}_ScratchJr/index.html` : undefined);
     assert.equal(doc.querySelector('.lesson-pager [rel=next]')?.getAttribute('href'), n < 10 ? `../Lectia_${String(n+1).padStart(2, '0')}_ScratchJr/index.html` : undefined);
     assert.ok([...doc.querySelectorAll('.lesson-pager a')].some(a => a.href === new URL('scratchjr/index.html', site).href));
-    assert.equal(cards[i].querySelectorAll('.resources a').length, 3);
     const resources = [...cards[i].querySelectorAll('.resources a')].map(a => a.href);
     assert.ok(resources.includes(new URL(`${stem}/Fisa_elev_Lectia_${String(n).padStart(2, '0')}.pdf`, site).href), `lesson ${n}: current individual PDF`);
-    assert.ok(resources.includes(new URL(`${stem}/ghid-profesor.html`, site).href), `lesson ${n}: teacher guide`);
+    assert.ok(resources.includes(new URL('scratchjr/resurse/index.html#lectia-' + String(n).padStart(2, '0'), site).href));
+    assert.doesNotMatch(doc.body.textContent, /Pentru profesor|Ghidul profesorului|Arată-mi blocurile/i);
     lesson.window.close();
   }
   dom.window.close();
@@ -44,8 +44,8 @@ test('every pupil task opens illustrated programs inline', () => {
     const stem = `materiale/Lectia_${String(number).padStart(2, '0')}_ScratchJr`;
     const dom = open(stem + '/index.html');
     for (const { key } of steps) {
-      const help = dom.window.document.querySelector(`#${key} details`);
-      assert.equal(help.querySelector('summary').textContent, 'Arată-mi blocurile');
+      const help = dom.window.document.querySelector(`#${key} > .block-examples`);
+      assert.ok(help && !help.closest('details, [hidden]'));
       const figures = [...help.querySelectorAll('figure')];
       assert.ok(figures.length, `lesson ${number}, ${key}: missing block screenshots`);
       for (const figure of figures) {
@@ -53,6 +53,18 @@ test('every pupil task opens illustrated programs inline', () => {
         assert.ok(figure.querySelector('img[src][width][height]'));
       }
     }
+    dom.window.close();
+  }
+});
+
+test('tutorials show program captures directly without teacher notes', () => {
+  for (const dir of fs.readdirSync(path.join(root, 'scratchjr/Tutorials')).filter(name => /^\d\d-/.test(name))) {
+    const dom = open('scratchjr/Tutorials/' + dir + '/index.html');
+    const doc = dom.window.document;
+    assert.doesNotMatch(doc.body.textContent, /Pentru profesor|Arată-mi blocurile/i);
+    assert.ok(doc.querySelector('.strip img'));
+    assert.equal(doc.querySelector('details .strip, [hidden] .strip, details .step-blocks'), null);
+    for (const exercise of doc.querySelectorAll('article')) assert.ok(exercise.querySelector('.strip img'));
     dom.window.close();
   }
 });

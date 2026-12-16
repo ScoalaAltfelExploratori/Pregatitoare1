@@ -7,7 +7,12 @@
 .sheet-step p { margin-bottom: .65rem; }
 .sheet-step h2 { margin-bottom: .65rem; }
 .sheet-step .check { color: #15583e; }
-.sheet-step summary { cursor: pointer; width: fit-content; padding: .5rem 0; }
+.step-scenes { display: flex; gap: 12px; margin: 12px 0; }
+.step-scenes figure { margin: 0; max-width: 320px; min-width: 0; }
+.step-scenes img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.step-scenes figcaption { font-size: .9rem; }
+.sheet-steps .sizes { list-style: none; padding: 0; margin: .6rem 0 1rem; }
+.sheet-steps .sizes li { margin-bottom: .35rem; }
 .block-examples { border-inline-start: 3px solid var(--line); padding-inline-start: 1rem; }
 .block-examples h3, .block-examples h4 { margin: 1.25rem 0 .45rem; }
 .block-program { margin: 0 0 1rem; }
@@ -17,3 +22,34 @@
 .block-program figcaption { margin-top: .3rem; font-size: .95rem; line-height: 1.45; }
 .sheet-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; }
 @media (max-width: 720px) { .sheet-intro { grid-template-columns: 1fr; gap: .75rem; } }
+@media print {
+  @page { size: A4; margin: 13mm 15mm 16mm; }
+  body { background: white; font: 12pt/1.35 Arial, sans-serif; }
+  main { padding: 0; }
+  .sheet-intro { display: grid; grid-template-columns: 3fr 2fr; margin-bottom: 12pt; gap: 16pt; }
+  .sheet-intro img { max-height: 48mm; object-fit: contain; }
+  h1 { font-size: 23pt; margin-bottom: 8pt; }
+  .intro { font-size: 13pt; margin: 0; }
+  .sheet-steps h2 { font-size: 17pt; margin-bottom: 6pt; }
+  .sheet-steps p, .sheet-step p { margin-bottom: 5pt; }
+  .sheet-steps .sizes { columns: 2; column-gap: 12pt; margin: 5pt 0 8pt; font-size: 10.5pt; }
+  .sheet-steps .sizes li { break-inside: avoid; margin: 0 0 5pt; }
+  .sheet-steps .sizes img { width: 28pt; }
+  .sheet-step { break-before: page; padding: 0; border: 0; }
+  .step-scenes { break-inside: avoid; margin: 6pt 0; }
+  .step-scenes figure { max-width: 52mm; }
+  .block-examples { padding: 0; border: 0; }
+  .block-examples h3, .block-examples h4 { break-after: avoid; margin: 6pt 0 2pt; font-size: 13pt; }
+  .block-examples h4 { font-size: 12pt; }
+  .character-programs { break-inside: avoid; }
+  .sheet-step:has(.step-scenes) .block-strip img { max-height: 39pt; }
+  .sheet-step:has(.step-scenes) .block-program { margin-bottom: 4pt; }
+  .block-program { break-inside: avoid; margin: 0 0 6pt; }
+  .block-program:has(.block-strip:only-of-type) { display: flex; align-items: center; gap: 12pt; }
+  .block-program:has(.block-strip:only-of-type) figcaption { flex: 1 1 37%; }
+  .block-strip { flex-shrink: 0; max-width: 72%; overflow: visible; min-width: 0; }
+  .block-program:has(small) .block-strip { max-width: 100%; }
+  .block-strip img { max-height: 44pt; min-width: 0; width: auto; }
+  .block-program figcaption, .step-scenes figcaption { margin-top: 2pt; font-size: 10pt; line-height: 1.25; }
+  .site-navigation, .lesson-pager, .sheet-links, .action { display: none; }
+}

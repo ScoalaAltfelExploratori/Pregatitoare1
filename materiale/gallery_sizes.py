@@ -3,8 +3,7 @@ from html import escape
 from math import isclose
 
 
-GRID_GUIDE = ("Pornește grila și trage personajul pe scenă. Numărul albastru de jos arată coloana, "
-              "iar cel din stânga arată rândul. Rândul 1 este jos.")
+GRID_GUIDE = "Pornește grila. Citește coloana jos și rândul în stânga."
 
 
 def grid_position(sprite):
@@ -46,7 +45,5 @@ def size_list(sprites, names=None, pictures="../../blocuri-marime", resize=True)
     return '<ul class="sizes">' + "".join(items) + "</ul>" if items else ""
 
 
-HOW_TO_SIZE = ("Alege personajul în stânga. Trage blocul mov din poză în zona de programare și lasă-l singur, "
-               "fără steag. Atinge cifra de sub bloc și scrie numărul din listă. "
-               "Atinge blocul o singură dată, apoi trage-l înapoi în paletă. "
-               "Fă asta doar când adaugi personajul din galerie.")
+HOW_TO_SIZE = ("Când adaugi un personaj, trage blocul mov din poză fără steag. "
+               "Scrie numărul indicat, atinge blocul o singură dată și pune-l înapoi în paletă.")

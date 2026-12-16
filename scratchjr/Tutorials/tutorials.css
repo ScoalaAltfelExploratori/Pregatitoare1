@@ -9,7 +9,7 @@ a{color:var(--green);text-underline-offset:.2em}a:focus-visible,summary:focus-vi
 main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82rem;font-weight:bold;text-transform:uppercase;letter-spacing:.08em}
 .lead{font-size:1.24rem;max-width:720px;margin:12px 0 24px}
 .skip{position:absolute;top:-80px;background:white;padding:8px}.skip:focus{top:0}
-.work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,50px);align-items:start}.work h2{margin-top:16px}.steps{padding-left:1.65rem}.steps li,.schedule li{padding-left:.2rem;margin-bottom:.75rem}.steps li::marker{font-weight:bold;color:var(--green)}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,4vw,50px);align-items:start}.work h2{margin-top:16px}.steps{padding-left:1.65rem}.steps li{padding-left:.2rem;margin-bottom:.75rem}.steps li::marker{font-weight:bold;color:var(--green)}
 .scene img,.card img{width:100%;height:auto;display:block}.scene img{border-radius:12px;border:1px solid var(--line)}.scene figcaption{font-size:.9rem}
 .controls{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0}.controls li{display:grid;justify-items:center;gap:5px;font-size:.84rem}.controls img{height:40px;width:50px;object-fit:contain}
 .check,.challenge,.help{padding:18px 22px;margin:24px 0;border-radius:12px}.check{background:#e7f2e5;border-left:5px solid var(--green)}.challenge{background:#fff1d2}.help{border:1px solid var(--line);background:white}
@@ -18,7 +18,7 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 .cards{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:26px 0}
 .card{display:block;height:100%;border:1px solid var(--line);background:white;border-radius:14px;overflow:hidden;text-decoration:none}.card:hover{border-color:var(--green)}.card div{padding:16px}.card h2{margin:.25rem 0}.card p{margin:0;color:var(--text)}
 .turn{justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding:12px 0}footer{font-size:.88rem;padding-bottom:24px}
-.mission{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0 24px;scroll-margin-top:12px}.mission h3{font-size:1.28rem}.mission h3 span{display:block;color:var(--green);font-size:.83rem;margin-bottom:4px}.mission details{border-top:1px solid var(--line)}.mission .target{margin:12px 0}.workshop h2{margin-top:30px}
+.mission{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0 24px;scroll-margin-top:12px}.mission h3{font-size:1.28rem}.mission h3 span{display:block;color:var(--green);font-size:.83rem;margin-bottom:4px}.mission .target{margin:12px 0}.workshop h2{margin-top:30px}
 .setup{max-width:480px}
 .taxi-setup .sizes,.taxi-ride .sizes{padding:0;list-style:none}
 .taxi-setup .sizes li,.taxi-ride .sizes li{margin:.4rem 0}
@@ -30,8 +30,8 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 .taxi-stops .scene{margin-top:5px}
 @media screen and (max-width:540px){.taxi-stops{grid-template-columns:1fr}}
 @media screen and (min-width:721px) and (max-width:940px){
-  .taxi-setup .sizes{font-size:.94rem}
-  .taxi-setup .sizes img{width:42px}
+  .work .sizes{font-size:.94rem}
+  .work .sizes img{width:42px}
 }
 .taxi-ride a[download]{font-size:.92rem}
 .taxi-setup .scene{align-self:center}
@@ -40,7 +40,18 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
   .taxi-ride .actor{display:grid;grid-template-columns:5rem minmax(0,1fr);column-gap:12px}
   .taxi-ride .strip{grid-column:2}
 }
-.bus-steps{padding-left:1.75rem;margin:1rem 0}.bus-steps li{padding:.8rem 0 .8rem .25rem;border-top:1px solid var(--line);break-inside:avoid}.bus-steps li::marker{font-weight:bold;color:var(--green)}.bus-steps h4{margin:0 0 .35rem;font-size:1.12rem}.bus-steps p{max-width:62ch}.step-blocks{display:block;max-width:100%;height:auto}.bus-steps details{margin-top:.4rem;border:0}
+.work:not(.taxi-setup) .sizes,.mission .sizes{padding:0;list-style:none}
+.help .actor,.mission .actor{padding:10px 0}
+.help .actor h3,.mission .actor h3{margin-bottom:6px;font-size:1.12rem}
+.bus-steps .scene{max-width:320px;margin:10px 0 0}
+@media(min-width:740px),print{
+  .bus-steps li{display:grid;grid-template-columns:1.35fr 1fr;gap:4px 20px;align-items:start;counter-increment:bus}
+  .bus-steps{counter-reset:bus}
+  .bus-steps h4::before{content:counter(bus) ". "}
+  .bus-steps .scene{grid-column:2;grid-row:1/4;margin:0}
+  .bus-steps .step-blocks{grid-column:1}
+}
+.bus-steps{padding-left:1.75rem;margin:1rem 0}.bus-steps li{padding:.8rem 0 .8rem .25rem;border-top:1px solid var(--line);break-inside:avoid}.bus-steps li::marker{font-weight:bold;color:var(--green)}.bus-steps h4{margin:0 0 .35rem;font-size:1.12rem}.bus-steps p{max-width:62ch}.step-blocks{display:block;max-width:100%;height:auto}
 @media(max-width:720px){.work{grid-template-columns:1fr}.scene{max-width:440px}.bar nav{gap:4px 16px}.card div{padding:12px}.check,.challenge,.help{padding:14px}.lead{font-size:1.12rem}}
 @media print{.bar,.skip,.turn{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
 
@@ -55,8 +66,18 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
   h4,.bus-steps h4 { font-size:13pt }
   h1,h2,h3,h4,summary,.mission p:has(+ .sizes) { break-after:avoid }
   .lead { font-size:13pt; margin:4pt 0 10pt }
-  .skip,.turn,.bar,.jump,.schedule,a[download],.workshop>h2 { display:none }
-  .work { display:block }
+  .skip,.turn,.bar,.jump,a[download],.workshop>h2 { display:none }
+  .work { display:grid; grid-template-columns:1.22fr 1fr; gap:12pt }
+  .work .scene { max-width:100% }
+  .help,.challenge,.mission:not(:has(.bus-steps)),.mission [data-model],.mission .actor { break-inside:avoid }
+  .mission:has(.bus-steps) { break-before:page }
+  .help .actor,.mission .actor { padding:4pt 0 }
+  .bus-steps .scene { max-width:48mm }
+  .work .sizes li { font-size:10pt }
+  .work .sizes img { width:26pt }
+  .controls img { height:26px; width:32px }
+  .controls { gap:6pt }
+  .work p { margin-bottom:5pt }
   .work h2 { margin-top:8pt }
   .sizes { margin:4pt 0 7pt; padding:0; list-style:none; break-inside:avoid }
   .sizes li { display:block; padding:0; margin:0 0 3pt; font-size:11.5pt }
@@ -69,7 +90,6 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
   .check,.help,.challenge,.mission { padding:0; border:0; border-radius:0; margin:8pt 0; background:white }
   .mission { border-top:1pt solid var(--line); padding-top:9pt; margin-top:12pt }
   .mission-intro { break-inside:avoid }
-  .mission details { border:none }
   .mission .target { margin:5pt 0 }
   summary { display:block; font-size:11pt; min-height:0 }
   details[open]>summary { margin:4pt 0 }
@@ -84,6 +104,21 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
   .taxi-stops .scene { max-width:100% }
   .taxi-stops { grid-template-columns:repeat(2,76mm) }
   .taxi-ride .strip,.taxi-ride p { margin:0 0 5pt }
-  .bus-steps li { padding:5pt 0 } .bus-steps .scene { max-width:54mm }
+  .bus-steps li { padding:4pt 0 }
+  .bus-steps li p, .bus-steps li h4 { margin:0 }
+  .bus-steps .scene { max-width:42mm }
+  .bus-steps .scene figcaption { display:none }
+  .bus-steps { padding-left:0 }
+  .mission:has(.bus-steps) .target { break-after:avoid }
+  footer { break-before:avoid }
+  .mission .strip { display:flex; align-items:center; gap:9pt; margin:3pt 0 }
+  .mission .strip img { max-width:64%; flex-shrink:0 }
+  .mission .strip figcaption { margin:0 }
+  .mission .scene.setup:not(.bus-steps .scene) { max-width:57mm }
+  .mission .actor h3 { font-size:12pt; margin:0 }
+  .mission:has([data-page="2"]):last-child { break-before:page }
+  .mission:has([data-page="2"]):last-child .scene.setup { max-width:42mm }
+  .workshop .mission:last-child { break-after:avoid }
+  .workshop .mission:last-child, .workshop .mission:last-child .actor:last-child { margin-bottom:0 }
   footer { margin-top:8pt; font-size:9pt }
 }

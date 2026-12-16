@@ -54,101 +54,83 @@ def greeting(conversation=False):
 
 activities = [
     dict(slug="drive-across-the-city", title="Cu autobuzul galben la școală", short="Autobuzul",
-         goal="Ana și Dan așteaptă pe trotuar. Tu conduci autobuzul școlar. Unde oprești ca să-i iei?",
+         goal="Du-i pe Ana și Dan la școală.",
          skill="Oprirea în stație și urcarea copiilor", official="Drive Across the City",
-         setup="Apasă căsuța, apoi +. Alege cartierul de la butonul cu peisaj. Din + de sub personaje adaugă autobuzul galben, o fată, un băiat și școala. Ca să scoți pisica, ține degetul pe ea și atinge crucea.",
-         steps=["Numără patru pătrățele spre dreapta de la mijlocul autobuzului. Acolo e stația, între Ana și Dan.",
-                "Atinge poza autobuzului. Folosește aceleași două blocuri ca la taxi: steagul verde și săgeata spre dreapta. De data asta, scrie 4 sub săgeată.",
-                "Apasă steagul verde de sus. Unde s-a oprit autobuzul?"],
-         check="Ana și Dan ar trebui să fie chiar lângă autobuz.",
-         puzzle="Șoferul vede de departe stația. Fă-l să meargă întâi două pătrățele și apoi să ajungă lângă copii. Cât mai are de mers?",
-         answer="Mai are două pătrățele. Încearcă Dreapta 2 și încă un Dreapta 2. Apoi pune la loc Dreapta 4, ca în pozele pentru urcare.",
+         setup="Apasă căsuța, apoi +. Alege cartierul. Adaugă autobuzul galben, fata, băiatul și școala. Ca să scoți pisica, ține apăsat pe ea și atinge crucea.",
+         instruction="Alege autobuzul. Scrie 4 sub săgeata spre dreapta.",
+         check="Apasă steagul. Oprește între Ana și Dan?",
+         puzzle="După 2 pași, câți mai sunt până în stație?",
+         answer="Încearcă două săgeți Dreapta 2. Pentru urcare, pune la loc Dreapta 4.",
          pages=[dict(background="Suburbs.svg", focus="autobuz", sprites=[
              actor("scoala","School","Școala",348,150,.35),
              actor("autobuz","Bus","Autobuzul",108,240,.20,flag(b("forward",4))),
              actor("ana","Girl1","Ana",187,192,.20), actor("dan","Boy2","Dan",222,192,.20)])],
          results={"puzzle":"Ana și Dan au coborât în fața școlii."}),
     dict(slug="run-a-race",title="Cine ajunge primul?",short="Cursa",skill="Viteza",official="Run a Race",
-         goal="Cursa are șase pătrățele. Cum îl faci pe iepure să ajungă primul?",
-         setup="Într-un proiect nou, alege parcul. Pornește grila și aliniază cățelul și iepurele la start, în stânga.",
-         steps=["La cățel, leagă steagul de săgeata spre dreapta și scrie 6.",
-                "Între steag și săgeată pune blocul portocaliu pentru viteză. Alege viteza mică. Fă același drum pentru iepure, cu viteza mare.",
-                "Atinge steagul de sus o singură dată. Urmărește iepurele. Unde e cățelul când iepurele trece linia?"],
-         check="Iepurele a ajuns primul. Lasă și cățelul să termine. Sunt iar unul sub altul?",
-         puzzle="Cățelul cere revanșa. Cum îl faci să câștige pe aceeași pistă?",
-         answer="Dă-i cățelului viteza mare și iepurelui viteza mică. Lasă cifra 6 la amândoi.",
+         goal="Ajută iepurele să câștige cursa de 6 pași.",
+         setup="Alege parcul, cățelul și iepurele.",
+         instruction="Pune blocul portocaliu de viteză după fiecare steag. Alege viteza mică pentru cățel și mare pentru iepure.",
+         check="Apasă steagul. Unde e cățelul când termină iepurele?",
+         puzzle="Cățelul cere revanșa. Cum îl faci să câștige?",
+         answer="Schimbă vitezele între ele. Păstrează cei 6 pași.",
          pages=[page("Park",actor("caine","Dog","Cățel",84,168,.30,flag(b("setspeed",0),b("forward",6))),
                      actor("iepure","Rabbit","Iepure",84,264,.35,flag(b("setspeed",2),b("forward",6))))]),
     dict(slug="sunset",title="Soarele apune",short="Apusul",skill="Ascunde",official="Sunset",
-         goal="Fă soarele să dispară acolo unde marea întâlnește cerul.",
-         setup="Alege plaja de zi și adaugă soarele. Așază mijlocul lui la două pătrățele deasupra mării.",
-         steps=["Atinge poza soarelui. Pune steagul, apoi săgeata în jos cu cifra 2. Pornește. A ajuns la apă?",
-                "Caută blocul mov Ascunde. Lipește-l după săgeată și apasă din nou steagul.",
-                "Apasă căsuța ca să păstrezi plaja. La următoarea întâlnire vom avea nevoie de ea."],
-         check="Poți urmări soarele până la apă înainte să dispară?",
-         puzzle="Cum faci apusul să dureze mai mult pe același drum de două pătrățele?",
-         answer="Îți amintești cățelul din cursă? Pune după steag blocul lui de viteză mică. Lasă apoi Jos 2 și Ascunde.",
+         goal="Fă soarele să dispară când ajunge la apă.",
+         setup="Alege plaja de zi și adaugă soarele.",
+         instruction="Încearcă întâi Jos 2. Apoi adaugă blocul mov Ascunde.",
+         check="Apasă steagul. Unde dispare soarele?",
+         puzzle="Cum prelungești apusul fără să schimbi drumul?",
+         answer="Pune viteza mică după steag.",
          pages=[page("BeachDay",sun())]),
     dict(slug="moonrise-after-sunset",title="După soare răsare luna",short="Luna",skill="Pagina următoare",official="Moonrise after Sunset",
-         goal="Când apune soarele, fă luna să răsară.",
-         setup="Deschide plaja cu apusul. Ai nevoie de șirul Steag → Jos 2 → Ascunde. Dacă ai făcut și răsăritul și vrei să-l păstrezi, fă acest șir pe o plajă nouă.",
-         steps=["Apasă + sub paginile din dreapta. Pentru pagina 2 alege decorul cu planeta cu inele. Pune luna jos, în dreapta planetei.",
-                "La lună leagă steagul de săgeata în sus și pune 4. Apoi atinge poza paginii 1 și alege soarele.",
-                "După Ascunde pune blocul roșu cu poza paginii 2. Apasă steagul de sus cât ești pe plajă."],
-         check="Ridică degetul de pe tabletă și privește. După apus, se văd stelele și începe să urce luna?",
-         puzzle="Vrei o poză cu luna la jumătatea drumului. După câte pătrățele o oprești?",
-         answer="La lună schimbă Sus 4 în Sus 2. Întoarce-te pe pagina 1 și pornește de la apus.",
+         goal="După apus, ridică luna pe cer.",
+         setup="Pe pagina 1 pune plaja și soarele. Apasă + sub pagini. Pe pagina 2 alege spațiul cu planeta cu inele și adaugă luna.",
+         instruction="La soare, după Ascunde, pune blocul roșu cu poza paginii 2. Programează luna pe pagina 2.",
+         check="Apasă steagul pe plajă. Se ridică luna singură?",
+         puzzle="Cum oprești luna la jumătatea drumului?",
+         answer="Schimbă Sus 4 în Sus 2 și pornește de pe plajă.",
          pages=[page("BeachDay",sun(True)),page("Space",actor("luna","Moon","Lună",300,192,.4,flag(b("up",4))))]),
     dict(slug="spooky-forest",title="Foșnet în pădure",short="Pădurea",skill="Două personaje, două acțiuni",official="Spooky Forest",
-         goal="Se aude un foșnet. Liliacul își ia zborul, iar broscuța sare în ascunzătoare. Poți porni amândouă animalele de la același steag?",
-         setup="Alege pădurea. Pune liliacul sus în stânga și broscuța jos, aproape de mijloc.",
-         steps=["Atinge poza liliacului. Pune un steag și patru pași spre dreapta.",
-                "Atinge acum poza broscuței. După steagul ei pune Sări 2, apoi blocul mov Ascunde.",
-                "Roagă un coleg să urmărească liliacul. Tu uită-te la broscuță. Apasă steagul de sus."],
-         check="Ce a văzut colegul tău? Ce a făcut broscuța chiar înainte să dispară?",
-         puzzle="Liliacul a ieșit din copac. Cum îl chemi înapoi cu o atingere?",
-         answer="Începe încă un șir la liliac. Pune degetul galben și patru pași spre stânga. După zbor, atinge liliacul de pe scenă.",
+         goal="La un foșnet, liliacul zboară și broscuța se ascunde.",
+         setup="Alege pădurea, liliacul și broscuța.",
+         instruction="Pune câte un steag la fiecare. Fă broscuța să sară înainte să se ascundă.",
+         check="Apasă steagul. Ce fac amândoi în același timp?",
+         puzzle="Cum chemi liliacul înapoi cu o atingere?",
+         answer="Adaugă la liliac un șir separat cu La atingere și Stânga 4.",
          pages=[page("Woods",actor("liliac","Bat","Liliac",108,96,.50,flag(b("forward",4))),
                      actor("broasca","Frog","Broscuță",264,258,.35,flag(b("hop",2),b("hide"))))]),
     dict(slug="dribble-a-basketball",title="Trei driblinguri",short="Baschet",skill="Repetă de un număr de ori",official="Dribble a Basketball",
-         goal="Lasă mingea să atingă podeaua de trei ori, apoi prinde-o la înălțimea de unde a pornit.",
-         setup="Alege sala de sport și mingea de baschet. Lasă două pătrățele sub minge până la locul unde vrei să lovească podeaua.",
-         steps=["Încearcă un dribling. La minge pune Steag → Jos 2 → Sus 2. A ajuns iar la mâna ta?",
-                "Ia blocul portocaliu Repetă și lipește-l de steag. Pune ambele săgeți înăuntru: întâi Jos, apoi Sus.",
-                "Scrie 3 sub Repetă. Pornește și numără cu voce tare de fiecare dată când mingea atinge podeaua."],
-         check="Unde e mingea când ai ajuns cu numărătoarea la trei?",
-         puzzle="Acum fă doar două driblinguri, mai încet. Mingea trebuie să urce la fel de sus. Ce schimbi?",
-         answer="Pune viteza mică după steag și scrie 2 sub Repetă. Lasă ambele săgeți la 2.",
+         goal="Fă mingea să atingă podeaua de trei ori.",
+         setup="Alege sala de sport și mingea de baschet.",
+         instruction="Încearcă Jos 2 și Sus 2. Pune ambele săgeți în blocul portocaliu Repetă și scrie 3.",
+         check="Apasă steagul. Unde se oprește mingea?",
+         puzzle="Cum faci două driblinguri lente la aceeași înălțime?",
+         answer="Pune viteza mică după steag și schimbă Repetă 3 în Repetă 2.",
          pages=[page("Gym",actor("minge","Basketball","Minge",240,216,.7,flag(repeat(3,b("down",2),b("up",2)))))]),
     dict(slug="dance-party",title="Dans până la semnal",short="Dans",skill="Sunet și repetare continuă",official="Dance Party",
-         goal="La fiecare Pop, broscuța face doi pași la dreapta și doi înapoi. Tu îi dai semnalul să se oprească.",
-         setup="Alege teatrul și pune broscuța în mijlocul scenei. Găsești sunetul Pop la blocurile verzi.",
-         steps=["Încearcă o tură. La broscuță pune Steag → Pop → Dreapta 2 → Stânga 2.",
-                "La capăt lipește blocul roșu Repetă mereu, cel cu săgeata rotundă. Pornește și bate din palme când auzi Pop.",
-                "După trei ture, atinge butonul roșu Stop de sus."],
-         check="La fiecare Pop, broscuța pornește iar din mijlocul scenei. Ai reușit să o oprești acolo?",
-         puzzle="Cum faci broscuța să se oprească singură după trei ture?",
-         answer="Scoate blocul roșu de la capăt. Pune Repetă 3 după steag, ca la baschet. Așază în el sunetul și ambele săgeți.",
+         goal="Pornește dansul broscuței și oprește-l după trei ture.",
+         setup="Alege teatrul și broscuța. Caută Pop la blocurile verzi.",
+         instruction="Încearcă o tură cu Pop și două săgeți. La capăt, pune blocul roșu Repetă mereu.",
+         check="La al treilea Pop, urmărește întoarcerea și apasă Stop.",
+         puzzle="Cum se poate opri singură după trei ture?",
+         answer="Scoate Repetă mereu. Pune Pop și ambele săgeți în Repetă 3.",
          pages=[page("Theatre",actor("broasca","Frog","Broscuță",216,240,.40,flag(b("playsnd","pop.mp3"),b("forward",2),b("back",2),b("forever"))))]),
     dict(slug="meet-and-greet",title="Ne întâlnim în parc",short="Salutul",skill="Un mesaj între personaje",official="Meet and Greet",
-         goal="Cățelul îl vede pe iepure în parc. Se apropie și spune «Salut!». Cum află iepurele că e rândul lui să vorbească?",
-         setup="Alege parcul. Pune cățelul în stânga. De la el numără opt pătrățele spre dreapta și așază acolo iepurele, la aceeași înălțime.",
-         steps=["La cățel pune Steag → Dreapta 4. Adaugă balonul mov Spune, atinge textul din el și scrie «Salut!».",
-                "După balon pune plicul închis din grupa galbenă. Atinge săgeata de sub plic și alege portocaliu.",
-                "La iepure pune plicul deschis de aceeași culoare și un balon cu «Bună!». Apasă steagul."],
-         check="Citește salutul cățelului. Cine răspunde?",
-         puzzle="Cum faci iepurele să sară înainte să spună «Bună!»?",
-         answer="La iepure pune Sări 2 chiar între plic și balon. Pornește întâlnirea de la steag.",
+         goal="Cățelul salută. Cum află iepurele când să răspundă?",
+         setup="Alege parcul, cățelul și iepurele.",
+         instruction="Scrie „Salut!” în balonul mov. Alege portocaliu sub ambele plicuri. Cățelul trimite plicul închis, iepurele îl primește pe cel deschis.",
+         check="Apasă steagul. Cine spune „Bună!”?",
+         puzzle="Cum faci iepurele să sară înainte de salut?",
+         answer="Pune Sari 2 între plic și balon.",
          pages=[greeting()]),
     dict(slug="conversation",title="Vii la joacă?",short="Dialogul",skill="Două culori, trei replici",official="Conversation",
-         goal="Cățelul întreabă «Jucăm?», iepurele răspunde «Da!», iar cățelul spune «Hai!».",
-         setup="Deschide parcul în care s-au salutat. Dacă vrei să păstrezi jocul cu mingea, alege un parc nou. Pune iepurele la opt pătrățele în dreapta cățelului.",
-         steps=["Lasă cățelul să meargă patru pași, să spună «Jucăm?» și să trimită portocaliu. La iepure, după plicul deschis portocaliu, pune balonul «Da!».",
-                "După «Da!», iepurele trimite albastru. Fă-i cățelului un șir nou cu plicul deschis albastru și balonul «Hai!».",
-                "Alege cu un coleg cine citește cățelul și cine citește iepurele. Apasă steagul și spuneți replicile când apar."],
-         check="Ai citit toate cele trei replici? Cine a vorbit de două ori?",
-         puzzle="Iepurele mai are ceva de spus: «La minge!». Cum îi dai cuvântul după «Hai!»?",
-         answer="După «Hai!» cățelul trimite verde. Fă un șir nou la iepure cu plicul deschis verde și balonul «La minge!».",
+         goal="Dă-le cățelului și iepurelui trei replici pe rând.",
+         setup="Alege parcul cu cei doi prieteni sau refă scena pe o pagină nouă.",
+         instruction="După „Da!”, iepurele trimite albastru. La cățel, începe un șir nou cu plicul albastru deschis.",
+         check="Apasă steagul și citiți pe roluri. Cine vorbește de două ori?",
+         puzzle="Cum îi dai iepurelui ultima replică după „Hai!”?",
+         answer="Trimite verde după „Hai!”. La iepure, adaugă un șir cu plicul verde deschis și „La minge!”.",
          pages=[greeting(True)]),
 ]
 
@@ -291,15 +273,6 @@ def build_taxi():
 <a href="solutie.sjr" download>Exemplu (.sjr)</a></article>
 {''.join(cards)}
 <p>Apasă căsuța ca să salvezi cursa.</p>
-<details class="help schedule" id="plan"><summary>Pentru profesor · Planul orei</summary>
-<p>Toate resursele sunt în galeria ScratchJr: decorul de iarnă cu cabana, mașina roșie cu șofer, fata cu fustă mov, băiatul cu bluză galbenă și sunetul Pop. Băiatul intră în proiect la exercițiul 5.</p>
-<ul><li><b>0–8 min.</b> Așezați taxiul și fata pe grilă. Un copil arată stația, altul arată destinația.</li>
-<li><b>8–16 min.</b> Programați oprirea la copac. Atingeți fata doar după sosirea taxiului și urmăriți urcarea.</li>
-<li><b>16–26 min.</b> Construiți cursa la atingere și șirul albastru al Marei. Verificați locul unde reapare fata.</li>
-<li><b>26–36 min.</b> Înlocuiți atingerea cu plicul portocaliu. Încercați o cursă completă de la steag.</li>
-<li><b>36–43 min.</b> Calculați returul gol. Fata trebuie să rămână la destinație.</li>
-<li><b>43–55 min.</b> După ce fiecare copil a dus-o pe Mara și a întors taxiul gol, adăugați băiatul la cabană. Construiți schimbul de pasageri. Folosiți rezervele cu cei care termină mai repede.</li>
-<li><b>55–60 min.</b> Un copil urmărește taxiul, altul povestește unde coboară fiecare pasager. Salvați și regăsiți proiectul în galerie.</li></ul></details>
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     (OUT / TAXI_FOLDER / "index.html").write_text(frame(TAXI_TITLE, "../", body, credit), encoding="utf-8")
@@ -323,25 +296,25 @@ def program_figures(pages, saved_images, prefix=""):
 
 BUS_STEPS = {
     "atelier": [
-        ("autobuz", 1, 3, "Anunță oprirea", "Alege autobuzul. După Dreapta 4, lipește blocul cu plicul închis (Trimite). Din săgeata de sub plic, alege portocaliu.",
+        ("autobuz", 1, 3, "Anunță oprirea", "După Dreapta 4, adaugă plicul închis. Alege portocaliu din săgeata de sub el.",
          "Autobuzul oprește în stație. Copiii încă așteaptă."),
-        ("ana", 1, 2, "Ana vine la ușă", "Alege Ana. Începe cu plicul deschis portocaliu (Primește). Lipește săgeata în jos și scrie 2.",
+        ("ana", 1, 2, "Ana vine la ușă", "La Ana, leagă plicul deschis portocaliu de Jos 2.",
          "Ana ajunge lângă autobuz. Dan rămâne pe trotuar."),
-        ("ana", 1, 3, "Ana urcă", "La capătul șirului Anei, pune blocul mov Ascunde.",
+        ("ana", 1, 3, "Ana urcă", "Adaugă blocul mov Ascunde.",
          "Ana se vede până la ușă, apoi dispare în autobuz."),
-        ("dan", 1, 3, "Urcă și Dan", "Alege Dan. Fă-i și lui șirul cu plicul deschis portocaliu, Jos 2 și Ascunde.",
+        ("dan", 1, 3, "Urcă și Dan", "Pune-i lui Dan aceleași blocuri ca Anei.",
          "Amândoi vin la ușă. La sfârșit, trotuarul e gol."),
     ],
     "puzzle": [
-        ("autobuz", 1, 4, "Condu până la școală", "Alege autobuzul. După plicul portocaliu, lipește încă o săgeată spre dreapta. Scrie 6.",
+        ("autobuz", 1, 4, "Condu până la școală", "La autobuz, pune Dreapta 6 după plicul portocaliu.",
          "Autobuzul ajunge la școală. Copiii sunt încă înăuntru."),
-        ("autobuz", 1, 5, "Anunță sosirea", "Lipește încă un plic Trimite după Dreapta 6. Alege albastru pentru sosirea la școală.",
+        ("autobuz", 1, 5, "Anunță sosirea", "După Dreapta 6, trimite albastru.",
          "Autobuzul oprește. Nimeni nu coboară încă."),
-        ("ana", 2, 3, "Ana apare la ușă", "Alege Ana. Începe un șir separat cu plicul deschis albastru. Pune Dreapta 6, apoi blocul mov Arată. Cât e ascunsă, Ana străbate același drum ca autobuzul.",
+        ("ana", 2, 3, "Ana apare la ușă", "La Ana, începe un șir cu plicul albastru deschis. Cât e ascunsă, Ana parcurge cei 6 pași ai autobuzului.",
          "Ana se vede la ușa autobuzului, în fața școlii."),
         ("ana", 2, 4, "Ana ajunge la intrare", "După Arată, adaugă săgeata în sus și scrie 3.",
          "Ana iese din autobuz și se oprește la intrarea în școală."),
-        ("dan", 2, 4, "Coboară și Dan", "Alege Dan. Păstrează șirul portocaliu pentru urcare. Fă-i un șir albastru pentru coborâre, ca al Anei.",
+        ("dan", 2, 4, "Coboară și Dan", "Adaugă și la Dan șirul albastru al Anei.",
          "La stație urcă doi copii. La școală îi vezi pe amândoi la intrare."),
     ],
 }
@@ -359,8 +332,8 @@ def bus_walkthrough(key, pages):
         items.append(f'''<li data-actor="p1_{actor_id}" data-strip="{strip}" data-count="{count}">
 <h4>{escape(title)}</h4><p>{escape(action)}</p>
 <img class="step-blocks" src="{name}.png" loading="lazy" alt="{escape(sprite["name"] + ' · ' + label)}">
-<details><summary>Vezi scena</summary><figure class="scene setup"><img src="{name}.jpg" width="480" height="360" loading="lazy" alt=""><figcaption>{escape(result)}</figcaption></figure></details></li>''')
-    trial = '<p>După fiecare pas, apasă săgeata de revenire de sus, apoi steagul verde. Poți compara ce vezi cu poza de la „Vezi scena”.</p>' if key == "atelier" else ""
+<figure class="scene setup"><img src="{name}.jpg" width="480" height="360" loading="lazy" alt=""><figcaption>{escape(result)}</figcaption></figure></li>''')
+    trial = '<p>După fiecare pas, apasă săgeata de revenire, apoi steagul.</p>' if key == "atelier" else ""
     return trial + '<ol class="bus-steps">' + ''.join(items) + '</ol>'
 
 
@@ -387,19 +360,17 @@ def render_activity(i, a, missions):
         for number in range(len(pages)-len(mission.pages)+1, len(pages)+1):
             added_by_page[number] = pages[number-1]["sprites"]
         added = "".join(scene_sizes(number, actors, len(pages)) for number, actors in added_by_page.items())
-        hint = f'<details><summary>Indiciu</summary><p>{escape(mission.hint)}</p></details>'
         if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
             instructions = bus_walkthrough(key, pages)
-            hint = ""
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
-{added}{hint}{instructions}
+{added}{instructions}
 <p class="target">{escape(mission.check)}</p>
-<details data-model="{key}"><summary>Arată-mi blocurile</summary>{layout}{blocks}
-<a href="{key}.sjr" download>Descarcă soluția (.sjr)</a></details></article>''')
+<div data-model="{key}">{layout}{blocks}
+<a href="{key}.sjr" download>Exemplu (.sjr)</a></div></article>''')
     images = ''.join(f'<figure class="scene"><img src="scena-{p}.jpg" width="480" height="360" alt="Scena de pornire pentru {escape(a["title"])}{f", pagina {p}" if len(a["pages"]) > 1 else ""}">'+
                      (f'<figcaption>Pagina {p}</figcaption>' if len(a["pages"]) > 1 else '')+'</figure>' for p in range(1,len(a["pages"])+1))
-    steps = ''.join(f'<li>{escape(step)}</li>' for step in a["steps"])
+    instruction = escape(a["instruction"])
     controls = ''
     if i == 0:
         buttons = [('setbkg','Alege decorul'),('personaj','Adaugă personaj'),('grid','Arată grila'),('go','Pornește')]
@@ -410,19 +381,14 @@ def render_activity(i, a, missions):
     jump = '<a href="#atelier">Urcarea</a> · <a href="#puzzle">Coborârea</a>' if a["slug"] == "drive-across-the-city" else '<a href="#atelier">Atelier și puzzle</a>'
     body = f'''
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
-<p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa pentru tabletă · PDF</a></p>
+<p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa PDF</a></p>
 
-<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"])) for number, scene in enumerate(a["pages"], 1))}<h2>Pune blocurile</h2><ol class="steps">{steps}</ol></div><div>{images}</div></div>
-<div class="check"><p>{a["check"]}</p></div>
-<details class="help"><summary>Arată-mi blocurile</summary>{examples}
-<a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
-<section class="challenge"><h2>Prima provocare</h2><p>{a["puzzle"]}</p><details><summary>Un indiciu și soluția</summary><p>{a["answer"]}</p></details></section>
+<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"])) for number, scene in enumerate(a["pages"], 1))}</div><div>{images}</div></div>
+<div class="help"><p>{instruction}</p>{examples}<p>{a["check"]}</p>
+<a href="solutie.sjr" download>Exemplu (.sjr)</a></div>
+<section class="challenge"><h2>Prima provocare</h2><p>{a["puzzle"]}</p><p>{a["answer"]}</p></section>
 <section class="workshop">
-{"".join(mission_cards[:2])}<h2>Dacă mai ai timp</h2>{"".join(mission_cards[2:])}</section>
-<details class="help schedule"><summary>Pentru profesor · Planul orei</summary>
-<p><b>0–20 min.</b> Arată primul bloc. Copiii așază personajele și încearcă programul. <b>20–28 min.</b> Citiți prima provocare și încercați o soluție.
-<b>28–40 min.</b> {missions[0][2].title}. <b>40–55 min.</b> {missions[1][2].title}.
-<b>55–60 min.</b> Un copil prezintă proiectul. Salvați.</p></details>
+{"".join(mission_cards[:2])}{"".join(mission_cards[2:])}</section>
 <nav class="turn" aria-label="Parcurs">{previous}{following}</nav>'''
     credit = f'Adaptare în română după <a href="{SOURCE}/{a["slug"]}">{escape(a["official"])}</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     return frame(a["title"], "../", body, credit)
@@ -435,15 +401,6 @@ def render_menu():
     body = f'''
 <h1 class="visually-hidden">Tutoriale ScratchJr</h1>
 <ol class="cards">{cards}</ol>
-<details class="help schedule"><summary>Pentru profesor · Autobuzul școlar (60 min)</summary>
-<p>Proiectează fișa. Copiii lucrează în ScratchJr pe tablete.</p>
-<ul><li><b>0–10 min.</b> Așezați autobuzul galben, copiii și școala pe grilă.</li>
-<li><b>10–20 min.</b> Porniți autobuzul și verificați dacă oprește în stație.</li>
-<li><b>20–28 min.</b> Împărțiți drumul până la stație în două mișcări.</li>
-<li><b>28–40 min.</b> Programați urcarea Anei și a lui Dan.</li>
-<li><b>40–55 min.</b> Duceți copiii la școală și programați coborârea. Rezervele adaugă drumul înapoi și soneria.</li>
-<li><b>55–60 min.</b> Apăsați căsuța pentru salvare, regăsiți proiectul după miniatură și reporniți-l.</li></ul>
-<p>Dacă un bloc rămâne singur, apropie-l de capătul celuilalt până se îmbină. Dacă se mișcă alt personaj, atinge miniatura celui dorit în stânga. După o probă, săgeata de resetare de sus readuce personajele la locurile de plecare.</p></details>
 <p><a href="../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a></p>'''
     return frame("Tutoriale ScratchJr", "", body, f'După cele nouă <a href="{SOURCE}">activități oficiale ScratchJr</a> ale DevTech Research Group, Boston College. Adaptări în română și provocări pentru clasă, <a href="{LICENSE}">CC BY-SA 4.0</a>.')
 
