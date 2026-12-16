@@ -195,8 +195,8 @@ TAXI_FOLDER = "00-cu-taxiul"
 TAXI_TITLE = "Prima cursă cu taxiul"
 
 
-def taxi_grid(file, description, caption):
-    return f'''<figure class="scene setup"><a href="{file}" aria-label="Mărește captura: {description}"><img src="{file}" width="1240" height="946" alt="{description}"></a><figcaption>{caption}</figcaption></figure>'''
+def taxi_grid(file, description):
+    return f'''<figure class="scene setup"><a href="{file}" aria-label="Mărește captura: {description}"><img src="{file}" width="1240" height="946" alt="{description}"></a></figure>'''
 
 
 def build_taxi():
@@ -229,29 +229,29 @@ def build_taxi():
     calls = [script("onclick", *board, b("wait", 5), send("Yellow")), luca_exit]
     routes = [
         ("jumatate", "2. Mara coboară la cabană",
-         "La taxi, începe un șir nou cu degetul galben: Dreapta 8, apoi Trimite albastru. La Mara, începe cu plicul deschis albastru. Pune Dreapta 8 cât e ascunsă, apoi Arată și Sus 3.",
-         "Apasă steagul. Când taxiul oprește la copac, atinge-o pe Mara ca să urce. Atinge apoi taxiul. Unde o vezi coborând?",
+         "Adaugă câte un șir nou la taxi și la Mara. Plicul albastru îi spune Marei când să coboare.",
+         "Apasă steagul. La copac, atinge-o pe Mara. După ce urcă, atinge taxiul.",
          winter([pickup, script("onclick", to_cabin, send("Blue"))], [tap_board, mara_exit])),
         ("atelier", "3. O singură pornire",
-         "Fă toată cursa de la steag. La taxi, după primele cinci pătrățele trimite portocaliu. Mută aici și drumul la cabană cu plicul albastru. La Mara, înlocuiește degetul galben de la urcare cu plicul deschis portocaliu.",
-         "Ține mâinile departe de scenă după ce apeși steagul. Mara așteaptă la copac, urcă și reapare la ușa cabanei?",
+         "Unește cele două drumuri ale taxiului. Între ele, pune plicul portocaliu închis. La Mara, înlocuiește degetul cu plicul portocaliu deschis.",
+         "Apasă doar steagul. Urcă Mara singură la copac?",
          winter([flag(*outward)], mara_auto)),
         ("retur", "4. Taxiul se întoarce gol",
-         "Mara rămâne la cabană. La capătul șirului taxiului pune ceasul portocaliu pe 10, pentru o secundă. Pune două săgeți spre stânga: una până la copac și alta până la locul de plecare.",
-         "Sunt opt pătrățele de la cabană la copac. Câte mai sunt de la copac la plecare? Verifică dacă Mara rămâne la cabană când pleacă taxiul.",
+         "După plicul albastru, adaugă o pauză de o secundă (Așteaptă 10). Întoarce taxiul în două etape.",
+         "Până la copac sunt 8 pași. Câți mai sunt până la plecare?",
          winter([flag(*outward, b("wait", 10), back_to_tree, back_to_start)], mara_auto)),
         ("puzzle", "5. Puzzle greu · Schimb de pasageri",
-         "Fratele Marei, Luca, iese din cabană. El vrea să meargă la copac. Abia acum adaugă băiatul. Pune-l în dreapta ușii cabanei, la două rânduri deasupra drumului. Mara pornește tot de la copac. După ce coboară Mara, taxiul îl ia pe Luca, îl lasă la copac și se întoarce gol la plecare.",
-         "La cabană trimite galben pentru urcarea lui Luca. Între cele două săgeți spre stânga trimite verde: acolo vrea să coboare. La final, poți arăta unde a rămas fiecare copil?",
+         "Luca vrea să ajungă de la cabană la copac. Adaugă băiatul cu bluza galbenă.",
+         "La taxi, înlocuiește pauza cu plicul galben ca să urce Luca. Trimite plicul verde la copac ca să coboare.",
          winter([flag(*outward, send("Yellow"), *bring_luca)], mara_auto,
                 [receive("Yellow", *board), luca_exit])),
         ("rezerva-1", "Rezerva 1 · Luca pleacă la comandă",
-         "Luca încă își pune mănușile. Oprește cursa de la steag după coborârea Marei. Când îl atingi pe Luca la cabană, el urcă, se așază (Așteaptă 5) și trimite galben. La taxi mută drumul de întoarcere într-un șir care începe cu plicul deschis galben.",
-         "Lasă taxiul să aștepte. Atinge-l pe Luca. El coboară la copac, iar Mara rămâne la cabană.",
+         "Luca încă își pune mănușile. Mută întoarcerea taxiului într-un șir separat. Acum Luca trimite plicul galben când e gata.",
+         "Apasă steagul. După ce coboară Mara, atinge-l pe Luca.",
          winter([flag(*outward), receive("Yellow", *bring_luca)], mara_auto, calls)),
         ("rezerva-2", "Rezerva 2 · Semnalul de la cabană",
-         "Luca așteaptă două semnale ca să știe că a sosit taxiul lui. După plicul albastru, pune sunetul Pop și o pauză scurtă în blocul Repetă. Alege numărul de repetări.",
-         "Ascultă semnalul până la capăt, apoi atinge-l pe Luca. Cine se întoarce la copac? Cine rămâne la cabană?",
+         "Fă taxiul să claxoneze de două ori la cabană. Pune sunetul Pop și pauza în blocul Repetă.",
+         "Atinge-l pe Luca după al doilea claxon.",
          winter([flag(*outward, repeat(2, b("playsnd", "pop.mp3"), b("wait", 5))),
                  receive("Yellow", *bring_luca)], mara_auto, calls)),
     ]
@@ -264,38 +264,33 @@ def build_taxi():
         examples = program_figures(model, saved_images, key+"-")
         photo = ""
         if key in ("jumatate", "puzzle"):
-            caption = "Mara a coborât la cabană." if key == "jumatate" else "Mara e la cabană, Luca e la copac, iar taxiul e gol."
-            photo = f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" width="480" height="360" alt="" data-result><figcaption>{caption}</figcaption></figure>'
+            result = "Mara a coborât la cabană." if key == "jumatate" else "Mara la cabană, Luca la copac și taxiul la plecare."
+            photo = f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" width="480" height="360" alt="{result}" data-result></figure>'
         grid = ""
         if key == "puzzle":
-            grid = size_list(scene["sprites"][-1:]) + taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9",
-                            "Pune-l pe Luca la coloana 17, rândul 9. Mara rămâne la coloana 7, pe același rând.")
-            examples = '<figure class="scene setup"><img loading="lazy" src="puzzle-statii.jpg" data-page="1" width="480" height="360" alt="Mara la copac și Luca în dreapta cabanei, înainte de pornire"><figcaption>Aici îi așezi înainte de prima cursă cu doi pasageri.</figcaption></figure>' + examples
-        cards.append(f'''<article class="mission" id="{key}"><h3>{escape(title)}</h3><p>{escape(action)}</p>{grid}<p class="target">{escape(check)}</p>
-{photo}<details data-model="{key}"><summary>Arată-mi blocurile</summary>{examples}<a href="{key}.sjr" download>Descarcă exemplul (.sjr)</a></details></article>''')
+            start = taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9")
+            grid = size_list(scene["sprites"][-1:]) + f'<div class="taxi-stops"><div><b>La plecare</b>{start}</div><div><b>La final</b>{photo}</div></div>'
+            photo = ""
+        cards.append(f'''<article class="taxi-ride" id="{key}" data-model="{key}"><h2>{escape(title)}</h2>
+<p>{escape(action)}</p>{grid}<p>{escape(check)}</p>
+{examples}{photo}<a href="{key}.sjr" download>Exemplu (.sjr)</a></article>''')
     body = f'''
-<div class="kicker">Lecția 0 · Pe tabletă · 60 de minute</div><h1>{TAXI_TITLE}</h1>
-<p class="lead">Mara așteaptă lângă copac. Îi este frig și vrea să ajungă la cabană. Tu conduci taxiul roșu. În primele patru exerciții o duci doar pe Mara.</p>
-<p class="jump"><a href="Fisa_tutorial_00.pdf">Fișa pentru tabletă · PDF</a></p>
-<div class="work"><div><h2>Pregătește stația</h2><ol class="steps">
-<li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Din galeria de personaje adaugă mașina roșie și o fată. Ea este Mara.</li>
-<li>{HOW_TO_SIZE}</li>
-<li>{GRID_GUIDE}{size_list(first["sprites"])}</li>
-</ol></div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă", "Taxi: coloana 3, rândul 7. Mara: coloana 7, rândul 9. Atinge poza ca s-o mărești.")}</div>
-<div class="work"><div><h2>1. Ia-o pe Mara de la copac</h2><ol class="steps">
-<li>Alege taxiul. Leagă steagul verde de săgeata spre dreapta și scrie <b>5</b>.</li>
-<li>Alege-o pe Mara. Leagă degetul galben de <b>Jos 2</b>, apoi de blocul mov <b>Ascunde</b>.</li>
-<li>Apasă steagul. Așteaptă să oprească taxiul, apoi atinge-o pe Mara pe scenă. O vezi cum ajunge la portieră și dispare în mașină?</li>
-</ol></div><figure class="scene"><img src="scena-1.jpg" width="480" height="360" alt="Mara așteaptă lângă copac, între taxiul roșu și cabană."></figure></div>
-<figure class="scene setup"><img loading="lazy" src="mara-in-taxi.jpg" width="480" height="360" alt=""><figcaption>Mara a urcat. La pasul următor o duci la cabană.</figcaption></figure>
-<details class="help"><summary>Arată-mi blocurile</summary>{program_figures(pages, {})}
-<a href="solutie.sjr" download>Descarcă exemplul (.sjr)</a></details>
-<section class="workshop"><h2>Cursa Marei</h2>
-<p>Păstrează blocurile de la cursa dinainte. Înainte de fiecare probă, apasă săgeata de revenire de sus ca să readuci taxiul și pasagerii la locurile de plecare.</p>
-{''.join(cards[:3])}
-<h2>Al doilea pasager</h2>{cards[3]}
-<h2>Dacă mai ai timp</h2>{''.join(cards[4:])}</section>
-<p>Apasă căsuța ca să salvezi cursa. La autobuz vei folosi aceleași două blocuri ca să oprești în stație.</p>
+<div class="kicker">Lecția 0 · 60 min <a class="jump" href="Fisa_tutorial_00.pdf">Fișa PDF</a></div><h1>{TAXI_TITLE}</h1>
+<p class="lead">Mara așteaptă la copac. Du-o cu taxiul până la cabană.</p>
+<div class="work taxi-setup"><div><h2>Pregătește scena</h2><ol class="steps">
+<li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Adaugă mașina roșie și fata cu fustă mov.</li>
+<li>Pentru fiecare, trage blocul mov <b>Micșorează</b> fără steag. Scrie <b>6</b>, atinge blocul o singură dată și pune-l înapoi în paletă.</li>
+<li>Pornește grila și așază personajele. Citește coloana jos și rândul în stânga.</li>
+</ol>{size_list(first["sprites"])}</div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă")}</div>
+<article class="taxi-ride" id="pornire"><h2>1. Ia-o pe Mara de la copac</h2>
+<p>Alege taxiul în stânga și unește blocurile. Apoi fă la fel pentru Mara.</p>
+{program_figures(pages, {})}
+<p>Apasă steagul. Când taxiul oprește la copac, atinge-o pe Mara ca să urce.</p>
+<figure class="scene setup"><img src="mara-in-taxi.jpg" width="480" height="360" alt="Mara a urcat în taxi la copac."></figure>
+<p>Înainte de fiecare probă, apasă săgeata de revenire de sus.</p>
+<a href="solutie.sjr" download>Exemplu (.sjr)</a></article>
+{''.join(cards)}
+<p>Apasă căsuța ca să salvezi cursa.</p>
 <details class="help schedule" id="plan"><summary>Pentru profesor · Planul orei</summary>
 <p>Toate resursele sunt în galeria ScratchJr: decorul de iarnă cu cabana, mașina roșie cu șofer, fata cu fustă mov, băiatul cu bluză galbenă și sunetul Pop. Băiatul intră în proiect la exercițiul 5.</p>
 <ul><li><b>0–8 min.</b> Așezați taxiul și fata pe grilă. Un copil arată stația, altul arată destinația.</li>

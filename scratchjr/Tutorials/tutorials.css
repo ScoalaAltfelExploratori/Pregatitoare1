@@ -20,6 +20,26 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
 .turn{justify-content:space-between;border-top:1px solid var(--line);margin-top:20px;padding:12px 0}footer{font-size:.88rem;padding-bottom:24px}
 .mission{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px);margin:14px 0 24px;scroll-margin-top:12px}.mission h3{font-size:1.28rem}.mission h3 span{display:block;color:var(--green);font-size:.83rem;margin-bottom:4px}.mission details{border-top:1px solid var(--line)}.mission .target{margin:12px 0}.workshop h2{margin-top:30px}
 .setup{max-width:480px}
+.taxi-setup .sizes,.taxi-ride .sizes{padding:0;list-style:none}
+.taxi-setup .sizes li,.taxi-ride .sizes li{margin:.4rem 0}
+.taxi-ride{margin:1rem 0;padding:clamp(14px,2.4vw,24px);background:white;border:1px solid var(--line);border-radius:12px}
+.taxi-ride .actor{padding:10px 0}
+.taxi-ride .actor h3,.taxi-ride .strip{margin-bottom:6px}
+.taxi-ride .scene{max-width:340px}
+.taxi-stops{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:16px;break-inside:avoid}
+.taxi-stops .scene{margin-top:5px}
+@media screen and (max-width:540px){.taxi-stops{grid-template-columns:1fr}}
+@media screen and (min-width:721px) and (max-width:940px){
+  .taxi-setup .sizes{font-size:.94rem}
+  .taxi-setup .sizes img{width:42px}
+}
+.taxi-ride a[download]{font-size:.92rem}
+.taxi-setup .scene{align-self:center}
+.kicker .jump{float:right}
+@media(min-width:740px),print{
+  .taxi-ride .actor{display:grid;grid-template-columns:5rem minmax(0,1fr);column-gap:12px}
+  .taxi-ride .strip{grid-column:2}
+}
 .bus-steps{padding-left:1.75rem;margin:1rem 0}.bus-steps li{padding:.8rem 0 .8rem .25rem;border-top:1px solid var(--line);break-inside:avoid}.bus-steps li::marker{font-weight:bold;color:var(--green)}.bus-steps h4{margin:0 0 .35rem;font-size:1.12rem}.bus-steps p{max-width:62ch}.step-blocks{display:block;max-width:100%;height:auto}.bus-steps details{margin-top:.4rem;border:0}
 @media(max-width:720px){.work{grid-template-columns:1fr}.scene{max-width:440px}.bar nav{gap:4px 16px}.card div{padding:12px}.check,.challenge,.help{padding:14px}.lead{font-size:1.12rem}}
 @media print{.bar,.skip,.turn{display:none}body{font-size:11pt}.work{grid-template-columns:3fr 2fr}main,footer{padding:8px}.scene,.strip,.actor{break-inside:avoid}.cards{grid-template-columns:repeat(3,1fr)}}
@@ -57,6 +77,13 @@ main{padding-top:clamp(28px,5vw,60px)}.kicker{color:var(--green);font-size:.82re
   .strip img,.step-blocks { max-width:100%; max-height:40pt; width:auto }
   .actor { padding:5pt 0; break-inside:auto }
   .actor h3 { font-size:12pt; margin:0 }
+  .taxi-setup { display:grid; grid-template-columns:1.15fr 1fr; gap:10pt }
+  .taxi-ride { border:0; padding:0; margin:8pt 0; break-inside:avoid }
+  .taxi-ride .actor { padding:4pt 0; break-inside:avoid }
+  .taxi-ride .scene { max-width:60mm }
+  .taxi-stops .scene { max-width:100% }
+  .taxi-stops { grid-template-columns:repeat(2,76mm) }
+  .taxi-ride .strip,.taxi-ride p { margin:0 0 5pt }
   .bus-steps li { padding:5pt 0 } .bus-steps .scene { max-width:54mm }
   footer { margin-top:8pt; font-size:9pt }
 }
