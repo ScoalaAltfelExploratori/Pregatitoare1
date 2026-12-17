@@ -1,0 +1,83 @@
+main { padding-top: 1.75rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 1fr) minmax(11rem, .7fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  margin: 1.25rem 0 2rem;
+  padding: clamp(14px, 2vw, 24px);
+  background: #fff2c2;
+  border-radius: 18px;
+}
+.preview { display: block; width: 100%; border-radius: 13px; }
+.bus-download { margin: .35rem 0; font-size: 1.24rem; text-align: center; }
+.get p, .qr { margin: 0; font-size: 1rem; }
+.qr { text-align: center; font-weight: bold; cursor: zoom-in; }
+.qr img { display: block; width: min(100%, 212px); height: auto; margin: 0 auto .25rem; }
+.guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.guide li { counter-increment: step; display: flex; flex-direction: column; }
+.guide p { position: relative; padding-left: 2.6rem; }
+.guide p::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -.1rem;
+  width: 2rem;
+  line-height: 2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+/* Frame the relevant part of each 1280 × 800 capture. Tap for the full screen. */
+.screen {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin-top: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+  cursor: zoom-in;
+}
+.screen img { position: absolute; width: 200%; max-width: none; top: var(--top); left: var(--left); }
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: var(--ring);
+  border: clamp(3px, .4vw, 5px) solid #d03217;
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px white;
+}
+.home { --top: -137.5%; --left: -14%; --ring: 20% 35% 18% 35%; }
+.ribbon { --top: -5%; --left: -2%; --ring: 49% 23% 17% 63%; }
+.ribbon::after { border-radius: 50%; }
+.files { --top: -74%; --left: 0%; --ring: 18% 68% 7% 2%; }
+.gift { --top: -8%; --left: -66%; --ring: 36% 33% 4% 32%; }
+.hint { margin-block: 1.5rem; }
+.trial { margin: 2rem 0; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+.compare figure { display: flex; flex-direction: column; gap: .75rem; }
+.compare a { margin-top: auto; cursor: zoom-in; }
+.compare img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.first-program { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem; background: #fff2c2; border-radius: 12px; }
+.first-program a { position: relative; overflow: hidden; width: 200px; aspect-ratio: 2/1; border-radius: 10px; }
+.first-program img { position: absolute; width: 640%; max-width: none; left: -142%; top: -622%; }
+.first-program p { margin: 0; }
+@media (max-width: 760px) {
+  .start { grid-template-columns: 1fr 1fr; }
+  .get { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+}
+@media (max-width: 620px) {
+  .guide, .start { grid-template-columns: 1fr; }
+  .preview { max-width: 320px; margin: auto; }
+}

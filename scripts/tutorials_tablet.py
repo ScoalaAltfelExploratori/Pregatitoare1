@@ -375,8 +375,14 @@ def render_activity(i, a, missions):
     previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else f'<a href="../{TAXI_FOLDER}/index.html">← {TAXI_TITLE}</a>'
     following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
     jump = '<a href="#atelier">Urcarea</a> · <a href="#puzzle">Coborârea</a>' if a["slug"] == "drive-across-the-city" else '<a href="#atelier">Atelier și puzzle</a>'
+    trial = ''
+    if a["slug"] == "drive-across-the-city":
+        trial = '''<aside class="bus-import" aria-label="Scena pentru tabletă">
+<div><strong>Pe tabletă · Doar Ana</strong><br>Autobuzul, Ana și școala sunt deja la locul lor.</div>
+<a href="import/index.html">Descarcă scena și vezi pașii →</a>
+</aside><h2>De la zero · Ana și Dan</h2>'''
     body = f'''
-<div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
+<div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1>{trial}<p class="lead">{a["goal"]}</p>
 <p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa PDF</a></p>
 
 <div class="work grid-setup"><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"]), "solutie") for number, scene in enumerate(a["pages"], 1))}</div>

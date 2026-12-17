@@ -1,4 +1,8 @@
 @import url("../placements.css");
+.bus-import{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:1.5rem 0 2rem;padding:1.1rem;background:#fff2c2;border-radius:14px}
+.bus-import a,.bus-download{display:inline-block;background:var(--green);color:white;padding:.8rem 1.15rem;border-radius:10px;font-weight:bold;text-decoration:none}
+.bus-import a:hover,.bus-download:hover{background:#0d4935;text-decoration:underline}
+@media print{.bus-import,.bus-import+h2{display:none}}
 :root{color-scheme:light;--ink:#193f38;--text:#344e49;--green:#146143;--line:#cbded2;--paper:#fffdf8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--text);font:1.12rem/1.55 "Trebuchet MS",Arial,sans-serif}
