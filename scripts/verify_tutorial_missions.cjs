@@ -37,6 +37,37 @@ function verifyRide(frames, id, from, to, startX) {
   position(frames.at(-1),id,startX+to-from,122,1);
 }
 
+function verifyBus(frames, stage) {
+  const end=frames.at(-1), bus='p1_autobuz', ana='p1_ana', dan='p1_dan';
+  position(frames[0],bus,60,300);
+  position(frames[0],ana,228,204,1);
+  if(stage==='solutie') {
+    position(end,bus,204,300); position(end,ana,228,204,1);
+    return;
+  }
+  for(const id of [ana,dan]) {
+    if(id===dan && !end[dan])continue;
+    const x=id===ana?228:156;
+    const board=frames.findIndex(f=>f[id][2]===0);
+    assert.ok(board>0,id+' boards');
+    position(frames[board],id,x,228,0);
+    position(frames[board],bus,204,300);
+    if(stage==='atelier') {
+      position(end,bus,204,300);
+      position(end,id,x,228,0);
+      continue;
+    }
+    const arrival=id===ana?396:300;
+    const out=frames.findIndex((f,i)=>i>board && f[id][2]>0);
+    assert.ok(out>board,id+' gets off');
+    position(frames[out],bus,arrival,300);
+    position(frames[out],id,x+arrival-204,228);
+    position(end,id,x+arrival-204,204,1);
+    if(id===dan) position(frames[out],ana,228,228,0);
+  }
+  if(stage!=='atelier') position(end,bus,stage.startsWith('rezerva')?60:396,300);
+}
+
 async function verifyMission(page, lesson, variant) {
   const n=['atelier','puzzle','rezerva-1','rezerva-2'].indexOf(variant);
   const run=await perform(page,'#go'), end=run.at(-1);
@@ -72,24 +103,12 @@ async function verifyMission(page, lesson, variant) {
     position(frames.at(-1),'p1_taxi',emptyReturn?60:372,194);
   }
   if(lesson===1) {
-    position(end,'p1_autobuz',[204,348,108,108][n],240);
-    for(const [id,x] of [['p1_ana',187],['p1_dan',222]]) {
-      const boarding=run.findIndex(f=>f[id][2]===0);
-      assert.ok(boarding>0);
-      position(run[boarding],'p1_autobuz',204,240);
-      position(run[boarding],id,x,240,0);
-      if(n===0) position(end,id,x,240,0);
-      else {
-        const alighting=run.slice(boarding).find(f=>f[id][2]>0);
-        position(alighting,'p1_autobuz',348,240);
-        position(end,id,x+144,168,1);
-      }
-    }
-    if(n===3) {
+    verifyBus(run,variant);
+    if(variant==='rezerva-2') {
       const bell=await tap('p1_scoala');
-      position(bell.at(-1),'p1_ana',331,144,0);
-      position(bell.at(-1),'p1_dan',366,144,0);
-      position(bell.at(-1),'p1_autobuz',108,240);
+      position(bell.at(-1),'p1_ana',420,204,0);
+      position(bell.at(-1),'p1_dan',252,204,0);
+      position(bell.at(-1),'p1_autobuz',60,300);
     }
   }
   if(lesson===2) {
@@ -178,4 +197,4 @@ async function verifyMission(page, lesson, variant) {
   }
 }
 
-module.exports={verifyMission};
+module.exports={verifyMission,verifyBus};

@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
-const { verifyMission } = require('./verify_tutorial_missions.cjs');
+const { verifyMission, verifyBus } = require('./verify_tutorial_missions.cjs');
 const root = path.resolve(__dirname, '../scratchjr/Tutorials');
 const colors = ['Orange', 'Red', 'Yellow', 'Green', 'Blue', 'Purple'];
 
@@ -99,8 +99,7 @@ async function observe(page, data, number) {
   const first=frames[0], last=frames.at(-1);
   const moved=(id,axis)=>last[id][axis]-first[id][axis];
   if(number===1) {
-    assert.equal(moved('p1_autobuz',0),96);
-    for (const id of ['p1_ana','p1_dan']) assert.deepEqual(last[id],first[id]);
+    verifyBus(frames,'solutie');
   }
   if(number===2) {
     assert.ok(frames.some(f=>f.p1_iepure[0]-first.p1_iepure[0]===144 && f.p1_caine[0]-first.p1_caine[0]<144));
@@ -213,50 +212,92 @@ async function checkGallerySizes(browser) {
 }
 
 async function captureBusSteps(browser, directory) {
-  const archive = unzipSync(fs.readFileSync(path.join(directory,'puzzle.sjr')));
-  const original = JSON.parse(strFromU8(archive['project/data.json']));
-  const draft = structuredClone(original);
+  const read = name => unzipSync(fs.readFileSync(path.join(directory,name+'.sjr')));
+  const decode = zip => JSON.parse(strFromU8(zip['project/data.json']));
+  const sheet = new JSDOM(fs.readFileSync(path.join(directory,'index.html'),'utf8'));
+  const doc = sheet.window.document;
+  const source = stage => decode(read(stage)).json.page1;
+  const draft = decode(read('import/Autobuz'));
   const scene = draft.json.page1;
-  for (const id of scene.sprites) scene[id].scripts = [];
-  // Where each child should be when this version of the program finishes.
-  const stops = [
-    [204,187,192,1,222,192,1], [204,187,240,1,222,192,1],
-    [204,187,240,0,222,192,1], [204,187,240,0,222,240,0],
-    [348,187,240,0,222,240,0], [348,187,240,0,222,240,0],
-    [348,331,240,1,222,240,0], [348,331,168,1,222,240,0],
-    [348,331,168,1,366,168,1],
+  const shots = path.join(directory,'capturi');
+  fs.mkdirSync(shots,{recursive:true});
+  fs.mkdirSync(path.join(directory,'blocuri'),{recursive:true});
+  const expected = [
+    [204,228,204,1], [204,228,204,1], [204,228,228,1], [204,228,228,0],
+    [396,228,228,0], [396,228,228,0], [396,420,228,1], [396,420,204,1],
+    [396,420,204,1,156,228,0], [396,420,204,1,156,228,0],
+    [396,420,204,1,252,228,1], [396,420,204,1,252,204,1]
   ];
-  const dom = new JSDOM(fs.readFileSync(path.join(directory,'index.html'),'utf8'));
-  try {
-    const steps = [...dom.window.document.querySelectorAll('.bus-steps li')];
-    assert.equal(steps.length,stops.length);
-    for (const [i, step] of steps.entries()) {
-      const {actor,strip,count} = step.dataset;
-      const idx = Number(strip)-1;
-      const blocks = original.json.page1[actor].scripts[idx].slice(0,Number(count));
-      scene[actor].scripts[idx] = blocks;
-      draft.name = 'Autobuz - pasul '+(i+1);
-      archive['project/data.json'] = strToU8(JSON.stringify(draft));
-      const context = await browser.newContext({viewport:{width:1280,height:800}});
-      try {
-        const page = await context.newPage();
-        await openProject(page, {name:'pas.sjr',mimeType:'application/octet-stream',buffer:Buffer.from(zipSync(archive))},draft.name);
-        await page.locator('.spritethumb').nth(scene.sprites.indexOf(actor)).click();
-        const offset = scene[actor].scripts.slice(0,idx).reduce((n,s)=>n+s.length,0);
-        const stripElements = page.locator(`#${actor}_scripts > div:nth-child(n+${offset+1}):nth-child(-n+${offset+blocks.length})`);
-        assert.equal(await stripElements.count(),blocks.length);
-        if(!process.argv.includes('--scenes-only')) await captureStrip(page,stripElements,blocks,directory,step.querySelector('.step-blocks').getAttribute('src'));
-        await startRecording(page,draft.json);
-        await page.locator('#go').click();
-        await page.waitForFunction(()=>window.tutorialFrames.some(f=>f.running) && document.querySelector('#go.on'));
-        const state = await page.evaluate(()=>{window.tutorialRecording=false;return window.tutorialFrames.at(-1);});
-        assert.deepEqual([state.p1_autobuz[0],...state.p1_ana,...state.p1_dan],stops[i],draft.name);
-        await page.locator('#stage').screenshot({path:path.join(directory,step.querySelector('.scene img').getAttribute('src')),quality:92});
-        console.log('OK',draft.name);
-      } finally {await context.close();}
+  async function load(data, archive) {
+    const page = await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1.5});
+    archive['project/data.json'] = strToU8(JSON.stringify(data));
+    await openProject(page,{name:'pas.sjr',mimeType:'application/octet-stream',buffer:Buffer.from(zipSync(archive))},data.name);
+    await page.locator('#backdrop.in').waitFor({state:'hidden'});
+    return page;
+  }
+  async function captureCode(page, model, figure) {
+    const {actor,strip,count}=figure.dataset;
+    const sprite=model[actor], idx=Number(strip)-1;
+    const blocks=sprite.scripts[idx];
+    assert.equal(blocks.length,Number(count));
+    await page.locator('.spritethumb').nth(model.sprites.indexOf(actor)).click({position:{x:22,y:22}});
+    const offset=sprite.scripts.slice(0,idx).reduce((n,s)=>n+s.length,0);
+    const elements=page.locator(`#${actor}_scripts > div:nth-child(n+${offset+1}):nth-child(-n+${offset+blocks.length})`);
+    assert.equal(await elements.count(),blocks.length);
+    await captureStrip(page,elements,blocks,directory,figure.querySelector('img').getAttribute('src'));
+  }
+  const steps=[...doc.querySelectorAll('.ride-step')];
+  assert.equal(steps.length,expected.length);
+  for (const [i, step] of steps.entries()) {
+    if(i===8) {
+      const both=source('import/Dan');
+      for(const id of scene.sprites) assert.deepEqual(scene[id],both[id]);
+      assert.deepEqual(both.p1_dan.scripts,[]);
+      Object.assign(scene,both);
     }
-    for (const id of scene.sprites) assert.deepEqual(scene[id].scripts,original.json.page1[id].scripts);
-  } finally {dom.window.close();}
+    const figure=step.querySelector('.code');
+    const {actor,strip,count,stage}=figure.dataset;
+    const idx=Number(strip)-1, final=source(stage);
+    scene[actor].scripts[idx]=final[actor].scripts[idx].slice(0,Number(count));
+    const completed=[0,3,7,11].includes(i);
+    if(completed) assert.deepEqual(scene,final);
+    draft.name='Autobuz - pasul '+(i+1);
+    const page=await load(draft,read(stage));
+    try {
+      if(i===0) await page.locator('#stage').screenshot({path:path.join(directory,'scena-1.jpg'),quality:94});
+      if(i===8) await page.locator('#stage').screenshot({path:path.join(directory,'import/dan.png')});
+      await captureCode(page,scene,figure);
+      await startRecording(page,draft.json);
+      await page.locator('#go').click();
+      await page.waitForFunction(()=>window.tutorialFrames.some(f=>f.running) && document.querySelector('#go.on'));
+      const frames=await page.evaluate(()=>{window.tutorialRecording=false;return window.tutorialFrames;});
+      const end=frames.at(-1);
+      assert.deepEqual([end.p1_autobuz[0],...end.p1_ana,...(end.p1_dan||[])],expected[i],draft.name);
+      if(completed) verifyBus(frames,stage);
+      await page.locator('#stage').screenshot({path:path.join(directory,step.querySelector('figure:not(.code) img').getAttribute('src')),quality:94});
+      console.log('OK',draft.name);
+    } finally {await page.close();}
+  }
+  for(const key of ['rezerva-1','rezerva-2']) {
+    const zip=read(key), project=decode(zip), page=await load(project,zip);
+    try {
+      for(const fig of doc.querySelectorAll(`figure[data-stage="${key}"]`)) await captureCode(page,project.json.page1,fig);
+      await startRecording(page,project.json);
+      await verifyMission(page,1,key);
+      await page.locator('#stage').screenshot({path:path.join(shots,key+'.jpg'),quality:94});
+      console.log('OK',key);
+    } finally {await page.close();}
+  }
+  // Pause for the picture at the first school stop by ending this copy at red.
+  const zip=read('puzzle'), stop=decode(zip);
+  stop.json.page1.p1_autobuz.scripts[0].length=5;
+  const page=await load(stop,zip);
+  try {
+    await page.locator('#go').click();
+    await page.locator('#go.off').waitFor();
+    await page.locator('#go.on').waitFor();
+    await page.locator('#stage').screenshot({path:path.join(shots,'dan-coboara.jpg'),quality:94});
+  } finally {await page.close();sheet.window.close();}
 }
 
 async function captureCourseScenes(browser) {
@@ -306,7 +347,7 @@ async function capturePlacements(browser, directory) {
   const projects = new Map();
   for (const link of sheet.window.document.querySelectorAll('.grid-picture')) {
     const section = link.closest('article');
-    const model = section || sheet.window.document.querySelector('.sheet-step, .help');
+    const model = section || sheet.window.document.querySelector('.sheet-step, .help, .bus-course #start');
     const file = path.join(directory, model.querySelector('a[download]').getAttribute('href'));
     if (!projects.has(file)) projects.set(file, []);
     projects.get(file).push({
@@ -371,10 +412,11 @@ async function run(browser, dir, variant, gridOnly=false) {
       await page.screenshot({path:path.join(directory,gridFile),clip:await gridClip(page)});
       return;
     }
-    if(!variant && number===1 && !process.argv.includes('--scenes-only')) {
-      for (const [file,selector] of Object.entries({setbkg:'#setbkg',personaj:'.addsprite',grid:'#grid',go:'#go'})) {
-        await page.locator(selector).screenshot({path:path.join(directory,`buton-${file}.png`)});
-      }
+    if(number===1) {
+      await startRecording(page,data.json);
+      await verifyMission(page,1,variant || 'solutie');
+      console.log('OK',dir,variant || 'solutie');
+      return;
     }
     const sheet = variant && new JSDOM(fs.readFileSync(path.join(directory,'index.html'),'utf8'));
     const resultFile = sheet && sheet.window.document.querySelector(`#${variant} img[data-result]`)?.getAttribute('src');
@@ -452,9 +494,9 @@ async function run(browser, dir, variant, gridOnly=false) {
     const dirs=fs.readdirSync(root).filter(n=>/^\d\d-/.test(n) && (!lessonIds.length || lessonIds.includes(n.slice(0,2))));
     const stages=['atelier','puzzle','rezerva-1','rezerva-2'];
     const taxiStages=['jumatate','atelier','retur','puzzle','rezerva-1','rezerva-2'];
-    const requested=taxiStages.filter(key=>process.argv.includes(key));
+    const requested=[...taxiStages,'ana'].filter(key=>process.argv.includes(key));
     for (const dir of dirs) {
-      const available=dir.startsWith('00-') ? taxiStages : stages;
+      const available=dir.startsWith('00-') ? taxiStages : dir.startsWith('01-') ? ['atelier','ana','puzzle','rezerva-1','rezerva-2'] : stages;
       const variants=requested.length ? requested.filter(key=>available.includes(key)) : (process.argv.includes('--all-stages') ? [null,...available] : process.argv.includes('--extras') ? available : [null]);
       for (const variant of variants) {
         try { await run(browser,dir,variant); }

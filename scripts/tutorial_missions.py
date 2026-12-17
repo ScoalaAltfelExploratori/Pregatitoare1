@@ -20,7 +20,10 @@ def build_sequence(base_pages, missions):
     pages = deepcopy(base_pages)
     for page in pages:
         page["sprites"] = list(page["sprites"])
-    for (key, label), mission in zip(STAGES, missions, strict=True):
+    stages = list(STAGES)
+    if base_pages[0].get("focus") == "autobuz":
+        stages.insert(1, ("ana", "Coborârea"))
+    for (key, label), mission in zip(stages, missions, strict=True):
         pages.extend(deepcopy(mission.pages))
         for number, actor in mission.actors:
             pages[number-1]["sprites"].append(deepcopy(actor))
@@ -53,11 +56,13 @@ def mission_catalog(sj):
     def pop(): return b("playsnd", "pop.mp3")
     def new_page(background, actor): return dict(background=background+".svg", sprites=[actor])
 
-    pickup = [forward(4), send("Orange")]
-    to_school = [*pickup, forward(6), send("Blue")]
-    board = hears("Orange", down(2), b("hide"))
-    get_off = hears("Blue", forward(6), b("show"), up(3))
-    enter_school = hears("Yellow", up(1), b("hide"))
+    pickup = [forward(6), send("Orange")]
+    to_school = [*pickup, forward(8), send("Blue")]
+    two_stops = [*pickup, forward(4), send("Red"), forward(4), send("Blue")]
+    board = hears("Orange", down(1), b("hide"))
+    get_off = hears("Blue", forward(8), b("show"), up(1))
+    dan_off = hears("Red", forward(4), b("show"), up(1))
+    enter_school = hears("Yellow", hop(1), b("hide"))
     race_dog = flag(speed(2), forward(3), speed(0), forward(3), hop(1))
     race_rabbit = flag(speed(1), forward(6), hop(1))
     sunset = [speed(0), down(2), wait(10), pop(), b("hide")]
@@ -76,17 +81,22 @@ def mission_catalog(sj):
     gym_ball = sj.actor("baschet","Basketball",216,216,flag(repeat(2,*dribble)),scale=.7,name="Minge de baschet")
     return {
         "drive-across-the-city": [
-            Mission("Ușile se deschid", "Trimite portocaliu când autobuzul oprește în stație.",
-                    "Urcă amândoi după oprire?",
-                    {"autobuz":[flag(*pickup)], "ana":[board], "dan":[board]}),
-            Mission("Unde coborâm?", "Condu până la școală. Plicul albastru anunță coborârea.",
-                    "Îi vezi pe amândoi la intrare?",
-                    {"autobuz":[flag(*to_school)], "ana":[board,get_off], "dan":[board,get_off]}),
+            Mission("Ana urcă", "Trimite portocaliu când oprești lângă Ana.",
+                    "Ana așteaptă să oprească autobuzul?",
+                    {"autobuz":[flag(*pickup)], "ana":[board]}),
+            Mission("Ana coboară", "Mai sunt 8 pași până la școală.",
+                    "O vezi pe Ana în dreapta școlii?",
+                    {"autobuz":[flag(*to_school)], "ana":[board,get_off]}),
+            Mission("Două opriri la școală", "Dan coboară în stânga școlii, iar Ana în dreapta.",
+                    "Dan rămâne pe loc când autobuzul pleacă mai departe?",
+                    {"autobuz":[flag(*two_stops)], "dan":[board,dan_off]},
+                    actors=((1,sj.actor("dan","Boy2",156,204,scale=.20,name="Dan")),)),
             Mission("Înapoi la garaj", "Întoarce autobuzul gol cu o singură săgeată.",
-                    "Câți pași sunt până la garaj?", {"autobuz":[flag(*to_school,back(10))]}),
-            Mission("Sună de intrare", "La atingerea școlii, pornește soneria și cheamă copiii înăuntru.",
-                    "Atinge școala după ce coboară amândoi.",
-                    {"scoala":[tap(pop(),send("Yellow"))], "ana":[board,get_off,enter_school], "dan":[board,get_off,enter_school]})],
+                    "Câți pași ai mers în total? Adaugă întoarcerea după plicul albastru.",
+                    {"autobuz":[flag(*two_stops,back(14))]}),
+            Mission("Sună de intrare", "La școală, pune sunetul Pop și trimite un plic galben.",
+                    "Adaugă câte un șir nou la fiecare copil. Când autobuzul ajunge la garaj, atinge școala. Intră amândoi?",
+                    {"scoala":[tap(pop(),send("Yellow"))], "ana":[board,get_off,enter_school], "dan":[board,dan_off,enter_school]})],
         "run-a-race": [
             Mission("Săritura de la sosire", "Fă cățelul mai rapid decât iepurele. La sosire, fiecare sare o dată.",
                     "Cine sare primul?", {"caine":[flag(speed(2),forward(6),hop(1))], "iepure":[flag(speed(0),forward(6),hop(1))]}),

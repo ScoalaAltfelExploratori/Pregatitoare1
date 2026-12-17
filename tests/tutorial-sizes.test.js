@@ -20,13 +20,14 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
     const dir = path.join(root, name);
     const dom = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
     const seen = new Set();
-    const stages = ['solutie', 'jumatate', 'atelier', 'retur', 'puzzle', 'rezerva-1', 'rezerva-2'];
+    const stages = ['solutie', 'jumatate', 'atelier', 'retur', 'ana', 'puzzle', 'rezerva-1', 'rezerva-2'];
     for (const stage of stages) {
       const file = path.join(dir, stage + '.sjr');
       if (!fs.existsSync(file)) continue;
       const bytes = unzipSync(fs.readFileSync(file))['project/data.json'];
       const project = JSON.parse(strFromU8(bytes)).json;
-      const section = dom.window.document.querySelector(stage === 'solutie' ? '.work' : '#' + stage);
+      const section = dom.window.document.querySelector(stage === 'solutie' ? '.work' :
+        name.startsWith('01-') && stage === 'puzzle' ? '#dan' : '#' + stage);
       const entries = [...section.querySelectorAll('ul.sizes > li')];
       for (const pid of project.pages) {
         const scene = project[pid];
@@ -42,6 +43,14 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
           const col = Math.round((sprite.homex + 12) / 24);
           const row = 15 - Math.round((sprite.homey - 12) / 24);
           assert.equal(entry.querySelector('.grid-position').textContent, `coloana ${col}, rândul ${row}`);
+          if (name.startsWith('01-')) {
+            const file = id === 'p1_dan' ? 'Dan.sjr' : 'Autobuz.sjr';
+            const prepared = unzipSync(fs.readFileSync(path.join(dir, 'import', file)));
+            const model = JSON.parse(strFromU8(prepared['project/data.json'])).json.page1[id];
+            assert.deepEqual([sprite.homex,sprite.homey,sprite.scale],[model.homex,model.homey,model.scale]);
+            assert.equal(entry.querySelector('b'), null);
+            continue;
+          }
           const steps = Math.round((0.5 - sprite.scale) * 20);
           assert.equal((10 - steps) / 20, sprite.scale);
           const instruction = steps === 0 ? '0 micșorări' :

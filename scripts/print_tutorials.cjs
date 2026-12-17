@@ -7,7 +7,8 @@ const { chromium } = require('playwright');
 async function build() {
   const lesson = process.argv[2] === '--lesson' ? process.argv[3].padStart(2, '0') : null;
   const root = path.resolve(__dirname, lesson ? '../materiale' : '../scratchjr/Tutorials');
-  const folders = lesson ? ['Lectia_' + lesson + '_ScratchJr'] : fs.readdirSync(root).filter(name => /^\d\d-/.test(name));
+  const folders = lesson ? ['Lectia_' + lesson + '_ScratchJr'] : fs.readdirSync(root)
+    .filter(name => /^\d\d-/.test(name) && (!process.argv.includes('--bus') || name.startsWith('01-')));
   const browser = await chromium.launch({channel: 'msedge'});
   try {
     const page = await browser.newPage();
@@ -16,6 +17,12 @@ async function build() {
       await page.goto(pathToFileURL(path.join(root, dir, 'index.html')).href);
       if (lesson) await page.setContent(fs.readFileSync(0, 'utf8'));
       await page.evaluate(async () => {
+        // Keep both starter projects directly accessible on the device reading the PDF.
+        const published = 'https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/Tutorials/01-drive-across-the-city/';
+        for (const button of document.querySelectorAll('.bus-course .bus-download')) {
+          button.href = new URL(button.getAttribute('href'), published).href;
+          button.removeAttribute('download');
+        }
         document.querySelectorAll('.turn, .bar, .jump, .skip, a[download], .site-navigation, .skip-link, .sheet-links, .lesson-pager, .action').forEach(el => el.remove());
         // A character's name and its programs belong together across page breaks.
         for (const heading of document.querySelectorAll('.block-examples > :is(h3, h4)')) {
@@ -40,8 +47,8 @@ async function build() {
           intro.append(heading, action);
           while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
-        document.querySelectorAll('.grid-picture').forEach(link => link.removeAttribute('href'));
-        document.querySelectorAll('a[href]:not(footer a)').forEach(link => link.replaceWith(...link.childNodes));
+        document.querySelectorAll('.grid-picture, .bus-course a:has(img)').forEach(link => link.removeAttribute('href'));
+        document.querySelectorAll('a[href]:not(footer a, .bus-download)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';
         await Promise.all([...document.images].map(image => image.decode()));
         await document.fonts.ready;

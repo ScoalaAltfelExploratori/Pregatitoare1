@@ -54,18 +54,11 @@ def greeting(conversation=False):
 
 activities = [
     dict(slug="drive-across-the-city", title="Cu autobuzul galben la școală", short="Autobuzul",
-         goal="Du-i pe Ana și Dan la școală.",
          skill="Oprirea în stație și urcarea copiilor", official="Drive Across the City",
-         setup="Apasă căsuța, apoi +. Alege cartierul. Adaugă autobuzul galben, fata, băiatul și școala. Ca să scoți pisica, ține apăsat pe ea și atinge crucea.",
-         instruction="Alege autobuzul. Scrie 4 sub săgeata spre dreapta.",
-         check="Apasă steagul. Oprește între Ana și Dan?",
-         puzzle="După 2 pași, câți mai sunt până în stație?",
-         answer="Încearcă două săgeți Dreapta 2. Pentru urcare, pune la loc Dreapta 4.",
-         pages=[dict(background="Suburbs.svg", focus="autobuz", sprites=[
-             actor("scoala","School","Școala",348,150,.35),
-             actor("autobuz","Bus","Autobuzul",108,240,.20,flag(b("forward",4))),
-             actor("ana","Girl1","Ana",187,192,.20), actor("dan","Boy2","Dan",222,192,.20)])],
-         results={"puzzle":"Ana și Dan au coborât în fața școlii."}),
+         pages=[dict(background="City.svg", focus="autobuz", sprites=[
+             actor("scoala","School","Școala",334,192,.30),
+             actor("autobuz","Bus","Autobuzul",60,300,.20,flag(b("forward",6))),
+             actor("ana","Girl1","Ana",228,204,.20)])]),
     dict(slug="run-a-race",title="Cine ajunge primul?",short="Cursa",skill="Viteza",official="Run a Race",
          goal="Ajută iepurele să câștige cursa de 6 pași.",
          setup="Alege parcul, cățelul și iepurele.",
@@ -140,7 +133,7 @@ LABELS = {"onflag":"Steag verde", "down":"Jos", "up":"Sus", "forward":"Dreapta",
           "hide":"Ascunde", "hop":"Sări", "playsnd":"Pop", "forever":"Repetă mereu", "gotopage":"Mergi la pagina",
           "onmessage":"Primește", "message":"Trimite", "say":"Spune", "setspeed":"Viteză"}
 LABELS.update(onclick="La atingere", wait="Așteaptă", show="Arată")
-VALUES = {"Orange":"portocaliu", "Blue":"albastru", "Green":"verde", "Yellow":"galben"}
+VALUES = {"Red":"roșu", "Orange":"portocaliu", "Blue":"albastru", "Green":"verde", "Yellow":"galben"}
 
 
 def caption(cmd):
@@ -294,55 +287,17 @@ def program_figures(pages, saved_images, prefix=""):
     return "".join(examples)
 
 
-BUS_STEPS = {
-    "atelier": [
-        ("autobuz", 1, 3, "Anunță oprirea", "După Dreapta 4, adaugă plicul închis. Alege portocaliu din săgeata de sub el.",
-         "Autobuzul oprește în stație. Copiii încă așteaptă."),
-        ("ana", 1, 2, "Ana vine la ușă", "La Ana, leagă plicul deschis portocaliu de Jos 2.",
-         "Ana ajunge lângă autobuz. Dan rămâne pe trotuar."),
-        ("ana", 1, 3, "Ana urcă", "Adaugă blocul mov Ascunde.",
-         "Ana se vede până la ușă, apoi dispare în autobuz."),
-        ("dan", 1, 3, "Urcă și Dan", "Pune-i lui Dan aceleași blocuri ca Anei.",
-         "Amândoi vin la ușă. La sfârșit, trotuarul e gol."),
-    ],
-    "puzzle": [
-        ("autobuz", 1, 4, "Condu până la școală", "La autobuz, pune Dreapta 6 după plicul portocaliu.",
-         "Autobuzul ajunge la școală. Copiii sunt încă înăuntru."),
-        ("autobuz", 1, 5, "Anunță sosirea", "După Dreapta 6, trimite albastru.",
-         "Autobuzul oprește. Nimeni nu coboară încă."),
-        ("ana", 2, 3, "Ana apare la ușă", "La Ana, începe un șir cu plicul albastru deschis. Cât e ascunsă, Ana parcurge cei 6 pași ai autobuzului.",
-         "Ana se vede la ușa autobuzului, în fața școlii."),
-        ("ana", 2, 4, "Ana ajunge la intrare", "După Arată, adaugă săgeata în sus și scrie 3.",
-         "Ana iese din autobuz și se oprește la intrarea în școală."),
-        ("dan", 2, 4, "Coboară și Dan", "Adaugă și la Dan șirul albastru al Anei.",
-         "La stație urcă doi copii. La școală îi vezi pe amândoi la intrare."),
-    ],
-}
-
-
-def bus_walkthrough(key, pages):
-    sprites = {s["id"]: s for s in pages[0]["sprites"]}
-    items = []
-    for number, (actor_id, strip, count, title, action, result) in enumerate(BUS_STEPS[key], 1):
-        sprite = sprites[actor_id]
-        script = sprite["scripts"][strip - 1]
-        sequence = [script["trigger"], *script["actions"]][:count]
-        label = " → ".join(caption(block) for block in sequence)
-        name = f"pas-{key}-{number}"
-        items.append(f'''<li data-actor="p1_{actor_id}" data-strip="{strip}" data-count="{count}">
-<h4>{escape(title)}</h4><p>{escape(action)}</p>
-<img class="step-blocks" src="{name}.png" loading="lazy" alt="{escape(sprite["name"] + ' · ' + label)}">
-<figure class="scene setup"><img src="{name}.jpg" width="480" height="360" loading="lazy" alt=""><figcaption>{escape(result)}</figcaption></figure></li>''')
-    trial = '<p>După fiecare pas, apasă săgeata de revenire, apoi steagul.</p>' if key == "atelier" else ""
-    return trial + '<ol class="bus-steps">' + ''.join(items) + '</ol>'
-
-
 def scene_sizes(number, sprites, count, stage):
     heading = f"<h4>Pagina {number} din ScratchJr</h4>" if count > 1 else ""
     return heading + size_list(sprites, grid=(stage, number))
 
 
 def render_activity(i, a, missions):
+    previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else f'<a href="../{TAXI_FOLDER}/index.html">← {TAXI_TITLE}</a>'
+    following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
+    if a["slug"] == "drive-across-the-city":
+        from tutorial_bus import render_bus
+        return render_bus(a, missions, caption, frame, previous, following, SOURCE, LICENSE)
     saved_images = {}
     examples = program_figures(a["pages"], saved_images)
     mission_cards = []
@@ -351,41 +306,25 @@ def render_activity(i, a, missions):
         layout = ""
         if key in a.get("results", {}):
             layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
-        instructions = ""
         added_by_page = {}
         for number, actor in mission.actors:
             added_by_page.setdefault(number, []).append(actor)
         for number in range(len(pages)-len(mission.pages)+1, len(pages)+1):
             added_by_page[number] = pages[number-1]["sprites"]
         added = "".join(scene_sizes(number, actors, len(pages), key) for number, actors in added_by_page.items())
-        if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
-            instructions = bus_walkthrough(key, pages)
         mission_cards.append(f'''<article class="mission" id="{key}">
 <h3><span>{label}</span> {escape(mission.title)}</h3><p>{escape(mission.task)}</p>
-{added}{instructions}
+{added}
 <p class="target">{escape(mission.check)}</p>
 <div data-model="{key}">{layout}{blocks}
 <a href="{key}.sjr" download>Exemplu (.sjr)</a></div></article>''')
     instruction = escape(a["instruction"])
-    controls = ''
-    if i == 0:
-        buttons = [('setbkg','Alege decorul'),('personaj','Adaugă personaj'),('grid','Arată grila'),('go','Pornește')]
-        controls = '<ul class="controls" aria-label="Butoane în editor">' + ''.join(
-            f'<li><img src="buton-{key}.png" alt="">{label}</li>' for key,label in buttons) + '</ul>'
-    previous = f'<a href="../{folder(i-1)}/index.html">← {activities[i-1]["title"]}</a>' if i else f'<a href="../{TAXI_FOLDER}/index.html">← {TAXI_TITLE}</a>'
-    following = f'<a href="../{folder(i+1)}/index.html">{activities[i+1]["title"]} →</a>' if i+1<len(activities) else '<a href="../../../materiale/Lectia_01_ScratchJr/index.html">Lecția 1 · Cursa cu ștafetă →</a>'
-    jump = '<a href="#atelier">Urcarea</a> · <a href="#puzzle">Coborârea</a>' if a["slug"] == "drive-across-the-city" else '<a href="#atelier">Atelier și puzzle</a>'
-    trial = ''
-    if a["slug"] == "drive-across-the-city":
-        trial = '''<aside class="bus-import" aria-label="Scena pentru tabletă">
-<div><strong>Pe tabletă · Doar Ana</strong><br>Autobuzul, Ana și școala sunt deja la locul lor.</div>
-<a href="import/index.html">Descarcă scena și vezi pașii →</a>
-</aside><h2>De la zero · Ana și Dan</h2>'''
+    jump = '<a href="#atelier">Atelier și puzzle</a>'
     body = f'''
-<div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1>{trial}<p class="lead">{a["goal"]}</p>
+<div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
 <p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa PDF</a></p>
 
-<div class="work grid-setup"><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"]), "solutie") for number, scene in enumerate(a["pages"], 1))}</div>
+<div class="work grid-setup"><h2>Pregătește scena</h2><p>{a["setup"]}</p><p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"]), "solutie") for number, scene in enumerate(a["pages"], 1))}</div>
 <div class="help"><p>{instruction}</p>{examples}<p>{a["check"]}</p>
 <a href="solutie.sjr" download>Exemplu (.sjr)</a></div>
 <section class="challenge"><h2>Prima provocare</h2><p>{a["puzzle"]}</p><p>{a["answer"]}</p></section>
@@ -409,9 +348,13 @@ def render_menu():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    build_taxi()
+    bus_only = "--bus" in sys.argv
+    if not bus_only:
+        build_taxi()
     catalog = mission_catalog(sj)
     for i, a in enumerate(activities):
+        if bus_only and i:
+            continue
         dest = OUT / folder(i)
         dest.mkdir(exist_ok=True)
         sj.export(dict(name=f'Tutorial {i+1} - {a["title"]}', short=a["short"], thumbnail_title=f'TUTORIAL {i+1}',
@@ -420,5 +363,8 @@ if __name__ == "__main__":
         for key, label, mission, pages in missions:
             sj.export(dict(name=f'Tutorial {i+1} - {mission.title}', short=label, thumbnail_title=f'TUTORIAL {i+1}',
                            path=f'{folder(i)}/{key}.sjr', pages=pages), gallery_defaults=True)
+        if i == 0:
+            from tutorial_bus import make_continuation
+            make_continuation(dest)
         (dest / "index.html").write_text(render_activity(i,a,missions),encoding="utf-8")
     (OUT / "index.html").write_text(render_menu(),encoding="utf-8")
