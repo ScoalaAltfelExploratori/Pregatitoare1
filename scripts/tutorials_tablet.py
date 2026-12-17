@@ -337,9 +337,9 @@ def bus_walkthrough(key, pages):
     return trial + '<ol class="bus-steps">' + ''.join(items) + '</ol>'
 
 
-def scene_sizes(number, sprites, count):
+def scene_sizes(number, sprites, count, stage):
     heading = f"<h4>Pagina {number} din ScratchJr</h4>" if count > 1 else ""
-    return heading + size_list(sprites)
+    return heading + size_list(sprites, grid=(stage, number))
 
 
 def render_activity(i, a, missions):
@@ -348,9 +348,7 @@ def render_activity(i, a, missions):
     mission_cards = []
     for key, label, mission, pages in missions:
         blocks = program_figures(pages, saved_images, key+"-")
-        new_scenes = {number for number, _ in mission.actors}
-        new_scenes.update(range(len(pages)-len(mission.pages)+1, len(pages)+1))
-        layout = "".join(f'<figure class="scene setup"><img loading="lazy" data-page="{number}" src="{key}-scena-{number}.jpg" width="480" height="360" alt="Pozițiile de pornire pentru {escape(mission.title)}, pagina {number}"><figcaption>Așezarea personajelor · pagina {number}</figcaption></figure>' for number in sorted(new_scenes))
+        layout = ""
         if key in a.get("results", {}):
             layout += f'<figure class="scene setup"><img loading="lazy" src="{key}-sosire.jpg" data-result width="480" height="360" alt=""><figcaption>{escape(a["results"][key])}</figcaption></figure>'
         instructions = ""
@@ -359,7 +357,7 @@ def render_activity(i, a, missions):
             added_by_page.setdefault(number, []).append(actor)
         for number in range(len(pages)-len(mission.pages)+1, len(pages)+1):
             added_by_page[number] = pages[number-1]["sprites"]
-        added = "".join(scene_sizes(number, actors, len(pages)) for number, actors in added_by_page.items())
+        added = "".join(scene_sizes(number, actors, len(pages), key) for number, actors in added_by_page.items())
         if a["slug"] == "drive-across-the-city" and key in BUS_STEPS:
             instructions = bus_walkthrough(key, pages)
         mission_cards.append(f'''<article class="mission" id="{key}">
@@ -368,8 +366,6 @@ def render_activity(i, a, missions):
 <p class="target">{escape(mission.check)}</p>
 <div data-model="{key}">{layout}{blocks}
 <a href="{key}.sjr" download>Exemplu (.sjr)</a></div></article>''')
-    images = ''.join(f'<figure class="scene"><img src="scena-{p}.jpg" width="480" height="360" alt="Scena de pornire pentru {escape(a["title"])}{f", pagina {p}" if len(a["pages"]) > 1 else ""}">'+
-                     (f'<figcaption>Pagina {p}</figcaption>' if len(a["pages"]) > 1 else '')+'</figure>' for p in range(1,len(a["pages"])+1))
     instruction = escape(a["instruction"])
     controls = ''
     if i == 0:
@@ -383,7 +379,7 @@ def render_activity(i, a, missions):
 <div class="kicker">Tutorial {i+1} din 9</div><h1>{a["title"]}</h1><p class="lead">{a["goal"]}</p>
 <p class="jump">{jump} · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_{i+1:02}.pdf">Fișa PDF</a></p>
 
-<div class="work"><div><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"])) for number, scene in enumerate(a["pages"], 1))}</div><div>{images}</div></div>
+<div class="work grid-setup"><h2>Pregătește scena</h2><p>{a["setup"]}</p>{controls}<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>{''.join(scene_sizes(number, scene["sprites"], len(a["pages"]), "solutie") for number, scene in enumerate(a["pages"], 1))}</div>
 <div class="help"><p>{instruction}</p>{examples}<p>{a["check"]}</p>
 <a href="solutie.sjr" download>Exemplu (.sjr)</a></div>
 <section class="challenge"><h2>Prima provocare</h2><p>{a["puzzle"]}</p><p>{a["answer"]}</p></section>

@@ -36,13 +36,25 @@ def size_entries(sprites, names=None, resize=True):
         yield label, position, instruction, filename
 
 
-def size_list(sprites, names=None, pictures="../../blocuri-marime", resize=True):
+def size_list(sprites, names=None, pictures="../../blocuri-marime", resize=True, *, grid=None):
     items = []
-    for label, position, instruction, filename in size_entries(sprites, names, resize):
+    entries = size_entries(sprites, names, resize)
+    for sprite, (label, position, instruction, filename) in zip(sprites, entries, strict=True):
         image = f' <img src="{pictures}/{filename}" width="56" alt="" style="vertical-align:middle">' if filename else ""
         block = f" · <b>{instruction}</b>{image}" if instruction else ""
-        items.append(f'<li>{escape(label)} — <span class="grid-position">{position}</span>{block}</li>')
-    return '<ul class="sizes">' + "".join(items) + "</ul>" if items else ""
+        capture = ""
+        if grid:
+            stage, page = grid
+            actor = f'p{page}_{sprite["id"]}'
+            src = f"grile/{stage}-{actor}.jpg"
+            alt = escape(f"{label} pe grilă, {position}")
+            if not sprite.get("shown", True):
+                block += ' <small>Ascuns la pornire</small>'
+            capture = (f'<a class="grid-picture" href="{src}" data-actor="{actor}" aria-label="Mărește imaginea cu {alt}">'
+                       f'<img src="{src}" loading="lazy" width="1240" height="946" alt="{alt}"></a>')
+        items.append(f'<li>{escape(label)} — <span class="grid-position">{position}</span>{block}{capture}</li>')
+    style = "sizes placements" if grid else "sizes"
+    return f'<ul class="{style}">' + "".join(items) + "</ul>" if items else ""
 
 
 HOW_TO_SIZE = ("Când adaugi un personaj, trage blocul mov din poză fără steag. "

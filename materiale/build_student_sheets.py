@@ -42,6 +42,9 @@ def new_characters(lesson):
                 number = 2
             groups = {}
             for actor in scene["sprites"]:
+                # Some starter projects preload hidden parts for later steps.
+                if not actor.get("shown", True) and not actor["scripts"]:
+                    continue
                 identity = (number, scene["background"], actor["id"])
                 if seen.get(identity) != actor["position"]:
                     resize = n <= 4 and identity not in seen
@@ -66,7 +69,9 @@ def html_page(lesson, title, filename, puzzle, examples):
         for number, added, resize in scenes:
             if number:
                 parts.append(f"<p>Pagina {number} din ScratchJr</p>")
-            parts.append(size_list(added, actor_names(n), "../../scratchjr/blocuri-marime", resize))
+            project_page = 1 if n == 6 and key in ("m2", "m3") else number or 1
+            parts.append(size_list(added, actor_names(n), "../../scratchjr/blocuri-marime",
+                                   resize, grid=(key, project_page)))
         sizes[key] = "".join(parts)
     if n <= 4:
         sizing = f"<p>{HOW_TO_SIZE}</p><p>{GRID_GUIDE}</p>" + sizes.pop("m1") + "<p>În proiectul de pornire, personajele sunt deja pregătite.</p>"

@@ -40,6 +40,7 @@ async function build() {
           intro.append(heading, action);
           while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
+        document.querySelectorAll('.grid-picture').forEach(link => link.removeAttribute('href'));
         document.querySelectorAll('a[href]:not(footer a)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';
         await Promise.all([...document.images].map(image => image.decode()));

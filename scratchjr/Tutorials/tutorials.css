@@ -1,3 +1,4 @@
+@import url("../placements.css");
 :root{color-scheme:light;--ink:#193f38;--text:#344e49;--green:#146143;--line:#cbded2;--paper:#fffdf8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--text);font:1.12rem/1.55 "Trebuchet MS",Arial,sans-serif}

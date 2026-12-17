@@ -1,3 +1,4 @@
+@import url("../scratchjr/placements.css");
 .sheet-intro { display: grid; grid-template-columns: 3fr 2fr; align-items: center; gap: 2rem; }
 .sheet-intro figure { margin: 0; }
 .sheet-intro img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -35,6 +36,13 @@
   .sheet-steps .sizes { columns: 2; column-gap: 12pt; margin: 5pt 0 8pt; font-size: 10.5pt; }
   .sheet-steps .sizes li { break-inside: avoid; margin: 0 0 5pt; }
   .sheet-steps .sizes img { width: 28pt; }
+  /* Fit three rows of starting positions on the cover together. */
+  .sheet-steps > .placements:has(li:nth-child(5)):not(:has(li:nth-child(7))) {
+    row-gap: 4pt;
+  }
+  .sheet-steps > .placements:has(li:nth-child(5)):not(:has(li:nth-child(7))) .grid-picture img {
+    width: 65mm;
+  }
   .sheet-step { break-before: page; padding: 0; border: 0; }
   .step-scenes { break-inside: avoid; margin: 6pt 0; }
   .step-scenes figure { max-width: 52mm; }

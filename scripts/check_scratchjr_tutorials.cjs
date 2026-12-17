@@ -293,6 +293,66 @@ async function captureCourseScenes(browser) {
   }
 }
 
+async function gridClip(page) {
+  // Leave space for the numbered axes above the floating block palette.
+  await page.addStyleTag({content:'#stageframe { top: -24px; }'});
+  const {x,y,width,height} = await page.locator('#stage').boundingBox();
+  const cell = width / 20;
+  return {x:x-cell-6, y:y-2, width:width+cell+10, height:height+cell+8};
+}
+
+async function capturePlacements(browser, directory) {
+  const sheet = new JSDOM(fs.readFileSync(path.join(directory, 'index.html'), 'utf8'));
+  const projects = new Map();
+  for (const link of sheet.window.document.querySelectorAll('.grid-picture')) {
+    const section = link.closest('article');
+    const model = section || sheet.window.document.querySelector('.sheet-step, .help');
+    const file = path.join(directory, model.querySelector('a[download]').getAttribute('href'));
+    if (!projects.has(file)) projects.set(file, []);
+    projects.get(file).push({
+      actor: link.dataset.actor,
+      expected: link.parentNode.querySelector('.grid-position').textContent,
+      output: path.join(directory, link.getAttribute('href'))
+    });
+  }
+  sheet.window.close();
+  for (const [file, entries] of projects) {
+    const data = JSON.parse(strFromU8(unzipSync(fs.readFileSync(file))['project/data.json']));
+    const page = await browser.newPage({viewport:{width:1280,height:1000},deviceScaleFactor:2});
+    try {
+      await openProject(page, file, data.name);
+      await page.locator('#backdrop.in').waitFor({state:'hidden'});
+      const clip = await gridClip(page);
+      let current = 1;
+      for (const {actor, expected, output} of entries) {
+        const number = Number(actor.match(/^p(\d+)_/)[1]);
+        const scene = data.json[data.json.pages[number-1]];
+        assert.ok(scene[actor], actor);
+        if (current !== number) {
+          await page.locator(`[id="pagethumb ${number}"]`).click();
+          current = number;
+        }
+        const actors = scene.sprites.filter(id => scene[id].type === 'sprite');
+        await page.locator('.spritethumb').nth(actors.indexOf(actor)).click({position:{x:24,y:24}});
+        await page.locator('#grid').click();
+        await page.waitForFunction(value => {
+          const label = id => document.querySelector(id).textContent.trim();
+          return 'coloana '+label('#xcursor')+', rândul '+label('#ycursor') === value;
+        },expected,{timeout:3500});
+        // Show the selected layer during placement, before the program hides it.
+        // Only this disposable editor view changes, never the saved project.
+        const preview = await page.addStyleTag({content:`#${actor} { opacity:1 !important; z-index:100 !important; }`});
+        await page.locator('#'+actor).waitFor({state:'visible'});
+        fs.mkdirSync(path.dirname(output), {recursive:true});
+        await page.screenshot({path:output, quality:94, clip});
+        await preview.evaluate(el => el.remove());
+        await page.locator('#grid').click();
+        console.log('OK', path.basename(output), expected);
+      }
+    } finally { await page.close(); }
+  }
+}
+
 async function run(browser, dir, variant, gridOnly=false) {
   const directory=path.join(root,dir), number=parseInt(dir,10);
   const file=path.join(directory,(variant || 'solutie')+'.sjr');
@@ -308,11 +368,7 @@ async function run(browser, dir, variant, gridOnly=false) {
       await page.locator('.spritethumb').nth(data.json.page1.sprites.indexOf(selected)).click();
       await page.locator('#grid').click();
       const gridFile=variant ? 'grila-luca.png' : 'grila-pornire.png';
-      // Leave space for the editor's numbered axes above the floating block palette.
-      await page.addStyleTag({content:'#stageframe { top: -24px; }'});
-      const {x,y,width,height}=await page.locator('#stage').boundingBox();
-      const cell=width/20;
-      await page.screenshot({path:path.join(directory,gridFile),clip:{x:x-cell-6,y:y-2,width:width+cell+10,height:height+cell+8}});
+      await page.screenshot({path:path.join(directory,gridFile),clip:await gridClip(page)});
       return;
     }
     if(!variant && number===1 && !process.argv.includes('--scenes-only')) {
@@ -337,6 +393,19 @@ async function run(browser, dir, variant, gridOnly=false) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if (process.argv.includes('--placement-grids')) {
+      const lessons = Array.from({length:10}, (_,i) => path.resolve(root, '../../materiale',
+        'Lectia_'+String(i+1).padStart(2,'0')+'_ScratchJr'));
+      const tutorials = fs.readdirSync(root).filter(dir => /^0[1-9]-/.test(dir)).map(dir => path.join(root,dir));
+      const selection = process.argv.slice(3);
+      for (const directory of [...tutorials, ...lessons]) {
+        if (selection.length && !selection.includes(path.basename(directory))) continue;
+        console.log(path.basename(directory));
+        try { await capturePlacements(browser, directory); }
+        catch (error) { console.error(directory,error); process.exitCode = 1; }
+      }
+      return;
+    }
     if(process.argv.includes('--check-positions')) {
       for (const [dir,file] of [['00-cu-taxiul','puzzle.sjr'],['01-drive-across-the-city','solutie.sjr']]) {
         const folder = path.join(root,dir);

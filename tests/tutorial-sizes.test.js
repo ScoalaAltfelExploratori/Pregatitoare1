@@ -6,6 +6,15 @@ const { unzipSync, strFromU8 } = require('fflate');
 const { JSDOM } = require('jsdom');
 
 const root = path.resolve(__dirname, '../scratchjr/Tutorials');
+function checkGrid(entry, dir, stage, id) {
+  const link = entry.querySelector('a.grid-picture');
+  const file = 'grile/' + stage + '-' + id + '.jpg';
+  assert.equal(link.dataset.actor, id);
+  assert.equal(link.getAttribute('href'), file);
+  assert.equal(link.querySelector('img').getAttribute('src'), file);
+  assert.ok(fs.existsSync(path.join(dir, file)), file);
+}
+
 for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
   test(name + ' shows the gallery size when each character is introduced', () => {
     const dir = path.join(root, name);
@@ -29,6 +38,7 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
           seen.add(id);
           const entry = entries.find(li => li.textContent.split(' — ')[0].split(', ').includes(sprite.name));
           assert.ok(entry, stage + ': ' + sprite.name);
+          if (!name.startsWith('00-')) checkGrid(entry, dir, stage, id);
           const col = Math.round((sprite.homex + 12) / 24);
           const row = 15 - Math.round((sprite.homey - 12) / 24);
           assert.equal(entry.querySelector('.grid-position').textContent, `coloana ${col}, rândul ${row}`);
@@ -68,7 +78,7 @@ for (const lesson of lessons) {
         const scene = data[pid];
         for (const id of scene.sprites) {
           const sprite = scene[id];
-          if (sprite.type !== 'sprite') continue;
+          if (sprite.type !== 'sprite' || (!sprite.shown && !sprite.scripts.length)) continue;
           const page = lesson.number === 6 && ['m2','m3'].includes(step.key) ? 2 : index+1;
           const key = [page, scene.md5, id.replace(/^p\d+_/, '')].join('/');
           const col = Math.round((sprite.homex+12)/24);
@@ -77,6 +87,9 @@ for (const lesson of lessons) {
           if (previous.get(key) === position) continue;
           previous.set(key,position);
           const names = lesson.number === 1 ? {A:'Iepurele A',B:'Câinele B',C:'Iepurele C'} : {};
+          const entry = dom.window.document.querySelector(`${scope} a[href="grile/${step.key}-${id}.jpg"]`).parentElement;
+          checkGrid(entry, dir, step.key, id);
+          assert.equal(entry.querySelector('.grid-position').textContent, position);
           expected.push([names[sprite.name] || sprite.name,position]);
         }
       }
