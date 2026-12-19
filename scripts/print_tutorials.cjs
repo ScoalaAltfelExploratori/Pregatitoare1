@@ -8,7 +8,8 @@ async function build() {
   const lesson = process.argv[2] === '--lesson' ? process.argv[3].padStart(2, '0') : null;
   const root = path.resolve(__dirname, lesson ? '../materiale' : '../scratchjr/Tutorials');
   const folders = lesson ? ['Lectia_' + lesson + '_ScratchJr'] : fs.readdirSync(root)
-    .filter(name => /^\d\d-/.test(name) && (!process.argv.includes('--bus') || name.startsWith('01-')));
+    .filter(name => /^\d\d-/.test(name) && (!process.argv.includes('--bus') || name.startsWith('01-'))
+      && (!process.argv.includes('--rides') || /^0[01]-/.test(name)));
   const browser = await chromium.launch({channel: 'msedge'});
   try {
     const page = await browser.newPage();
@@ -16,10 +17,10 @@ async function build() {
     for (const dir of folders) {
       await page.goto(pathToFileURL(path.join(root, dir, 'index.html')).href);
       if (lesson) await page.setContent(fs.readFileSync(0, 'utf8'));
-      await page.evaluate(async () => {
-        // Keep both starter projects directly accessible on the device reading the PDF.
-        const published = 'https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/Tutorials/01-drive-across-the-city/';
-        for (const qr of document.querySelectorAll('.bus-course a.qr')) {
+      await page.evaluate(async (dir) => {
+        // The QR itself is also the link on the tablet reading the PDF.
+        const published = 'https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/Tutorials/'+dir+'/';
+        for (const qr of document.querySelectorAll('a.qr[download]')) {
           qr.href = new URL(qr.getAttribute('href'), published).href;
           qr.removeAttribute('download');
         }
@@ -47,12 +48,12 @@ async function build() {
           intro.append(heading, action);
           while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
-        document.querySelectorAll('.grid-picture, .bus-course a:not(.qr):has(img)').forEach(link => link.removeAttribute('href'));
-        document.querySelectorAll('a[href]:not(footer a, .bus-course .qr)').forEach(link => link.replaceWith(...link.childNodes));
+        document.querySelectorAll('.grid-picture, :is(.bus-course,.taxi-course) a:not(.qr):has(img)').forEach(link => link.removeAttribute('href'));
+        document.querySelectorAll('a[href]:not(footer a, .qr)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';
         await Promise.all([...document.images].map(image => image.decode()));
         await document.fonts.ready;
-      });
+      }, dir);
       const file = lesson ? 'Fisa_elev_Lectia_' + lesson + '.pdf' : 'Fisa_tutorial_' + dir.slice(0,2) + '.pdf';
       await page.pdf({path:path.join(root, dir, file), outline:true, tagged:true,
         format:'A4', printBackground:true, preferCSSPageSize:true, displayHeaderFooter:true,

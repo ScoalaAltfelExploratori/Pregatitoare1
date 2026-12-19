@@ -1,0 +1,68 @@
+.taxi-course .jump { margin-bottom: 1rem; line-height: 2; }
+.taxi-course .continuation, .luca-gallery {
+  display: grid;
+  grid-template-columns: 1fr minmax(155px, 26%);
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.taxi-course .continuation { background: #fff2c2; padding: 1rem; border-radius: 14px; }
+.taxi-course .continuation h3 { font-size: 1.4rem; }
+.taxi-course :is(.continuation,.luca-gallery) p { margin: 0; }
+.taxi-course .luca-gallery .screen { margin: 0; }
+.taxi-course .files { --top: -67%; --ring: 25% 68% 0 2%; }
+.answers { margin-top: 2rem; border-top: 2px solid var(--line); padding-top: 1.5rem; }
+.answer-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); gap: 1rem; }
+.answer-cards > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: .8rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.answer-cards .qr { margin: auto auto 0; width: min(100%, 192px); }
+.answer-cards h3 { margin: 0; }
+.answers > h3 { margin: 1.25rem 0 .4rem; }
+@media screen and (max-width: 520px) {
+  .taxi-course .continuation, .luca-gallery { grid-template-columns: 1fr; }
+}
+@media print {
+  main:has(.taxi-course) { padding: 0; }
+  .taxi-course h2 { margin: 0 0 6pt; }
+  .taxi-course .start { grid-template-columns: 1.1fr 1fr .8fr; padding: 8pt; gap: 8pt; margin: 12pt 0; }
+  .taxi-course .get { grid-area: auto; }
+  .taxi-course .get h2, .taxi-course .continuation h3 { font-size: 14pt; }
+  .taxi-course .guide { gap: 13pt; margin: 8pt 0; }
+  .taxi-course .guide p { margin-bottom: 7pt; }
+  .taxi-course .hint { margin: 14pt 0 0; }
+  .taxi-course .qr { width: min(100%,39mm); }
+  .taxi-course :is(.taxi-setup,#jumatate,#atelier,#puzzle,#rezerva-1), .answers { break-before: page; }
+  .taxi-course .taxi-setup { margin-bottom: 12pt; }
+  .taxi-course .taxi-setup .scene { max-width: 100%; }
+  .taxi-course #puzzle .qr { width: 31mm; }
+  .taxi-course .continuation,.luca-gallery { margin: 4pt 0; gap: 7pt; }
+  .taxi-course .continuation { padding: 4pt 8pt; }
+  .taxi-course .taxi-stops { grid-template-columns: repeat(2,61mm); }
+  .taxi-course #puzzle .scene { max-width: 100%; }
+  .taxi-course .actor { padding: 4pt 0; }
+  .taxi-course #puzzle .strip img { max-height: 33pt; }
+  .bus-course .stops img { max-width: 56mm; }
+  .bus-course .stops { margin: 5pt 0 9pt; }
+  .bus-course .extra { break-inside: avoid; }
+  .bus-course #rezerva-1 { display: grid; grid-template-columns: 1fr 54mm; gap: 2pt 8pt; }
+  .bus-course #rezerva-1 > figure:last-child { grid-column: 2; grid-row: 1/4; align-self: center; }
+  .bus-course .extra .programs { margin-bottom: 6pt; }
+  .answers { border: 0; margin: 0; padding: 0; }
+  .answers > h3 { margin: 7pt 0 3pt; font-size: 13pt; }
+  .answers .actor { display: grid; grid-template-columns: 5rem minmax(0,1fr); }
+  .answers .actor .strip { grid-column: 2; }
+  .answers .actor img { max-height: 34pt; }
+  .answer-cards { grid-template-columns: repeat(4,1fr); gap: 5pt; }
+  .answer-cards:has(> div:nth-child(6):last-child) { grid-template-columns: repeat(3,1fr); }
+  .answer-cards > div { padding: 4pt; break-inside: avoid; }
+  .answer-cards h3, .bus-course .answer-cards h3 { font-size: 10pt; line-height: 1.2; margin: 0; }
+  .answers .answer-cards .qr { width: 33mm; }
+}

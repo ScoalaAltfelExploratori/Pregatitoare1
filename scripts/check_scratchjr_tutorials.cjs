@@ -435,6 +435,34 @@ async function run(browser, dir, variant, gridOnly=false) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try {
+    if (process.argv.includes('--qr-rides')) {
+      for (const [dir,lesson,files] of [
+        ['00-cu-taxiul',0,['import/Taxi','import/Luca','solutie','jumatate','atelier','retur','puzzle','rezerva-1','rezerva-2']],
+        ['01-drive-across-the-city',1,['solutie','atelier','ana','puzzle','rezerva-1','rezerva-2']]
+      ]) {
+        for (const file of files) {
+          const archive = path.join(root,dir,file+'.sjr');
+          const project = JSON.parse(strFromU8(unzipSync(fs.readFileSync(archive))['project/data.json']));
+          const page = await browser.newPage({viewport:{width:1280,height:800}});
+          try {
+            await openProject(page,archive,project.name);
+            const scene = project.json.page1;
+            for (const id of scene.sprites) await page.locator('#'+id).waitFor();
+            await startRecording(page,project.json);
+            if (file.startsWith('import/')) {
+              const start = await page.evaluate(()=>window.tutorialFrames[0]);
+              for (const id of scene.sprites) assert.deepEqual(start[id],[scene[id].homex,scene[id].homey,1]);
+              if (file==='import/Luca') {
+                await verifyMission(page,0,'start-luca');
+                assert.deepEqual(await page.evaluate(()=>window.tutorialFrames.at(-1).p1_luca),[401,146,1]);
+              }
+            } else await verifyMission(page,lesson,file==='solutie' && !lesson ? null : file);
+            console.log('OK',dir,file);
+          } finally { await page.close(); }
+        }
+      }
+      return;
+    }
     if (process.argv.includes('--placement-grids')) {
       const lessons = Array.from({length:10}, (_,i) => path.resolve(root, '../../materiale',
         'Lectia_'+String(i+1).padStart(2,'0')+'_ScratchJr'));

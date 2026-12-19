@@ -43,8 +43,9 @@ for (const name of fs.readdirSync(root).filter(name => /^\d\d-/.test(name))) {
           const col = Math.round((sprite.homex + 12) / 24);
           const row = 15 - Math.round((sprite.homey - 12) / 24);
           assert.equal(entry.querySelector('.grid-position').textContent, `coloana ${col}, rândul ${row}`);
-          if (name.startsWith('01-')) {
-            const file = id === 'p1_dan' ? 'Dan.sjr' : 'Autobuz.sjr';
+          if (/^0[01]-/.test(name)) {
+            const file = name.startsWith('00-') ? (id === 'p1_luca' ? 'Luca.sjr' : 'Taxi.sjr')
+              : (id === 'p1_dan' ? 'Dan.sjr' : 'Autobuz.sjr');
             const prepared = unzipSync(fs.readFileSync(path.join(dir, 'import', file)));
             const model = JSON.parse(strFromU8(prepared['project/data.json'])).json.page1[id];
             assert.deepEqual([sprite.homex,sprite.homey,sprite.scale],[model.homex,model.homey,model.scale]);

@@ -75,7 +75,7 @@ async function verifyMission(page, lesson, variant) {
   if(lesson===0) {
     position(run[0],'p1_taxi',60,194);
     const twoPassengers=variant==='puzzle' || Boolean(variant?.startsWith('rezerva-'));
-    assert.equal(Boolean(run[0].p1_luca),twoPassengers);
+    assert.equal(Boolean(run[0].p1_luca),twoPassengers || variant==='start-luca');
     if(twoPassengers) position(run[0],'p1_luca',401,146,1);
     let frames=run;
     if(!variant || variant==='jumatate') {
@@ -99,7 +99,7 @@ async function verifyMission(page, lesson, variant) {
       assert.ok(maraOff>=0 && maraOff<frames.findIndex(f=>f.p1_luca[2]===0));
       position(frames.at(-1),'p1_mara',349,122,1);
     }
-    const emptyReturn=['retur','puzzle','rezerva-1','rezerva-2'].includes(variant);
+    const emptyReturn=['retur','start-luca','puzzle','rezerva-1','rezerva-2'].includes(variant);
     position(frames.at(-1),'p1_taxi',emptyReturn?60:372,194);
   }
   if(lesson===1) {

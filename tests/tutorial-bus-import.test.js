@@ -9,7 +9,7 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   const dir = path.join(__dirname, '../scratchjr/Tutorials/01-drive-across-the-city');
   const tutorial = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
   const lesson = tutorial.window.document;
-  assert.deepEqual([...lesson.querySelectorAll('a[href$=".sjr"]')].map(a => a.getAttribute('href')),
+  assert.deepEqual([...lesson.querySelectorAll('a[href^="import/"][href$=".sjr"]')].map(a => a.getAttribute('href')),
     ['import/Autobuz.sjr', 'import/Dan.sjr']);
   for (const [section, name] of [['.start', 'autobuz'], ['#dan .continuation', 'dan']]) {
     const card = lesson.querySelector(section);
@@ -49,7 +49,7 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   const read = ref => JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(dir,ref)))['project/data.json'])).json.page1;
   const ride = read('ana.sjr');
   const second = read(lesson.querySelector('#dan .qr').getAttribute('href'));
-  assert.equal(lesson.querySelectorAll('.qr').length,2);
+  assert.equal(lesson.querySelectorAll('.start .qr, .continuation .qr').length,2);
   assert.equal(lesson.querySelectorAll('.ride-step').length,12);
   assert.equal(lesson.querySelectorAll('.extra').length,2);
   assert.deepEqual(second.p1_dan.scripts,[]);
@@ -75,3 +75,33 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   tutorial.window.close();
   pilot.window.close();
 });
+
+for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
+  test(name+' starts with prepared scenes and ends with all solved projects', () => {
+    const dir = path.join(__dirname, '../scratchjr/Tutorials',name);
+    const page = new JSDOM(fs.readFileSync(path.join(dir,'index.html'),'utf8'));
+    const doc = page.window.document;
+    assert.doesNotMatch(doc.body.textContent,/micșor|mărește \d|scalare/i);
+    assert.ok(doc.querySelector('a[href="#solutii"]'));
+    assert.ok(doc.querySelector('#rezerva-2').compareDocumentPosition(doc.querySelector('#solutii')) & 4);
+    assert.equal(doc.querySelectorAll('#solutii .strip img').length,5);
+    const files = [...doc.querySelectorAll('#solutii a.qr')].map(a=>a.getAttribute('href'));
+    assert.deepEqual(files.sort(),fs.readdirSync(dir).filter(file=>file.endsWith('.sjr')).sort());
+    for (const link of doc.querySelectorAll('a[href$=".sjr"]')) {
+      assert.ok(link.matches('a.qr[download]:has(img)'));
+      assert.ok(fs.existsSync(path.join(dir,link.getAttribute('href'))));
+    }
+    for (const img of doc.images) assert.ok(fs.existsSync(path.join(dir,img.src)),img.src);
+    if (name.startsWith('00')) {
+      const read = ref => JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(dir,ref)))['project/data.json'])).json.page1;
+      const first=read(doc.querySelector('.start a.qr').getAttribute('href'));
+      assert.deepEqual(first.sprites,['p1_taxi','p1_mara']);
+      for (const id of first.sprites) assert.deepEqual(first[id].scripts,[]);
+      const second=read(doc.querySelector('#puzzle .continuation a.qr').getAttribute('href'));
+      const previous=read('retur.sjr');
+      for (const id of first.sprites) assert.deepEqual(second[id],previous[id]);
+      assert.deepEqual(second.p1_luca.scripts,[]);
+    }
+    page.window.close();
+  });
+}

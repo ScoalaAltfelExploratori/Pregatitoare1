@@ -175,6 +175,8 @@ def taxi_grid(file, description):
 
 
 def build_taxi():
+    from tutorial_rides import answers, prepare_taxi, qr, taxi_intro
+    directory = OUT / TAXI_FOLDER
     to_tree, to_cabin = b("forward", 5), b("forward", 8)
     back_to_tree, back_to_start = b("back", 8), b("back", 5)
     board = [b("down", 2), b("hide")]
@@ -216,7 +218,7 @@ def build_taxi():
          "Până la copac sunt 8 pași. Câți mai sunt până la plecare?",
          winter([flag(*outward, b("wait", 10), back_to_tree, back_to_start)], mara_auto)),
         ("puzzle", "5. Puzzle greu · Schimb de pasageri",
-         "Luca vrea să ajungă de la cabană la copac. Adaugă băiatul cu bluza galbenă.",
+         "Luca vrea să ajungă de la cabană la copac. Apasă căsuța ca să salvezi cursa Marei.",
          "La taxi, înlocuiește pauza cu plicul galben ca să urce Luca. Trimite plicul verde la copac ca să coboare.",
          winter([flag(*outward, send("Yellow"), *bring_luca)], mara_auto,
                 [receive("Yellow", *board), luca_exit])),
@@ -244,31 +246,46 @@ def build_taxi():
         grid = ""
         if key == "puzzle":
             start = taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9")
-            grid = size_list(scene["sprites"][-1:]) + f'<div class="taxi-stops"><div><b>La plecare</b>{start}</div><div><b>La final</b>{photo}</div></div>'
+            puzzle_code = examples
+            grid = f'''<div class="continuation"><div><h3>Scanează codul QR pentru scena cu Mara și Luca</h3>
+<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+{qr(directory,"import/Luca.sjr","Descarcă scena cu Luca la cabană")}</div>
+<div class="luca-gallery"><p>Apasă fundița și alege <b>Luca.sjr</b> din Descărcări. Deschide <b>Mara si Luca</b>. Taxiul și Mara au deja blocurile de la pasul 4.</p>
+<a href="import/galerie-luca.png" class="screen gift"><img src="import/galerie-luca.png" alt="Mara si Luca în galeria ScratchJr"></a></div>
+{size_list(scene["sprites"][-1:], resize=False)}
+<div class="taxi-stops"><div><b>La plecare</b>{start}</div><div><b>La final</b>{photo}</div></div>'''
             photo = ""
         cards.append(f'''<article class="taxi-ride" id="{key}" data-model="{key}"><h2>{escape(title)}</h2>
 <p>{escape(action)}</p>{grid}<p>{escape(check)}</p>
-{examples}{photo}<a href="{key}.sjr" download>Exemplu (.sjr)</a></article>''')
+{examples}{photo}</article>''')
+    prepare_taxi(directory)
+    solutions = answers(directory, "Schimb de pasageri", puzzle_code, [
+        ("solutie","1. La copac"), ("jumatate","2. La cabană"), ("atelier","3. O singură pornire"),
+        ("retur","4. Returul"), ("puzzle","5. Schimb de pasageri"),
+        ("rezerva-1","Rezerva 1 · Luca"), ("rezerva-2","Rezerva 2 · Claxonul")])
     body = f'''
-<div class="kicker">Lecția 0 · 60 min <a class="jump" href="Fisa_tutorial_00.pdf">Fișa PDF</a></div><h1>{TAXI_TITLE}</h1>
+<div class="taxi-course"><div class="kicker">Lecția 0 · 60 min</div><h1>{TAXI_TITLE}</h1>
 <p class="lead">Mara așteaptă la copac. Du-o cu taxiul până la cabană.</p>
-<div class="work taxi-setup"><div><h2>Pregătește scena</h2><ol class="steps">
-<li>Apasă căsuța, apoi <b>+</b>. Alege decorul de iarnă cu cabana. Adaugă mașina roșie și fata cu fustă mov.</li>
-<li>Pentru fiecare, trage blocul mov <b>Micșorează</b> fără steag. Scrie <b>6</b>, atinge blocul o singură dată și pune-l înapoi în paletă.</li>
-<li>Pornește grila și așază personajele. Citește coloana jos și rândul în stânga.</li>
-</ol>{size_list(first["sprites"])}</div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă")}</div>
+<nav class="jump"><a href="#pornire">Mara</a> · <a href="#puzzle">Luca</a> · <a href="#rezerva-1">Rezerve</a> · <a href="#solutii">Soluții</a> · <a href="Fisa_tutorial_00.pdf">Fișa PDF</a></nav>
+{taxi_intro(directory)}
+<div class="work taxi-setup"><div><h2>La plecare</h2><p>Taxiul și Mara sunt la locul lor. Dacă ai mutat ceva, verifică grila.</p>
+{size_list(first["sprites"], resize=False)}</div>{taxi_grid("grila-pornire.png", "Pozițiile de plecare ale taxiului și ale Marei pe grilă")}</div>
 <article class="taxi-ride" id="pornire"><h2>1. Ia-o pe Mara de la copac</h2>
 <p>Alege taxiul în stânga și unește blocurile. Apoi fă la fel pentru Mara.</p>
 {program_figures(pages, {})}
 <p>Apasă steagul. Când taxiul oprește la copac, atinge-o pe Mara ca să urce.</p>
 <figure class="scene setup"><img src="mara-in-taxi.jpg" width="480" height="360" alt="Mara a urcat în taxi la copac."></figure>
 <p>Înainte de fiecare probă, apasă săgeata de revenire de sus.</p>
-<a href="solutie.sjr" download>Exemplu (.sjr)</a></article>
+</article>
 {''.join(cards)}
 <p>Apasă căsuța ca să salvezi cursa.</p>
-<nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav>'''
+{solutions}
+<nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav></div>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
-    (OUT / TAXI_FOLDER / "index.html").write_text(frame(TAXI_TITLE, "../", body, credit), encoding="utf-8")
+    html = frame(TAXI_TITLE, "../", body, credit)
+    html = html.replace("</head>", '<link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css"></head>')
+    # Avoid layout shifts when jumping directly to Luca or to the QR solutions.
+    (directory / "index.html").write_text(html.replace(' loading="lazy"', ''), encoding="utf-8")
 
 
 def program_figures(pages, saved_images, prefix=""):
@@ -348,6 +365,9 @@ def render_menu():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    if "--taxi" in sys.argv:
+        build_taxi()
+        sys.exit()
     bus_only = "--bus" in sys.argv
     if not bus_only:
         build_taxi()

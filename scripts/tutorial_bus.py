@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from gallery_sizes import size_list
+from tutorial_rides import answers
 
 
 def make_continuation(folder):
@@ -117,7 +118,7 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
     body = f"""<div class="bus-course">
 <div class="kicker">Tutorial 1 din 9</div><h1>{activity["title"]}</h1>
 <p class="lead">Azi o duci pe Ana la școală. La a doua cursă vine și Dan.</p>
-<nav class="jump"><a href="#start">Stația</a> · <a href="#atelier">Urcarea</a> · <a href="#ana">Coborârea</a> · <a href="#dan">Dan</a> · <a href="#puzzle">Puzzle</a> · <a href="#rezerva-1">Rezerve</a> · <a href="Fisa_tutorial_01.pdf">Fișa PDF</a></nav>
+<nav class="jump"><a href="#start">Stația</a> · <a href="#atelier">Urcarea</a> · <a href="#ana">Coborârea</a> · <a href="#dan">Dan</a> · <a href="#puzzle">Puzzle</a> · <a href="#rezerva-1">Rezerve</a> · <a href="#solutii">Soluții</a> · <a href="Fisa_tutorial_01.pdf">Fișa PDF</a></nav>
 {guide}
 <section class="chapter work grid-setup" id="start">
 <h2>Prima cursă · La stație</h2>
@@ -146,11 +147,13 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
 {steps("puzzle")}</section>
 <section class="chapter"><h2>Verifică a doua cursă</h2>
 <p>Portocaliu îi cheamă pe amândoi. La roșu coboară Dan. La albastru coboară Ana.</p>
-{solution("puzzle",["autobuz","ana","dan"])}
 <div class="stops"><figure><img src="capturi/dan-coboara.jpg" alt="Dan lângă autobuz"><figcaption>După 4 pași · Dan</figcaption></figure>
 <figure><img src="capturi/puzzle-4.jpg" alt="Ambii copii lângă școală"><figcaption>După încă 4 pași · Ana</figcaption></figure></div></section>
-<div class="chapter">{reserve("rezerva-1")}{reserve("rezerva-2")}</div>
+{reserve("rezerva-1")}{reserve("rezerva-2")}
+{answers(folder,"Două opriri la școală",solution("puzzle",["autobuz","ana","dan"]),[
+    ("solutie","La stație"),("atelier","Ana urcă"),("ana","Ana coboară"),("puzzle","Două opriri"),
+    ("rezerva-1","Înapoi la garaj"),("rezerva-2","Sună de intrare")])}
 <nav class="turn" aria-label="Parcurs">{previous}{following}</nav></div>"""
     credit = f'Adaptare după <a href="{source}/{activity["slug"]}">{activity["official"]}</a>, DevTech Research Group, Boston College. <a href="{license_url}">CC BY-SA 4.0</a>.'
     html = frame(activity["title"], "../", body, credit)
-    return html.replace("</head>",'<link rel="stylesheet" href="import/import.css"><link rel="stylesheet" href="autobuz.css"></head>')
+    return html.replace("</head>",'<link rel="stylesheet" href="import/import.css"><link rel="stylesheet" href="autobuz.css"><link rel="stylesheet" href="../rides.css"></head>')
