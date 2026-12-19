@@ -175,7 +175,7 @@ def taxi_grid(file, description):
 
 
 def build_taxi():
-    from tutorial_rides import answers, prepare_taxi, qr, taxi_intro
+    from tutorial_rides import answers, classroom_view, prepare_taxi, qr, taxi_intro
     directory = OUT / TAXI_FOLDER
     to_tree, to_cabin = b("forward", 5), b("forward", 8)
     back_to_tree, back_to_start = b("back", 8), b("back", 5)
@@ -282,9 +282,7 @@ def build_taxi():
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav></div>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     html = frame(TAXI_TITLE, "../", body, credit)
-    html = html.replace("</head>", '''<link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css">
-<style>html.clasa :is(.bar, .turn) { display: none; }</style>
-<script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>''')
+    html = classroom_view(html, "../01-drive-across-the-city/import/import.css")
     # Avoid layout shifts when jumping directly to Luca or to the QR solutions.
     (directory / "index.html").write_text(html.replace(' loading="lazy"', ''), encoding="utf-8")
 

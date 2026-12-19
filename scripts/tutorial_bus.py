@@ -7,7 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from gallery_sizes import size_list
-from tutorial_rides import answers
+from tutorial_rides import answers, classroom_view
 
 
 def make_continuation(folder):
@@ -155,4 +155,4 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
 <nav class="turn" aria-label="Parcurs">{previous}{following}</nav></div>"""
     credit = f'Adaptare după <a href="{source}/{activity["slug"]}">{activity["official"]}</a>, DevTech Research Group, Boston College. <a href="{license_url}">CC BY-SA 4.0</a>.'
     html = frame(activity["title"], "../", body, credit)
-    return html.replace("</head>",'<link rel="stylesheet" href="import/import.css"><link rel="stylesheet" href="autobuz.css"><link rel="stylesheet" href="../rides.css"></head>')
+    return classroom_view(html, "import/import.css", "autobuz.css")

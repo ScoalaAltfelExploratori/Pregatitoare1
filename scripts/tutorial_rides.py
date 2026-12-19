@@ -8,6 +8,15 @@ import json
 PUBLIC = "https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/Tutorials/"
 BUS = "01-drive-across-the-city"
 
+
+def classroom_view(html, *styles):
+    """Keep local exercise links but hide course navigation when opened with ?clasa=1."""
+    links = ''.join(f'<link rel="stylesheet" href="{style}">' for style in (*styles, "../rides.css"))
+    return html.replace("</head>", links + '''
+<style>html.clasa :is(.bar, .turn) { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>''')
+
+
 def prepare_taxi(folder):
     def readfile(name):
         with ZipFile(folder / (name + ".sjr")) as archive:

@@ -76,6 +76,17 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
 });
 
 for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
+  test(name+' hides only course navigation in the classroom view', () => {
+    const html = fs.readFileSync(path.join(__dirname, '../scratchjr/Tutorials',name,'index.html'),'utf8');
+    for (const query of ['', '?clasa=1#solutii']) {
+      const {window} = new JSDOM(html, {url:'https://example.test/'+name+'/'+query, runScripts:'dangerously'});
+      const hidden = selector => window.getComputedStyle(window.document.querySelector(selector)).display === 'none';
+      for (const selector of ['.bar','.turn']) assert.equal(hidden(selector), Boolean(query));
+      for (const selector of ['.jump','#solutii','.start .qr','.continuation .qr']) assert.equal(hidden(selector), false);
+      window.close();
+    }
+  });
+
   test(name+' starts with prepared scenes and ends with all solved projects', () => {
     const dir = path.join(__dirname, '../scratchjr/Tutorials',name);
     const page = new JSDOM(fs.readFileSync(path.join(dir,'index.html'),'utf8'));
