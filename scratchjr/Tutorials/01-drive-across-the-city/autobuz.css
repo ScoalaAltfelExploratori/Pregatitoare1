@@ -13,7 +13,7 @@
 .bus-course .ride-step > div,.bus-course .program,.bus-course .code { min-width: 0; }
 .bus-course figure { margin: 0; }
 .bus-course figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.bus-course figure a,.bus-course .qr { cursor: zoom-in; }
+.bus-course figure a { cursor: zoom-in; }
 .bus-course figcaption { margin-top: .35rem; line-height: 1.35; font-size: 1rem; }
 .bus-course figure.code { margin: .5rem 0; }
 .bus-course .code img { width: auto; max-width: 100%; max-height: 88px; border-radius: 0; }
@@ -26,7 +26,6 @@
 .bus-course .dan-grid .sizes { max-width: 460px; grid-template-columns: 1fr; }
 .bus-course .dan-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 1rem; margin-top: 1rem; }
 .bus-course .dan-grid .screen { margin-top: .5rem; }
-.bus-course .example { display: inline-block; font-size: 1rem; padding: .6rem 0; }
 .bus-course .extra { margin-bottom: 1rem; }
 .bus-course .extra > figure:not(.code) { max-width: 370px; }
 .bus-course .extra .programs { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -46,9 +45,7 @@
   .bus-course .start { grid-template-columns: 1.1fr 1fr .8fr; padding: 8pt; gap: 8pt; margin: 12pt 0; }
   .bus-course .get { grid-area: auto; }
   .bus-course .get h2 { font-size: 14pt; }
-  .bus-course .qr { font-size: 0; }
-  .bus-course .qr img { width: 39mm; }
-  .bus-course .bus-download { display: inline-block; font-size: 11pt; padding: 5pt 8pt; }
+  .bus-course .qr { width: min(100%, 39mm); }
   .bus-course .guide { gap: 13pt; margin: 8pt 0; }
   .bus-course .guide p { margin-bottom: 7pt; }
   .bus-course .hint { margin: 14pt 0 0; }

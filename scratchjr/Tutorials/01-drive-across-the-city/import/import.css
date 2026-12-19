@@ -12,9 +12,10 @@ h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
 }
 .preview { display: block; width: 100%; border-radius: 13px; }
 .bus-download { margin: .35rem 0; font-size: 1.24rem; text-align: center; }
-.get p, .qr { margin: 0; font-size: 1rem; }
-.qr { text-align: center; font-weight: bold; cursor: zoom-in; }
-.qr img { display: block; width: min(100%, 212px); height: auto; margin: 0 auto .25rem; }
+.get p { margin: 0; }
+.qr { display: block; width: min(100%, 240px); margin: auto; }
+.qr img { display: block; width: 100%; height: auto; }
+.qr:is(:focus-visible, :hover) { outline: 3px solid var(--green); outline-offset: 3px; }
 .guide {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

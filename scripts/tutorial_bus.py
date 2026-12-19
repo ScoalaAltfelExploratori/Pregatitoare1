@@ -98,9 +98,6 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
             groups.append(f'<div class="program"><h3>{sprite["name"]}</h3>{codes}</div>')
         return '<div class="programs">'+''.join(groups)+'</div>'
 
-    def download(stage):
-        return f'<a class="example" download href="{stage}.sjr">Exemplu cu blocuri (.sjr)</a>'
-
     def grid(stage, sprites):
         return size_list(sprites, resize=False, grid=(stage,1))
 
@@ -111,7 +108,7 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
                 [("scoala","Școala",1),("ana","Ana · șir nou",3),("dan","Dan · șir nou",3)])+'</div>')
         return f"""<section id="{key}" class="extra"><h2>Rezerva {key[-1]} · {mission.title}</h2>
 <p>{mission.task} {mission.check}</p>{code}
-<figure><img src="capturi/{key}.jpg" alt="{mission.title}"></figure>{download(key)}</section>"""
+<figure><img src="capturi/{key}.jpg" alt="{mission.title}"></figure></section>"""
 
     # The short link already used in class and the full lesson share the Android screenshots.
     pilot = (folder/"import/index.html").read_text(encoding="utf-8")
@@ -127,25 +124,26 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
 <p>În <b>Autobuz-start</b>, toate sunt la locul lor. Dacă ai mutat ceva, verifică grila. Coloana se citește jos, rândul în stânga.</p>
 {grid("solutie",stages["solutie"][0]["sprites"])}
 <p class="tip">După fiecare pas, apasă săgeata de revenire, apoi steagul verde.</p>
-{steps("solutie")}{download("solutie")}</section>
+{steps("solutie")}</section>
 <section class="chapter" id="atelier"><h2>Ana urcă</h2>
 <p>Plicul închis trimite mesajul. Cel deschis îl primește. Potrivește culorile.</p>
-{steps("atelier")}{download("atelier")}</section>
+{steps("atelier")}</section>
 <section class="chapter" id="ana"><h2>Ana coboară</h2>
-{steps("ana")}{download("ana")}</section>
+{steps("ana")}</section>
 <article class="chapter" id="dan"><h2>Verifică prima cursă</h2>
 {solution("ana",["autobuz","ana"])}
 <h2>A doua cursă · Vine și Dan</h2>
-<p>Apasă căsuța ca să salvezi prima cursă. Descarcă <b>Dan.sjr</b>. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
-<div class="continuation"><div><a class="bus-download" href="import/Dan.sjr" download>Descarcă scena cu Dan</a>
-<p>Dan așteaptă în stație. Autobuzul și Ana au deja blocurile primei curse. Dan nu are încă niciun bloc.</p></div>
-<a class="qr" href="import/qr-dan.png"><img src="import/qr-dan.png" alt="Cod QR pentru Dan.sjr">Mărește codul QR</a></div>
+<p>Apasă căsuța ca să salvezi prima cursă.</p>
+<div class="continuation"><div><h3>Scanează codul QR pentru scena cu Ana și Dan</h3>
+<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+<a class="qr" href="import/Dan.sjr" download><img src="import/qr-dan.png" alt="Descarcă scena cu Ana și Dan în stație"></a></div>
+<p>În ScratchJr, apasă fundița și alege <b>Dan.sjr</b> din <b>Descărcări</b>. Ana și autobuzul au deja blocuri. Tu îl programezi pe Dan.</p>
 <div class="dan-grid"><div>În galerie, apasă pe <b>Ana si Dan</b>.
 <a href="import/galerie-dan.png" class="screen gift"><img src="import/galerie-dan.png" alt="Proiectul cu Ana și Dan în galerie"></a></div>
 {grid("puzzle",[tasks["puzzle"].actors[0][1]])}</div></article>
 <section class="chapter" id="puzzle"><h2>Puzzle greu · Două opriri la școală</h2>
 <p>Dan coboară în stânga școlii, Ana în dreapta. Cum împarți cei 8 pași în două drumuri egale?</p>
-{steps("puzzle")}{download("puzzle")}</section>
+{steps("puzzle")}</section>
 <section class="chapter"><h2>Verifică a doua cursă</h2>
 <p>Portocaliu îi cheamă pe amândoi. La roșu coboară Dan. La albastru coboară Ana.</p>
 {solution("puzzle",["autobuz","ana","dan"])}

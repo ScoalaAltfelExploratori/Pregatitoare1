@@ -19,9 +19,9 @@ async function build() {
       await page.evaluate(async () => {
         // Keep both starter projects directly accessible on the device reading the PDF.
         const published = 'https://scoalaaltfelexploratori.github.io/Pregatitoare1/scratchjr/Tutorials/01-drive-across-the-city/';
-        for (const button of document.querySelectorAll('.bus-course .bus-download')) {
-          button.href = new URL(button.getAttribute('href'), published).href;
-          button.removeAttribute('download');
+        for (const qr of document.querySelectorAll('.bus-course a.qr')) {
+          qr.href = new URL(qr.getAttribute('href'), published).href;
+          qr.removeAttribute('download');
         }
         document.querySelectorAll('.turn, .bar, .jump, .skip, a[download], .site-navigation, .skip-link, .sheet-links, .lesson-pager, .action').forEach(el => el.remove());
         // A character's name and its programs belong together across page breaks.
@@ -47,8 +47,8 @@ async function build() {
           intro.append(heading, action);
           while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
-        document.querySelectorAll('.grid-picture, .bus-course a:has(img)').forEach(link => link.removeAttribute('href'));
-        document.querySelectorAll('a[href]:not(footer a, .bus-download)').forEach(link => link.replaceWith(...link.childNodes));
+        document.querySelectorAll('.grid-picture, .bus-course a:not(.qr):has(img)').forEach(link => link.removeAttribute('href'));
+        document.querySelectorAll('a[href]:not(footer a, .bus-course .qr)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';
         await Promise.all([...document.images].map(image => image.decode()));
         await document.fonts.ready;

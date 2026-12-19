@@ -9,7 +9,15 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   const dir = path.join(__dirname, '../scratchjr/Tutorials/01-drive-across-the-city');
   const tutorial = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'));
   const lesson = tutorial.window.document;
-  assert.equal(lesson.querySelector('.bus-download').getAttribute('href'), 'import/Autobuz.sjr');
+  assert.deepEqual([...lesson.querySelectorAll('a[href$=".sjr"]')].map(a => a.getAttribute('href')),
+    ['import/Autobuz.sjr', 'import/Dan.sjr']);
+  for (const [section, name] of [['.start', 'autobuz'], ['#dan .continuation', 'dan']]) {
+    const card = lesson.querySelector(section);
+    assert.match(card.querySelector('h2, h3').textContent, /Scanează codul QR/);
+    assert.match(card.textContent, /Apasă direct pe cod/);
+    assert.equal(card.querySelector('a.qr[download] img').getAttribute('src'), 'import/qr-' + name + '.png');
+    assert.equal(card.querySelector('a.qr').textContent.trim(), '');
+  }
   assert.equal(lesson.querySelectorAll('.guide li img').length, 4);
   const page = path.resolve(dir, 'import/index.html');
   const pilot = new JSDOM(fs.readFileSync(page, 'utf8'));
@@ -21,6 +29,7 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   }
   const downloads = doc.querySelectorAll('a[download]');
   assert.equal(downloads.length, 1);
+  assert.ok(downloads[0].matches('.qr:has(img)'));
   const file = downloads[0].getAttribute('href');
   assert.equal(file, 'Autobuz.sjr');
   const zip = unzipSync(fs.readFileSync(path.resolve(path.dirname(page), file)));
@@ -39,7 +48,7 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   assert.equal(scene.p1_ana.homex - scene.p1_autobuz.homex, 7 * 24); // door is one square ahead
   const read = ref => JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(dir,ref)))['project/data.json'])).json.page1;
   const ride = read('ana.sjr');
-  const second = read(lesson.querySelector('#dan .bus-download').getAttribute('href'));
+  const second = read(lesson.querySelector('#dan .qr').getAttribute('href'));
   assert.equal(lesson.querySelectorAll('.qr').length,2);
   assert.equal(lesson.querySelectorAll('.ride-step').length,12);
   assert.equal(lesson.querySelectorAll('.extra').length,2);
