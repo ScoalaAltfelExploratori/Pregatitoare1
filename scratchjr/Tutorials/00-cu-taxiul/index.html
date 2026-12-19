@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prima cursă cu taxiul · Tutoriale ScratchJr</title><link rel="stylesheet" href="../tutorials.css"><link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css"></head>
+<title>Prima cursă cu taxiul · Tutoriale ScratchJr</title><link rel="stylesheet" href="../tutorials.css"><link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css">
+<style>html.clasa :is(.bar, .turn) { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>
 <body><a class="skip" href="#continut">Sari la conținut</a>
 <header class="bar"><nav aria-label="Navigare"><a href="../../../index.html">Școala altfel</a><a href="../../index.html">Curs ScratchJr</a><a href="../index.html">Tutoriale</a></nav></header>
 <main id="continut">
@@ -9,8 +11,7 @@
 <nav class="jump"><a href="#pornire">Mara</a> · <a href="#puzzle">Luca</a> · <a href="#rezerva-1">Rezerve</a> · <a href="#solutii">Soluții</a> · <a href="Fisa_tutorial_00.pdf">Fișa PDF</a></nav>
 <section class="start">
 <img class="preview" src="scena-1.jpg" alt="Mara așteaptă la copac. Taxiul pornește din stânga.">
-<div class="get"><h2>Scanează codul QR pentru scena cu Mara</h2>
-<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+<div class="get"><h2>Apasă pe cod pentru scena cu Mara</h2></div>
 <a class="qr" href="import/Taxi.sjr" download><img src="import/qr-taxi.png" alt="Descarcă scena cu Mara la copac"></a></section>
 <h2>Deschide scena în ScratchJr</h2>
   <ol class="guide">
@@ -44,8 +45,7 @@
 <section class="actor"><h3>Taxi</h3><figure class="strip" data-sprite="p1_taxi" data-strip="1"><img src="atelier-p1-taxi-1.png" alt=""><figcaption>Steag verde → Dreapta 5 → Trimite portocaliu → Dreapta 8 → Trimite albastru</figcaption></figure></section><section class="actor"><h3>Mara</h3><figure class="strip" data-sprite="p1_mara" data-strip="1"><img src="atelier-p1-mara-1.png" alt=""><figcaption>Primește portocaliu → Jos 2 → Ascunde</figcaption></figure><figure class="strip" data-sprite="p1_mara" data-strip="2"><img src="jumatate-p1-mara-2.png" alt=""><figcaption>Primește albastru → Dreapta 8 → Arată → Sus 3</figcaption></figure></section></article><article class="taxi-ride" id="retur" data-model="retur"><h2>4. Taxiul se întoarce gol</h2>
 <p>După plicul albastru, adaugă o pauză de o secundă (Așteaptă 10). Întoarce taxiul în două etape.</p><p>Până la copac sunt 8 pași. Câți mai sunt până la plecare?</p>
 <section class="actor"><h3>Taxi</h3><figure class="strip" data-sprite="p1_taxi" data-strip="1"><img src="retur-p1-taxi-1.png" alt=""><figcaption>Steag verde → Dreapta 5 → Trimite portocaliu → Dreapta 8 → Trimite albastru → Așteaptă 10 → Stânga 8 → Stânga 5</figcaption></figure></section><section class="actor"><h3>Mara</h3><figure class="strip" data-sprite="p1_mara" data-strip="1"><img src="atelier-p1-mara-1.png" alt=""><figcaption>Primește portocaliu → Jos 2 → Ascunde</figcaption></figure><figure class="strip" data-sprite="p1_mara" data-strip="2"><img src="jumatate-p1-mara-2.png" alt=""><figcaption>Primește albastru → Dreapta 8 → Arată → Sus 3</figcaption></figure></section></article><article class="taxi-ride" id="puzzle" data-model="puzzle"><h2>5. Puzzle greu · Schimb de pasageri</h2>
-<p>Luca vrea să ajungă de la cabană la copac. Apasă căsuța ca să salvezi cursa Marei.</p><div class="continuation"><div><h3>Scanează codul QR pentru scena cu Mara și Luca</h3>
-<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+<p>Luca vrea să ajungă de la cabană la copac. Apasă căsuța ca să salvezi cursa Marei.</p><div class="continuation"><h3>Apasă pe cod pentru scena cu Mara și Luca</h3>
 <a class="qr" href="import/Luca.sjr" download><img src="import/qr-luca.png" alt="Descarcă scena cu Luca la cabană"></a></div>
 <div class="luca-gallery"><p>Apasă fundița și alege <b>Luca.sjr</b> din Descărcări. Deschide <b>Mara si Luca</b>. Taxiul și Mara au deja blocurile de la pasul 4.</p>
 <a href="import/galerie-luca.png" class="screen gift"><img src="import/galerie-luca.png" alt="Mara si Luca în galeria ScratchJr"></a></div>
@@ -61,6 +61,6 @@
 <h2>Soluții · Schimb de pasageri</h2>
 <section class="actor"><h3>Taxi</h3><figure class="strip" data-sprite="p1_taxi" data-strip="1"><img src="puzzle-p1-taxi-1.png" alt=""><figcaption>Steag verde → Dreapta 5 → Trimite portocaliu → Dreapta 8 → Trimite albastru → Trimite galben → Stânga 8 → Trimite verde → Stânga 5</figcaption></figure></section><section class="actor"><h3>Mara</h3><figure class="strip" data-sprite="p1_mara" data-strip="1"><img src="atelier-p1-mara-1.png" alt=""><figcaption>Primește portocaliu → Jos 2 → Ascunde</figcaption></figure><figure class="strip" data-sprite="p1_mara" data-strip="2"><img src="jumatate-p1-mara-2.png" alt=""><figcaption>Primește albastru → Dreapta 8 → Arată → Sus 3</figcaption></figure></section><section class="actor"><h3>Luca</h3><figure class="strip" data-sprite="p1_luca" data-strip="1"><img src="puzzle-p1-luca-1.png" alt=""><figcaption>Primește galben → Jos 2 → Ascunde</figcaption></figure><figure class="strip" data-sprite="p1_luca" data-strip="2"><img src="puzzle-p1-luca-2.png" alt=""><figcaption>Primește verde → Stânga 8 → Arată → Sus 3</figcaption></figure></section>
 <h3>Încearcă o cursă gata programată</h3>
-<p>Salvează cursa ta. Scanează sau apasă pe codul ales. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
+<p>Salvează cursa ta. Apasă pe codul ales. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
 <div class="answer-cards"><div><h3>1. La copac</h3><a class="qr" href="solutie.sjr" download><img src="import/qr-solutie.png" alt="Descarcă soluția pentru 1. La copac"></a><small>solutie.sjr</small></div><div><h3>2. La cabană</h3><a class="qr" href="jumatate.sjr" download><img src="import/qr-jumatate.png" alt="Descarcă soluția pentru 2. La cabană"></a><small>jumatate.sjr</small></div><div><h3>3. O singură pornire</h3><a class="qr" href="atelier.sjr" download><img src="import/qr-atelier.png" alt="Descarcă soluția pentru 3. O singură pornire"></a><small>atelier.sjr</small></div><div><h3>4. Returul</h3><a class="qr" href="retur.sjr" download><img src="import/qr-retur.png" alt="Descarcă soluția pentru 4. Returul"></a><small>retur.sjr</small></div><div><h3>5. Schimb de pasageri</h3><a class="qr" href="puzzle.sjr" download><img src="import/qr-puzzle.png" alt="Descarcă soluția pentru 5. Schimb de pasageri"></a><small>puzzle.sjr</small></div><div><h3>Rezerva 1 · Luca</h3><a class="qr" href="rezerva-1.sjr" download><img src="import/qr-rezerva-1.png" alt="Descarcă soluția pentru Rezerva 1 · Luca"></a><small>rezerva-1.sjr</small></div><div><h3>Rezerva 2 · Claxonul</h3><a class="qr" href="rezerva-2.sjr" download><img src="import/qr-rezerva-2.png" alt="Descarcă soluția pentru Rezerva 2 · Claxonul"></a><small>rezerva-2.sjr</small></div></div></section>
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../01-drive-across-the-city/index.html">Cu autobuzul galben la școală →</a></nav></div></main><footer>După <a href="https://www.scratchjr.org/teach/activities/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer></body></html>

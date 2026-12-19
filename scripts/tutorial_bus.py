@@ -135,8 +135,7 @@ def render_bus(activity, missions, caption, frame, previous, following, source, 
 {solution("ana",["autobuz","ana"])}
 <h2>A doua cursă · Vine și Dan</h2>
 <p>Apasă căsuța ca să salvezi prima cursă.</p>
-<div class="continuation"><div><h3>Scanează codul QR pentru scena cu Ana și Dan</h3>
-<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+<div class="continuation"><h3>Apasă pe cod pentru scena cu Ana și Dan</h3>
 <a class="qr" href="import/Dan.sjr" download><img src="import/qr-dan.png" alt="Descarcă scena cu Ana și Dan în stație"></a></div>
 <p>În ScratchJr, apasă fundița și alege <b>Dan.sjr</b> din <b>Descărcări</b>. Ana și autobuzul au deja blocuri. Tu îl programezi pe Dan.</p>
 <div class="dan-grid"><div>În galerie, apasă pe <b>Ana si Dan</b>.

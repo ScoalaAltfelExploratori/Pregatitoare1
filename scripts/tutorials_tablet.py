@@ -247,8 +247,7 @@ def build_taxi():
         if key == "puzzle":
             start = taxi_grid("grila-luca.png", "Luca lângă cabană, la coloana 17 și rândul 9")
             puzzle_code = examples
-            grid = f'''<div class="continuation"><div><h3>Scanează codul QR pentru scena cu Mara și Luca</h3>
-<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+            grid = f'''<div class="continuation"><h3>Apasă pe cod pentru scena cu Mara și Luca</h3>
 {qr(directory,"import/Luca.sjr","Descarcă scena cu Luca la cabană")}</div>
 <div class="luca-gallery"><p>Apasă fundița și alege <b>Luca.sjr</b> din Descărcări. Deschide <b>Mara si Luca</b>. Taxiul și Mara au deja blocurile de la pasul 4.</p>
 <a href="import/galerie-luca.png" class="screen gift"><img src="import/galerie-luca.png" alt="Mara si Luca în galeria ScratchJr"></a></div>
@@ -283,7 +282,9 @@ def build_taxi():
 <nav class="turn" aria-label="Parcurs"><a href="../index.html">← Toate tutorialele</a><a href="../{folder(0)}/index.html">{activities[0]["title"]} →</a></nav></div>'''
     credit = f'După <a href="{SOURCE}/drive-across-the-city">Drive Across the City</a>, DevTech Research Group, Boston College. <a href="{LICENSE}">CC BY-SA 4.0</a>.'
     html = frame(TAXI_TITLE, "../", body, credit)
-    html = html.replace("</head>", '<link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css"></head>')
+    html = html.replace("</head>", '''<link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="../rides.css">
+<style>html.clasa :is(.bar, .turn) { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>''')
     # Avoid layout shifts when jumping directly to Luca or to the QR solutions.
     (directory / "index.html").write_text(html.replace(' loading="lazy"', ''), encoding="utf-8")
 

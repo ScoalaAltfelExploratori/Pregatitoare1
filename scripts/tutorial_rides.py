@@ -54,7 +54,7 @@ def answers(folder, title, code, entries):
 <h2>Soluții · {title}</h2>
 {code}
 <h3>Încearcă o cursă gata programată</h3>
-<p>Salvează cursa ta. Scanează sau apasă pe codul ales. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
+<p>Salvează cursa ta. Apasă pe codul ales. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
 <div class="answer-cards">{''.join(cards)}</div></section>"""
 
 
@@ -71,7 +71,6 @@ def taxi_intro(folder):
              .replace("autobuzul galben","mașina roșie"))
     return f"""<section class="start">
 <img class="preview" src="scena-1.jpg" alt="Mara așteaptă la copac. Taxiul pornește din stânga.">
-<div class="get"><h2>Scanează codul QR pentru scena cu Mara</h2>
-<p>Ai fișa pe tabletă? Apasă direct pe cod.</p></div>
+<div class="get"><h2>Apasă pe cod pentru scena cu Mara</h2></div>
 {qr(folder,"import/Taxi.sjr","Descarcă scena cu Mara la copac")}</section>
 {guide}"""

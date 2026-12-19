@@ -13,8 +13,7 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
     ['import/Autobuz.sjr', 'import/Dan.sjr']);
   for (const [section, name] of [['.start', 'autobuz'], ['#dan .continuation', 'dan']]) {
     const card = lesson.querySelector(section);
-    assert.match(card.querySelector('h2, h3').textContent, /Scanează codul QR/);
-    assert.match(card.textContent, /Apasă direct pe cod/);
+    assert.match(card.querySelector('h2, h3').textContent, /Apasă pe cod/);
     assert.equal(card.querySelector('a.qr[download] img').getAttribute('src'), 'import/qr-' + name + '.png');
     assert.equal(card.querySelector('a.qr').textContent.trim(), '');
   }
@@ -81,7 +80,10 @@ for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
     const dir = path.join(__dirname, '../scratchjr/Tutorials',name);
     const page = new JSDOM(fs.readFileSync(path.join(dir,'index.html'),'utf8'));
     const doc = page.window.document;
-    assert.doesNotMatch(doc.body.textContent,/micșor|mărește \d|scalare/i);
+    assert.doesNotMatch(doc.body.textContent,/micșor|mărește \d|scalare|scan(ează|are)/i);
+    for (const card of doc.querySelectorAll('.start,.continuation,#solutii')) {
+      assert.match(card.textContent, /Apasă pe cod/);
+    }
     assert.ok(doc.querySelector('a[href="#solutii"]'));
     assert.ok(doc.querySelector('#rezerva-2').compareDocumentPosition(doc.querySelector('#solutii')) & 4);
     assert.equal(doc.querySelectorAll('#solutii .strip img').length,5);
