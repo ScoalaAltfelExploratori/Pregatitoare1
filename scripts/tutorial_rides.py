@@ -1,4 +1,4 @@
-"""Tablet entry points and answers shared by the first two ScratchJr rides."""
+"""Tablet entry points and answers for ScratchJr tutorials."""
 from html import escape
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -17,6 +17,26 @@ def classroom_view(html, *styles):
 <script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>''')
 
 
+def save_import(folder, key, title, model):
+    model["name"] = title
+    data = (folder / "import" / (key + ".png")).read_bytes()
+    name = hashlib.md5(data).hexdigest()+".png"
+    model["thumbnail"]["md5"] = name
+    with ZipFile(folder / "import" / (key + ".sjr"), "w") as archive:
+        for path, content in [("project/data.json", json.dumps(model, ensure_ascii=False).encode()),
+                              ("project/thumbnails/"+name, data)]:
+            archive.writestr(ZipInfo(path, (2026,12,17,0,0,0)), content, compress_type=ZIP_DEFLATED)
+
+
+def prepare_race(folder):
+    with ZipFile(folder / "solutie.sjr") as archive:
+        model = json.loads(archive.read("project/data.json"))
+    scene = model["json"]["page1"]
+    for actor in scene["sprites"]:
+        scene[actor]["scripts"] = []
+    save_import(folder, "Cursa", "Cursa-start", model)
+
+
 def prepare_taxi(folder):
     def readfile(name):
         with ZipFile(folder / (name + ".sjr")) as archive:
@@ -33,14 +53,7 @@ def prepare_taxi(folder):
             scene["p1_luca"]["scripts"] = []
             for order in ["sprites", "layers"]:
                 scene[order].append("p1_luca")
-        model["name"] = title
-        data = (folder / "import" / (key + ".png")).read_bytes()
-        name = hashlib.md5(data).hexdigest()+".png"
-        model["thumbnail"]["md5"] = name
-        with ZipFile(folder / "import" / (key + ".sjr"), "w") as archive:
-            for path, content in [("project/data.json", json.dumps(model, ensure_ascii=False).encode()),
-                                  ("project/thumbnails/"+name, data)]:
-                archive.writestr(ZipInfo(path, (2026,12,17,0,0,0)), content, compress_type=ZIP_DEFLATED)
+        save_import(folder, key, title, model)
 
 
 def qr(folder, project, label):
@@ -67,8 +80,8 @@ def answers(folder, title, code, entries):
 <div class="answer-cards">{''.join(cards)}</div></section>"""
 
 
-def taxi_intro(folder):
-    # Both tutorials use the same Android home and import controls.
+def tablet_intro(folder, key, characters, description, *, gallery=None, download=None):
+    # The Android home and import controls are the same in all three tutorials.
     base = "../"+BUS+"/import/"
     pilot = (folder.parent/BUS/"import/index.html").read_text(encoding="utf-8")
     guide = pilot[pilot.index('<h2>Deschide scena'):pilot.index('<section class="trial">')].rstrip()
@@ -76,10 +89,15 @@ def taxi_intro(folder):
         guide = guide.replace('"'+image+'"','"'+base+image+'"')
     for image in ["descarcari.png", "proiect.png"]:
         guide = guide.replace('"'+image+'"','"import/'+image+'"')
-    guide = (guide.replace("Autobuz.sjr","Taxi.sjr").replace("Autobuz-start","Taxi-start")
-             .replace("autobuzul galben","mașina roșie"))
+    guide = (guide.replace("Autobuz.sjr",key+".sjr").replace("Autobuz-start",key+"-start")
+             .replace("autobuzul galben",gallery or characters))
     return f"""<section class="start">
-<img class="preview" src="scena-1.jpg" alt="Mara așteaptă la copac. Taxiul pornește din stânga.">
-<div class="get"><h2>Apasă pe cod pentru scena cu Mara</h2></div>
-{qr(folder,"import/Taxi.sjr","Descarcă scena cu Mara la copac")}</section>
+<img class="preview" src="scena-1.jpg" alt="{escape(description)}">
+<div class="get"><h2>Apasă pe cod pentru scena cu {escape(characters)}</h2></div>
+{qr(folder,"import/"+key+".sjr","Descarcă scena cu "+(download or characters))}</section>
 {guide}"""
+
+
+def taxi_intro(folder):
+    return tablet_intro(folder, "Taxi", "Mara", "Mara așteaptă la copac. Taxiul pornește din stânga.",
+                        gallery="mașina roșie", download="Mara la copac")

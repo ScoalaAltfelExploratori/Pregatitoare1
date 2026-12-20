@@ -9,7 +9,8 @@ async function build() {
   const root = path.resolve(__dirname, lesson ? '../materiale' : '../scratchjr/Tutorials');
   const folders = lesson ? ['Lectia_' + lesson + '_ScratchJr'] : fs.readdirSync(root)
     .filter(name => /^\d\d-/.test(name) && (!process.argv.includes('--bus') || name.startsWith('01-'))
-      && (!process.argv.includes('--rides') || /^0[01]-/.test(name)));
+      && (!process.argv.includes('--race') || name.startsWith('02-'))
+      && (!process.argv.includes('--rides') || /^0[012]-/.test(name)));
   const browser = await chromium.launch({channel: 'msedge'});
   try {
     const page = await browser.newPage();
@@ -38,7 +39,7 @@ async function build() {
         const lastProgram = document.querySelector('.sheet-step:last-of-type .character-programs:last-child');
         if (lastProgram) lastProgram.append(document.querySelector('.sheet-steps > p:last-child'));
         const finalTask = document.querySelector('.workshop > article.mission:last-child');
-        if (finalTask) finalTask.append(document.querySelector('footer'));
+        if (finalTask && !document.querySelector('.answers')) finalTask.append(document.querySelector('footer'));
         for (const mission of document.querySelectorAll('article.mission')) {
           const intro = document.createElement('div');
           intro.className = 'mission-intro';
@@ -48,7 +49,7 @@ async function build() {
           intro.append(heading, action);
           while (intro.nextElementSibling?.matches('h4, .sizes')) intro.append(intro.nextElementSibling);
         }
-        document.querySelectorAll('.grid-picture, :is(.bus-course,.taxi-course) a:not(.qr):has(img)').forEach(link => link.removeAttribute('href'));
+        document.querySelectorAll('.grid-picture, :is(.bus-course,.taxi-course,.race-course) a:not(.qr):has(img)').forEach(link => link.removeAttribute('href'));
         document.querySelectorAll('a[href]:not(footer a, .qr)').forEach(link => link.replaceWith(...link.childNodes));
         for (const image of document.images) image.loading = 'eager';
         await Promise.all([...document.images].map(image => image.decode()));

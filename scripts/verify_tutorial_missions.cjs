@@ -112,8 +112,9 @@ async function verifyMission(page, lesson, variant) {
     }
   }
   if(lesson===2) {
-    assert.ok(run.some(f=>f.p1_caine[0]>f.p1_iepure[0]));
-    if(n>0) assert.ok(run.some(f=>f.p1_iepure[0]===228 && f.p1_caine[0]<228));
+    if(variant!=='solutie') assert.ok(run.some(f=>f.p1_caine[0]>f.p1_iepure[0]));
+    const [winner,other] = n>0 || variant==='solutie' ? ['p1_iepure','p1_caine'] : ['p1_caine','p1_iepure'];
+    assert.ok(run.some(f=>f[winner][0]===228 && f[other][0]<228), winner+' should finish first');
     position(end,'p1_caine',228,168);position(end,'p1_iepure',228,264);
     if(n>=2) position((await tap('p1_iepure')).at(-1),'p1_iepure',84,264);
     if(n===3) {

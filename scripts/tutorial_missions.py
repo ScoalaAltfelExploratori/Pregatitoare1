@@ -98,13 +98,13 @@ def mission_catalog(sj):
                     "Adaugă câte un șir nou la fiecare copil. Când autobuzul ajunge la garaj, atinge școala. Intră amândoi?",
                     {"scoala":[tap(pop(),send("Yellow"))], "ana":[board,get_off,enter_school], "dan":[board,dan_off,enter_school]})],
         "run-a-race": [
-            Mission("Săritura de la sosire", "Fă cățelul mai rapid decât iepurele. La sosire, fiecare sare o dată.",
+            Mission("Săritura de la sosire", "Păstrează vitezele de la revanșă. Adaugă câte o săritură după cei 6 pași.",
                     "Cine sare primul?", {"caine":[flag(speed(2),forward(6),hop(1))], "iepure":[flag(speed(0),forward(6),hop(1))]}),
-            Mission("Câștigă cel care păstrează ritmul", "Cățelul încetinește la jumătatea pistei. Iepurele păstrează viteza mijlocie.",
-                    "Cine conduce la jumătate? Cine câștigă?", {"caine":[race_dog], "iepure":[race_rabbit]}),
-            Mission("Turul câștigătorului", "La atingere, întoarce câștigătorul la start.",
+            Mission("Cine conduce după 3 pași?", "Cățelul aleargă repede 3 pași, apoi încet încă 3. Iepurele merge cu viteză medie tot drumul.",
+                    "Cine ajunge primul la sosire?", {"caine":[race_dog], "iepure":[race_rabbit]}),
+            Mission("Înapoi la start", "Adaugă un șir nou la câștigător. După cursă, atinge-l ca să se întoarcă la start.",
                     "Cine a rămas la sosire?", {"iepure":[race_rabbit,tap(back(6))]}),
-            Mission("Antrenament de frânare", "La atingere, retrage cățelul repede 2 pași. Adu-l încet la linie.",
+            Mission("Antrenament de frânare", "La cățel, începe un șir nou cu degetul. La sosire, atinge cățelul. Se întoarce repede 2 pași și revine încet.",
                     "Se oprește în același loc?",
                     {"caine":[race_dog,tap(speed(2),back(2),speed(0),forward(2))]})],
         "sunset": [

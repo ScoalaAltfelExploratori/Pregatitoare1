@@ -314,6 +314,9 @@ def render_activity(i, a, missions):
     if a["slug"] == "drive-across-the-city":
         from tutorial_bus import render_bus
         return render_bus(a, missions, caption, frame, previous, following, SOURCE, LICENSE)
+    if a["slug"] == "run-a-race":
+        from tutorial_race import render_race
+        return render_race(OUT / folder(i), a, missions, program_figures, frame, previous, following, SOURCE, LICENSE)
     saved_images = {}
     examples = program_figures(a["pages"], saved_images)
     mission_cards = []
@@ -367,23 +370,30 @@ if __name__ == "__main__":
     if "--taxi" in sys.argv:
         build_taxi()
         sys.exit()
-    bus_only = "--bus" in sys.argv
-    if not bus_only:
+    selected = 0 if "--bus" in sys.argv else 1 if "--race" in sys.argv else None
+    if selected is None:
         build_taxi()
     catalog = mission_catalog(sj)
     for i, a in enumerate(activities):
-        if bus_only and i:
+        if selected is not None and i != selected:
             continue
         dest = OUT / folder(i)
         dest.mkdir(exist_ok=True)
         sj.export(dict(name=f'Tutorial {i+1} - {a["title"]}', short=a["short"], thumbnail_title=f'TUTORIAL {i+1}',
                        path=folder(i)+'/solutie.sjr', pages=a["pages"]), gallery_defaults=True)
         missions = list(build_sequence(a["pages"], catalog[a["slug"]]))
+        if a["slug"] == "run-a-race":
+            from tutorial_race import rematch
+            missions.insert(0, rematch(sj, a))
         for key, label, mission, pages in missions:
             sj.export(dict(name=f'Tutorial {i+1} - {mission.title}', short=label, thumbnail_title=f'TUTORIAL {i+1}',
                            path=f'{folder(i)}/{key}.sjr', pages=pages), gallery_defaults=True)
         if i == 0:
             from tutorial_bus import make_continuation
             make_continuation(dest)
+        if a["slug"] == "run-a-race":
+            from tutorial_rides import prepare_race
+            prepare_race(dest)
         (dest / "index.html").write_text(render_activity(i,a,missions),encoding="utf-8")
-    (OUT / "index.html").write_text(render_menu(),encoding="utf-8")
+    if selected is None:
+        (OUT / "index.html").write_text(render_menu(),encoding="utf-8")

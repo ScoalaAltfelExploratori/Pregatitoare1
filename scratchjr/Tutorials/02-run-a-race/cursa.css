@@ -1,0 +1,59 @@
+.race-course .jump { margin-bottom: 1rem; line-height: 2; }
+.race-course .files { --top: -67%; --ring: 25% 68% 0 2%; }
+.race-course .work { display: block; }
+.race-course .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.race-course .reset { background: #e7f2e5; border-radius: 12px; padding: 1rem; }
+.speed {
+  display: grid;
+  grid-template-columns: 1fr minmax(175px, 30%);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #fff2c2;
+  border-radius: 14px;
+}
+.speed figure, .speed p:last-child { margin: 0; }
+.speed figure { text-align: center; }
+.speed a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+  max-width: 240px;
+  aspect-ratio: 200/134;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+.speed img { position: absolute; width: 640%; max-width: none; left: -151%; top: -440%; }
+.speed figcaption { margin-top: 5px; font-size: 1rem; }
+@media screen and (max-width: 620px) {
+  .speed, .race-course .sizes { grid-template-columns: 1fr; }
+}
+@media print {
+  main:has(.race-course) { padding: 0; }
+  .race-course h2 { margin: 0 0 6pt; }
+  .race-course .start { grid-template-columns: 1.1fr 1fr .8fr; padding: 8pt; gap: 8pt; margin: 12pt 0; }
+  .race-course .get { grid-area: auto; }
+  .race-course .get h2 { font-size: 14pt; }
+  .race-course .guide { gap: 13pt; margin: 8pt 0; }
+  .race-course .guide p { margin-bottom: 7pt; }
+  .race-course .hint { margin: 14pt 0 0; }
+  .race-course .qr { width: min(100%,39mm); }
+  .race-course :is(#start,#revansa,#rezerva-1) { break-before: page; margin-top: 0; }
+  .race-course .work .sizes { grid-template-columns: repeat(2,1fr); }
+  .race-course .work .grid-picture img { width: 75mm; }
+  .race-course .grid-position { display: inline; }
+  .speed { margin: 6pt 0; padding: 7pt; }
+  .speed figure a { width: 42mm; }
+  .race-course .help .actor { display: grid; grid-template-columns: 16% 1fr; align-items: center; }
+  .race-course .help .strip { display: flex; align-items: center; gap: 8pt; }
+  .race-course .help .strip img { max-width: 48%; }
+  .race-course .mission .strip img { max-width: 53%; max-height: 36pt; }
+  .race-course .mission p, .race-course .mission h3 { margin-bottom: 4pt; }
+  .race-course .mission { padding-top: 6pt; margin: 6pt 0; }
+  .race-course .mission .actor { padding: 2pt 0; }
+  .race-course .mission .strip { margin: 2pt 0; }
+  .race-course .mission:has(+ #rezerva-1) { margin-bottom: 0; }
+  .race-course .answers .actor { margin: 7pt 0; }
+}

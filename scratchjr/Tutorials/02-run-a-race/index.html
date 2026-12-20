@@ -1,36 +1,64 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cine ajunge primul? · Tutoriale ScratchJr</title><link rel="stylesheet" href="../tutorials.css"></head>
+<title>Cine ajunge primul? · Tutoriale ScratchJr</title><link rel="stylesheet" href="../tutorials.css"><link rel="stylesheet" href="../01-drive-across-the-city/import/import.css"><link rel="stylesheet" href="cursa.css"><link rel="stylesheet" href="../rides.css">
+<style>html.clasa :is(.bar, .turn) { display: none; }</style>
+<script>if (new URLSearchParams(location.search).has("clasa")) document.documentElement.classList.add("clasa");</script></head>
 <body><a class="skip" href="#continut">Sari la conținut</a>
 <header class="bar"><nav aria-label="Navigare"><a href="../../../index.html">Școala altfel</a><a href="../../index.html">Curs ScratchJr</a><a href="../index.html">Tutoriale</a></nav></header>
-<main id="continut">
-<div class="kicker">Tutorial 2 din 9</div><h1>Cine ajunge primul?</h1><p class="lead">Ajută iepurele să câștige cursa de 6 pași.</p>
-<p class="jump"><a href="#atelier">Atelier și puzzle</a> · <a href="#rezerva-1">Dacă mai ai timp</a> · <a href="Fisa_tutorial_02.pdf">Fișa PDF</a></p>
-
-<div class="work grid-setup"><h2>Pregătește scena</h2><p>Alege parcul, cățelul și iepurele.</p><p>Când adaugi un personaj, trage blocul mov din poză fără steag. Scrie numărul indicat, atinge blocul o singură dată și pune-l înapoi în paletă.</p><p>Pornește grila. Citește coloana jos și rândul în stânga.</p><ul class="sizes placements"><li>Cățel — <span class="grid-position">coloana 4, rândul 8</span> · <b>Micșorează 4</b> <img src="../../blocuri-marime/shrink-4.png" width="56" alt="" style="vertical-align:middle"><a class="grid-picture" href="grile/solutie-p1_caine.jpg" data-actor="p1_caine" aria-label="Mărește imaginea cu Cățel pe grilă, coloana 4, rândul 8"><img src="grile/solutie-p1_caine.jpg" loading="lazy" width="1240" height="946" alt="Cățel pe grilă, coloana 4, rândul 8"></a></li><li>Iepure — <span class="grid-position">coloana 4, rândul 4</span> · <b>Micșorează 3</b> <img src="../../blocuri-marime/shrink-3.png" width="56" alt="" style="vertical-align:middle"><a class="grid-picture" href="grile/solutie-p1_iepure.jpg" data-actor="p1_iepure" aria-label="Mărește imaginea cu Iepure pe grilă, coloana 4, rândul 4"><img src="grile/solutie-p1_iepure.jpg" loading="lazy" width="1240" height="946" alt="Iepure pe grilă, coloana 4, rândul 4"></a></li></ul></div>
-<div class="help"><p>Pune blocul portocaliu de viteză după fiecare steag. Alege viteza mică pentru cățel și mare pentru iepure.</p><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img loading="lazy" src="p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mică → Dreapta 6</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img loading="lazy" src="p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 6</figcaption></figure></section><p>Apasă steagul. Unde e cățelul când termină iepurele?</p>
-<a href="solutie.sjr" download>Exemplu (.sjr)</a></div>
-<section class="challenge"><h2>Prima provocare</h2><p>Cățelul cere revanșa. Cum îl faci să câștige?</p><p>Schimbă vitezele între ele. Păstrează cei 6 pași.</p></section>
-<section class="workshop">
-<article class="mission" id="atelier">
-<h3><span>Atelier</span> Săritura de la sosire</h3><p>Fă cățelul mai rapid decât iepurele. La sosire, fiecare sare o dată.</p>
-
-<p class="target">Cine sare primul?</p>
-<div data-model="atelier"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img loading="lazy" src="atelier-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 6 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img loading="lazy" src="atelier-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză mică → Dreapta 6 → Sări 1</figcaption></figure></section>
-<a href="atelier.sjr" download>Exemplu (.sjr)</a></div></article><article class="mission" id="puzzle">
-<h3><span>Puzzle greu</span> Câștigă cel care păstrează ritmul</h3><p>Cățelul încetinește la jumătatea pistei. Iepurele păstrează viteza mijlocie.</p>
-
-<p class="target">Cine conduce la jumătate? Cine câștigă?</p>
-<div data-model="puzzle"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img loading="lazy" src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img loading="lazy" src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure></section>
-<a href="puzzle.sjr" download>Exemplu (.sjr)</a></div></article><article class="mission" id="rezerva-1">
-<h3><span>Rezerva 1</span> Turul câștigătorului</h3><p>La atingere, întoarce câștigătorul la start.</p>
-
-<p class="target">Cine a rămas la sosire?</p>
-<div data-model="rezerva-1"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img loading="lazy" src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img loading="lazy" src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_iepure" data-strip="2"><img loading="lazy" src="rezerva-1-p1-iepure-2.png" alt=""><figcaption>La atingere → Stânga 6</figcaption></figure></section>
-<a href="rezerva-1.sjr" download>Exemplu (.sjr)</a></div></article><article class="mission" id="rezerva-2">
-<h3><span>Rezerva 2</span> Antrenament de frânare</h3><p>La atingere, retrage cățelul repede 2 pași. Adu-l încet la linie.</p>
-
-<p class="target">Se oprește în același loc?</p>
-<div data-model="rezerva-2"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img loading="lazy" src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_caine" data-strip="2"><img loading="lazy" src="rezerva-2-p1-caine-2.png" alt=""><figcaption>La atingere → Viteză mare → Stânga 2 → Viteză mică → Dreapta 2</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img loading="lazy" src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_iepure" data-strip="2"><img loading="lazy" src="rezerva-1-p1-iepure-2.png" alt=""><figcaption>La atingere → Stânga 6</figcaption></figure></section>
-<a href="rezerva-2.sjr" download>Exemplu (.sjr)</a></div></article></section>
-<nav class="turn" aria-label="Parcurs"><a href="../01-drive-across-the-city/index.html">← Cu autobuzul galben la școală</a><a href="../03-sunset/index.html">Soarele apune →</a></nav></main><footer>Adaptare în română după <a href="https://www.scratchjr.org/teach/activities/run-a-race">Run a Race</a>, DevTech Research Group, Boston College. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer></body></html>
+<main id="continut"><div class="race-course">
+<div class="kicker">Tutorial 2 din 9</div><h1>Cine ajunge primul?</h1>
+<p class="lead">Ajută iepurele să câștige cursa de 6 pași.</p>
+<nav class="jump"><a href="#start">Prima cursă</a> · <a href="#revansa">Revanșa</a> · <a href="#puzzle">Puzzle</a> · <a href="#rezerva-1">Rezerve</a> · <a href="#solutii">Soluții</a> · <a href="Fisa_tutorial_02.pdf">Fișa PDF</a></nav>
+<section class="start">
+<img class="preview" src="scena-1.jpg" alt="Cățelul și iepurele așteaptă în stânga parcului.">
+<div class="get"><h2>Apasă pe cod pentru scena cu cățelul și iepurele</h2></div>
+<a class="qr" href="import/Cursa.sjr" download><img src="import/qr-cursa.png" alt="Descarcă scena cu cățelul și iepurele"></a></section>
+<h2>Deschide scena în ScratchJr</h2>
+  <ol class="guide">
+    <li><p>Deschide ScratchJr și apasă <strong>căsuța</strong>.</p>
+      <a class="screen home" href="../01-drive-across-the-city/import/casuta.png"><img src="../01-drive-across-the-city/import/casuta.png" alt="Căsuța portocalie din stânga, sub pisică"></a>
+    </li>
+    <li><p>Apasă <strong>fundița</strong> de lângă +.</p>
+      <a class="screen ribbon" href="../01-drive-across-the-city/import/fundita.png"><img src="../01-drive-across-the-city/import/fundita.png" alt="Al doilea buton din galeria de proiecte"></a>
+    </li>
+    <li><p>În <strong>Descărcări</strong> (Downloads), alege <strong>Cursa.sjr</strong>.</p>
+      <a class="screen files" href="import/descarcari.png"><img src="import/descarcari.png" alt="Fișierul Cursa.sjr în Descărcări"></a>
+    </li>
+    <li><p>În galerie, apasă pe <strong>Cursa-start</strong>.</p>
+      <a class="screen gift" href="import/proiect.png"><img src="import/proiect.png" alt="Proiectul cu cățelul și iepurele și fundița albastră"></a>
+    </li>
+  </ol>
+  <p class="hint">Nu găsești fișierul la pasul 3? Apasă ☰ în stânga sus și alege <strong>Descărcări</strong>.</p>
+<section class="work grid-setup" id="start"><h2>Prima cursă</h2>
+<p>Amândoi sunt la start. Dacă ai mutat un personaj, verifică grila.</p><ul class="sizes placements"><li>Cățel — <span class="grid-position">coloana 4, rândul 8</span><a class="grid-picture" href="grile/solutie-p1_caine.jpg" data-actor="p1_caine" aria-label="Mărește imaginea cu Cățel pe grilă, coloana 4, rândul 8"><img src="grile/solutie-p1_caine.jpg" width="1240" height="946" alt="Cățel pe grilă, coloana 4, rândul 8"></a></li><li>Iepure — <span class="grid-position">coloana 4, rândul 4</span><a class="grid-picture" href="grile/solutie-p1_iepure.jpg" data-actor="p1_iepure" aria-label="Mărește imaginea cu Iepure pe grilă, coloana 4, rândul 4"><img src="grile/solutie-p1_iepure.jpg" width="1240" height="946" alt="Iepure pe grilă, coloana 4, rândul 4"></a></li></ul></section>
+<div class="speed"><div><h3>Alege viteza</h3>
+<p>Leagă blocul portocaliu cu alergătorul de steagul verde. Apasă triunghiul de sub bloc.</p>
+<p>Alege prima viteză pentru cățel și ultima pentru iepure.</p></div>
+<figure><a href="import/viteze.png"><img src="import/viteze.png" alt="Meniul deschis sub blocul de viteză"></a>
+<figcaption>Mică · Medie · Mare</figcaption></figure></div>
+<div class="help"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mică → Dreapta 6</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 6</figcaption></figure></section><p>Apasă steagul. Unde e cățelul când termină iepurele?</p></div>
+<p class="reset">Înainte de fiecare cursă, apasă săgeata de revenire de sus, apoi steagul verde.</p>
+<section class="workshop"><article class="mission" id="revansa">
+<h3><span>A doua cursă</span> Revanșa cățelului</h3>
+<p>Cum îl faci pe cățel să câștige?</p><p class="target">Schimbă vitezele între ele. Păstrează cei 6 pași.</p>
+<div data-model="revansa"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="revansa-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 6</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="revansa-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză mică → Dreapta 6</figcaption></figure></section></div></article><article class="mission" id="atelier">
+<h3><span>Atelier</span> Săritura de la sosire</h3>
+<p>Păstrează vitezele de la revanșă. Adaugă câte o săritură după cei 6 pași.</p><p class="target">Cine sare primul?</p>
+<div data-model="atelier"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="atelier-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 6 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="atelier-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză mică → Dreapta 6 → Sări 1</figcaption></figure></section></div></article><article class="mission" id="puzzle">
+<h3><span>Puzzle greu</span> Cine conduce după 3 pași?</h3>
+<p>Cățelul aleargă repede 3 pași, apoi încet încă 3. Iepurele merge cu viteză medie tot drumul.</p><p class="target">Cine ajunge primul la sosire?</p>
+<div data-model="puzzle"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure></section></div></article><article class="mission" id="rezerva-1">
+<h3><span>Rezerva 1</span> Înapoi la start</h3>
+<p>Adaugă un șir nou la câștigător. După cursă, atinge-l ca să se întoarcă la start.</p><p class="target">Cine a rămas la sosire?</p>
+<div data-model="rezerva-1"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_iepure" data-strip="2"><img src="rezerva-1-p1-iepure-2.png" alt=""><figcaption>La atingere → Stânga 6</figcaption></figure></section></div></article><article class="mission" id="rezerva-2">
+<h3><span>Rezerva 2</span> Antrenament de frânare</h3>
+<p>La cățel, începe un șir nou cu degetul. La sosire, atinge cățelul. Se întoarce repede 2 pași și revine încet.</p><p class="target">Se oprește în același loc?</p>
+<div data-model="rezerva-2"><section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_caine" data-strip="2"><img src="rezerva-2-p1-caine-2.png" alt=""><figcaption>La atingere → Viteză mare → Stânga 2 → Viteză mică → Dreapta 2</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure><figure class="strip" data-sprite="p1_iepure" data-strip="2"><img src="rezerva-1-p1-iepure-2.png" alt=""><figcaption>La atingere → Stânga 6</figcaption></figure></section></div></article></section>
+<section id="solutii" class="answers">
+<h2>Soluții · Cine câștigă la final?</h2>
+<section class="actor"><h3>Cățel</h3><figure class="strip" data-sprite="p1_caine" data-strip="1"><img src="puzzle-p1-caine-1.png" alt=""><figcaption>Steag verde → Viteză mare → Dreapta 3 → Viteză mică → Dreapta 3 → Sări 1</figcaption></figure></section><section class="actor"><h3>Iepure</h3><figure class="strip" data-sprite="p1_iepure" data-strip="1"><img src="puzzle-p1-iepure-1.png" alt=""><figcaption>Steag verde → Viteză medie → Dreapta 6 → Sări 1</figcaption></figure></section>
+<p>Cățelul conduce la jumătatea cursei. Când încetinește, iepurele îl depășește și sare primul.</p>
+<h3>Încearcă o cursă gata programată</h3>
+<p>Salvează cursa ta. Apasă pe codul ales. În ScratchJr, apasă fundița și alege fișierul din Descărcări.</p>
+<div class="answer-cards"><div><h3>Prima cursă</h3><a class="qr" href="solutie.sjr" download><img src="import/qr-solutie.png" alt="Descarcă soluția pentru Prima cursă"></a><small>solutie.sjr</small></div><div><h3>Revanșa</h3><a class="qr" href="revansa.sjr" download><img src="import/qr-revansa.png" alt="Descarcă soluția pentru Revanșa"></a><small>revansa.sjr</small></div><div><h3>Săritura</h3><a class="qr" href="atelier.sjr" download><img src="import/qr-atelier.png" alt="Descarcă soluția pentru Săritura"></a><small>atelier.sjr</small></div><div><h3>Puzzle greu</h3><a class="qr" href="puzzle.sjr" download><img src="import/qr-puzzle.png" alt="Descarcă soluția pentru Puzzle greu"></a><small>puzzle.sjr</small></div><div><h3>Înapoi la start</h3><a class="qr" href="rezerva-1.sjr" download><img src="import/qr-rezerva-1.png" alt="Descarcă soluția pentru Înapoi la start"></a><small>rezerva-1.sjr</small></div><div><h3>Frânarea</h3><a class="qr" href="rezerva-2.sjr" download><img src="import/qr-rezerva-2.png" alt="Descarcă soluția pentru Frânarea"></a><small>rezerva-2.sjr</small></div></div></section>
+<nav class="turn" aria-label="Parcurs"><a href="../01-drive-across-the-city/index.html">← Cu autobuzul galben la școală</a><a href="../03-sunset/index.html">Soarele apune →</a></nav></div></main><footer>Adaptare după <a href="https://www.scratchjr.org/teach/activities/run-a-race">Run a Race</a>, DevTech Research Group, Boston College. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer></body></html>

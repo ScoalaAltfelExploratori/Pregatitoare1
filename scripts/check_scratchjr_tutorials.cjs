@@ -438,8 +438,11 @@ async function run(browser, dir, variant, gridOnly=false) {
     if (process.argv.includes('--qr-rides')) {
       for (const [dir,lesson,files] of [
         ['00-cu-taxiul',0,['import/Taxi','import/Luca','solutie','jumatate','atelier','retur','puzzle','rezerva-1','rezerva-2']],
-        ['01-drive-across-the-city',1,['solutie','atelier','ana','puzzle','rezerva-1','rezerva-2']]
+        ['01-drive-across-the-city',1,['solutie','atelier','ana','puzzle','rezerva-1','rezerva-2']],
+        ['02-run-a-race',2,['import/Cursa','solutie','revansa','atelier','puzzle','rezerva-1','rezerva-2']]
       ]) {
+        const selected = process.argv.slice(2).filter(n=>/^\d\d$/.test(n));
+        if (selected.length && !selected.includes(dir.slice(0,2))) continue;
         for (const file of files) {
           const archive = path.join(root,dir,file+'.sjr');
           const project = JSON.parse(strFromU8(unzipSync(fs.readFileSync(archive))['project/data.json']));
@@ -522,9 +525,9 @@ async function run(browser, dir, variant, gridOnly=false) {
     const dirs=fs.readdirSync(root).filter(n=>/^\d\d-/.test(n) && (!lessonIds.length || lessonIds.includes(n.slice(0,2))));
     const stages=['atelier','puzzle','rezerva-1','rezerva-2'];
     const taxiStages=['jumatate','atelier','retur','puzzle','rezerva-1','rezerva-2'];
-    const requested=[...taxiStages,'ana'].filter(key=>process.argv.includes(key));
+    const requested=[...taxiStages,'ana','revansa'].filter(key=>process.argv.includes(key));
     for (const dir of dirs) {
-      const available=dir.startsWith('00-') ? taxiStages : dir.startsWith('01-') ? ['atelier','ana','puzzle','rezerva-1','rezerva-2'] : stages;
+      const available=dir.startsWith('00-') ? taxiStages : dir.startsWith('01-') ? ['atelier','ana','puzzle','rezerva-1','rezerva-2'] : dir.startsWith('02-') ? ['revansa',...stages] : stages;
       const variants=requested.length ? requested.filter(key=>available.includes(key)) : (process.argv.includes('--all-stages') ? [null,...available] : process.argv.includes('--extras') ? available : [null]);
       for (const variant of variants) {
         try { await run(browser,dir,variant); }

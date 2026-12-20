@@ -75,14 +75,15 @@ test('Tutorial 1 links to a standalone, code-free bus scene for Android', () => 
   pilot.window.close();
 });
 
-for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
+for (const name of ['00-cu-taxiul', '01-drive-across-the-city', '02-run-a-race']) {
   test(name+' hides only course navigation in the classroom view', () => {
     const html = fs.readFileSync(path.join(__dirname, '../scratchjr/Tutorials',name,'index.html'),'utf8');
     for (const query of ['', '?clasa=1#solutii']) {
       const {window} = new JSDOM(html, {url:'https://example.test/'+name+'/'+query, runScripts:'dangerously'});
       const hidden = selector => window.getComputedStyle(window.document.querySelector(selector)).display === 'none';
       for (const selector of ['.bar','.turn']) assert.equal(hidden(selector), Boolean(query));
-      for (const selector of ['.jump','#solutii','.start .qr','.continuation .qr']) assert.equal(hidden(selector), false);
+      for (const selector of ['.jump','#solutii','.start .qr']) assert.equal(hidden(selector), false);
+      if (!name.startsWith('02')) assert.equal(hidden('.continuation .qr'),false);
       window.close();
     }
   });
@@ -97,7 +98,7 @@ for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
     }
     assert.ok(doc.querySelector('a[href="#solutii"]'));
     assert.ok(doc.querySelector('#rezerva-2').compareDocumentPosition(doc.querySelector('#solutii')) & 4);
-    assert.equal(doc.querySelectorAll('#solutii .strip img').length,5);
+    assert.equal(doc.querySelectorAll('#solutii .strip img').length,name.startsWith('02') ? 2 : 5);
     const files = [...doc.querySelectorAll('#solutii a.qr')].map(a=>a.getAttribute('href'));
     assert.deepEqual(files.sort(),fs.readdirSync(dir).filter(file=>file.endsWith('.sjr')).sort());
     for (const link of doc.querySelectorAll('a[href$=".sjr"]')) {
@@ -105,6 +106,17 @@ for (const name of ['00-cu-taxiul', '01-drive-across-the-city']) {
       assert.ok(fs.existsSync(path.join(dir,link.getAttribute('href'))));
     }
     for (const img of doc.images) assert.ok(fs.existsSync(path.join(dir,img.src)),img.src);
+    if (name.startsWith('02')) {
+      const read = ref => JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(dir,ref)))['project/data.json'])).json.page1;
+      const first=read(doc.querySelector('.start a.qr').getAttribute('href'));
+      assert.deepEqual(first.sprites,['p1_caine','p1_iepure']);
+      assert.equal(first.md5, 'Park.svg');
+      assert.equal(files.length,6);
+      for (const id of first.sprites) {
+        assert.deepEqual(first[id].scripts,[]);
+        for (const file of files) assert.deepEqual({...read(file)[id],scripts:[]},first[id]);
+      }
+    }
     if (name.startsWith('00')) {
       const read = ref => JSON.parse(strFromU8(unzipSync(fs.readFileSync(path.join(dir,ref)))['project/data.json'])).json.page1;
       const first=read(doc.querySelector('.start a.qr').getAttribute('href'));
